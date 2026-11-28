@@ -1,0 +1,9 @@
+{
+	"appId": "app.daymark.tracker",
+	"appName": "Daymark",
+	"webDir": "dist",
+	"android": {
+		"allowMixedContent": false,
+		"backgroundColor": "#FAF8F5"
+	}
+}
