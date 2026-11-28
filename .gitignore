@@ -6,3 +6,7 @@ coverage/
 *.log
 .env*
 !.env.example
+dev-dist/
+public/assets/aistudio/
+android/.gradle/
+android/app/src/main/assets/public/

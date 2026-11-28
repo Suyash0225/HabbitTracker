@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import {
   BookOpen,
   Check,
@@ -37,6 +38,51 @@ import {
 import { VoiceConsistencyChart } from './VoiceConsistencyChart';
 import { VoiceFeedbackCards } from './VoiceFeedbackCards';
 import { VoiceHistoryCalendar } from './VoiceHistoryCalendar';
+import {
+  countTranscriptWords,
+  createSpeechTranscriptionController,
+  isWebSpeechRecognitionSupported,
+  speakWithCoachVoice,
+  SpeechFallbackEvent,
+  SpeechRecognitionStatus,
+  SpeechTranscriptionController,
+  SpeechTranscriptionResult,
+  stopCoachSpeech,
+} from '../utils/webSpeech';
+
+const DEFAULT_NATIVE_API_BASE_URL = 'https://daymark-5255.ai.studio';
+
+function resolveApiBaseUrl(): string {
+  const raw = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '');
+  if (raw && /^https?:\/\//i.test(raw)) {
+    try {
+      const parsed = new URL(raw);
+      return parsed.origin + parsed.pathname.replace(/\/+$/, '');
+    } catch {
+      // Fall through
+    }
+  }
+  if (Capacitor.isNativePlatform()) {
+    return DEFAULT_NATIVE_API_BASE_URL;
+  }
+  return '';
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
+
+function buildApiUrl(path: string): string {
+  return `${API_BASE_URL}${path}`;
+}
+
+async function safeParseJson<T>(res: Response): Promise<T | null> {
+  const text = await res.text();
+  if (!text.trim()) return null;
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+}
 
 interface VoiceMasteryCardProps {
   selectedDate: string;
@@ -206,13 +252,7 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
   const [practiceUsingScript, setPracticeUsingScript] = useState(false);
 
   const stopSpeechReference = () => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // ignore
-      }
-    }
+    stopCoachSpeech();
     setIsSpeakingRef(false);
   };
 
@@ -228,7 +268,7 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
     stopSpeechReference();
     try {
       const avoidSentences = todayScript ? [todayScript.spokenText] : [];
-      const res = await fetch('/api/voice-script', {
+      const res = await fetch(buildApiUrl('/api/voice-script'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -236,12 +276,14 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
           avoidSentences,
         }),
       });
-      const data = (await res.json()) as {
+      const data = await safeParseJson<{
         script?: VoicePracticeScript;
         error?: string;
-      };
-      if (!res.ok || !data.script) {
-        throw new Error(data.error || 'Could not generate practice script right now.');
+      }>(res);
+      if (!res.ok || !data?.script) {
+        throw new Error(
+          data?.error || `Could not generate practice script right now (HTTP ${res.status}).`
+        );
       }
       onSaveScript(selectedDate, data.script);
     } catch (err) {
@@ -257,40 +299,23 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
 
   const handleListenReference = () => {
     if (!todayScript) return;
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      setScriptError('Speech playback is not supported in this browser.');
-      return;
-    }
-
     if (isSpeakingRef) {
       stopSpeechReference();
       return;
     }
 
     setScriptError(null);
-    window.speechSynthesis.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(todayScript.spokenText);
-    utterance.rate = 0.85;
-    utterance.pitch = 0.8;
-    utterance.lang = 'en-US';
-
-    const voices = window.speechSynthesis.getVoices();
-    const preferredVoice =
-      voices.find(
-        (v) =>
-          v.lang.toLowerCase().startsWith('en') &&
-          /david|daniel|mark|alex|google uk english male|male/i.test(v.name)
-      ) ?? voices.find((v) => v.lang.toLowerCase().startsWith('en'));
-    if (preferredVoice) {
-      utterance.voice = preferredVoice;
-    }
-
-    utterance.onend = () => setIsSpeakingRef(false);
-    utterance.onerror = () => setIsSpeakingRef(false);
-
-    setIsSpeakingRef(true);
-    window.speechSynthesis.speak(utterance);
+    speakWithCoachVoice(todayScript.spokenText, {
+      rate: 0.85,
+      pitch: 0.8,
+      lang: 'en-US',
+      onStart: () => setIsSpeakingRef(true),
+      onEnd: () => setIsSpeakingRef(false),
+      onFallback: (event) => {
+        setIsSpeakingRef(false);
+        setScriptError(event.message);
+      },
+    });
   };
 
   const parsedScriptTokens = useMemo(
@@ -319,10 +344,88 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
   const [coachLoading, setCoachLoading] = useState(false);
   const [coachError, setCoachError] = useState<string | null>(null);
 
+  // Web Speech API live transcription & fallback state
+  const speechRecognitionSupported = useMemo(() => isWebSpeechRecognitionSupported(), []);
+  const [speechStatus, setSpeechStatus] = useState<SpeechRecognitionStatus>('idle');
+  const [liveTranscript, setLiveTranscript] = useState<SpeechTranscriptionResult | null>(null);
+  const [speechFallback, setSpeechFallback] = useState<SpeechFallbackEvent | null>(null);
+  const [dictationTarget, setDictationTarget] = useState<'audio' | 'text' | null>(null);
+
+  const speechControllerRef = useRef<SpeechTranscriptionController | null>(null);
+  const dictationTargetRef = useRef<'audio' | 'text' | null>(null);
+  const textInputRef = useRef<HTMLTextAreaElement | null>(null);
+
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
   const recordIntervalRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    dictationTargetRef.current = dictationTarget;
+  }, [dictationTarget]);
+
+  const stopSpeechTranscription = () => {
+    speechControllerRef.current?.stop();
+    setDictationTarget(null);
+  };
+
+  const ensureSpeechController = (initialText = ''): SpeechTranscriptionController => {
+    if (!speechControllerRef.current) {
+      speechControllerRef.current = createSpeechTranscriptionController({
+        lang: 'en-US',
+        continuous: true,
+        interimResults: true,
+        initialTranscript: initialText,
+        onTranscript: (result) => {
+          setLiveTranscript(result);
+          if (dictationTargetRef.current === 'text') {
+            setTextDraft(result.combinedTranscript);
+          }
+        },
+        onStatusChange: (nextStatus) => {
+          setSpeechStatus(nextStatus);
+          if (nextStatus === 'stopped' || nextStatus === 'idle' || nextStatus === 'fallback') {
+            setDictationTarget(null);
+          }
+        },
+        onFallback: (event) => {
+          setSpeechFallback(event);
+          setDictationTarget(null);
+        },
+      });
+    } else {
+      speechControllerRef.current.reset(initialText);
+    }
+    return speechControllerRef.current;
+  };
+
+  const handleToggleTextDictation = () => {
+    setCoachError(null);
+    stopSpeechReference();
+
+    if (speechStatus === 'listening' && dictationTarget === 'text') {
+      stopSpeechTranscription();
+      return;
+    }
+
+    setSpeechFallback(null);
+    setDictationTarget('text');
+    dictationTargetRef.current = 'text';
+    const controller = ensureSpeechController(textDraft);
+    const started = controller.start();
+    if (!started) {
+      setDictationTarget(null);
+      dictationTargetRef.current = null;
+      textInputRef.current?.focus();
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      speechControllerRef.current?.destroy();
+      speechControllerRef.current = null;
+    };
+  }, []);
 
   const cleanupRecordingHandles = () => {
     if (recordIntervalRef.current !== null) {
@@ -346,6 +449,9 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
   }, [recordedUrl]);
 
   const stopRecording = () => {
+    if (dictationTargetRef.current === 'audio') {
+      stopSpeechTranscription();
+    }
     const rec = mediaRecorderRef.current;
     if (rec && rec.state !== 'inactive') {
       try {
@@ -363,6 +469,7 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
 
   const startRecording = async () => {
     setCoachError(null);
+    setSpeechFallback(null);
     stopSpeechReference();
 
     if (
@@ -420,9 +527,18 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
         setRecordedUrl(null);
       }
       setRecordedBlob(null);
+      setLiveTranscript(null);
       setRecordingSec(0);
       setIsRecording(true);
       recorder.start(250);
+
+      // Run parallel live transcription via Web Speech API when available
+      if (speechRecognitionSupported) {
+        setDictationTarget('audio');
+        dictationTargetRef.current = 'audio';
+        const controller = ensureSpeechController('');
+        controller.start();
+      }
 
       const maxSec = durations.recordingMaxSec;
       const startedAt = Date.now();
@@ -448,16 +564,24 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
   };
 
   const clearRecording = () => {
+    if (dictationTargetRef.current === 'audio') {
+      stopSpeechTranscription();
+    }
     if (recordedUrl) {
       URL.revokeObjectURL(recordedUrl);
     }
     setRecordedBlob(null);
     setRecordedUrl(null);
+    setLiveTranscript(null);
+    setSpeechFallback(null);
     setRecordingSec(0);
   };
 
   const handleRequestFeedback = async () => {
     setCoachError(null);
+    if (speechStatus === 'listening') {
+      stopSpeechTranscription();
+    }
 
     if (inputMode === 'audio' && !recordedBlob) {
       setCoachError('Record your voice first, or switch to Type Response.');
@@ -478,6 +602,10 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
           audioBase64,
           mimeType: recordedMime,
         };
+        const transcriptText = liveTranscript?.combinedTranscript.trim();
+        if (transcriptText) {
+          payload.text = transcriptText;
+        }
       } else {
         payload = {
           prompt: activePracticePrompt,
@@ -485,14 +613,16 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
         };
       }
 
-      const res = await fetch('/api/voice-coach', {
+      const res = await fetch(buildApiUrl('/api/voice-coach'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const data = (await res.json()) as { feedback?: string; error?: string };
-      if (!res.ok || !data.feedback) {
-        throw new Error(data.error || 'AI Coach could not analyze your response.');
+      const data = await safeParseJson<{ feedback?: string; error?: string }>(res);
+      if (!res.ok || !data?.feedback) {
+        throw new Error(
+          data?.error || `AI Coach could not analyze your response (HTTP ${res.status}).`
+        );
       }
 
       onSaveFeedback(selectedDate, {
@@ -1164,7 +1294,11 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
                   type="button"
                   role="tab"
                   aria-selected={inputMode === 'audio'}
-                  onClick={() => setInputMode('audio')}
+                  onClick={() => {
+                    if (speechStatus === 'listening') stopSpeechTranscription();
+                    setSpeechFallback(null);
+                    setInputMode('audio');
+                  }}
                   className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     inputMode === 'audio'
                       ? 'bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15]'
@@ -1179,6 +1313,8 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
                   aria-selected={inputMode === 'text'}
                   onClick={() => {
                     if (isRecording) stopRecording();
+                    if (speechStatus === 'listening') stopSpeechTranscription();
+                    setSpeechFallback(null);
                     setInputMode('text');
                   }}
                   className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
@@ -1277,6 +1413,37 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
                   )}
                 </div>
 
+                {/* Live Web Speech Transcript Preview while recording or after clip */}
+                {(isRecording || liveTranscript?.combinedTranscript) && (
+                  <div className="rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3 space-y-1">
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-[#6B655E] dark:text-[#A39D93]">
+                      <span className="font-semibold text-[#1C1917] dark:text-[#F4F1EC]">
+                        {isRecording && speechStatus === 'listening'
+                          ? 'Live transcript'
+                          : 'Captured transcript'}
+                      </span>
+                      <span className="font-mono tabular-nums">
+                        {liveTranscript ? `${liveTranscript.wordCount} words` : 'Listening...'}
+                      </span>
+                    </div>
+                    <p className="text-xs leading-relaxed text-[#1C1917] dark:text-[#F4F1EC]">
+                      {liveTranscript?.finalTranscript}
+                      {liveTranscript?.interimTranscript ? (
+                        <span className="text-[#6B655E] dark:text-[#A39D93]">
+                          {liveTranscript.finalTranscript ? ' ' : ''}
+                          {liveTranscript.interimTranscript}
+                        </span>
+                      ) : !liveTranscript?.finalTranscript ? (
+                        <span className="text-[#6B655E] dark:text-[#A39D93]">
+                          {speechRecognitionSupported
+                            ? 'Speak clearly — your words will appear here live.'
+                            : 'Audio is recording normally (live browser transcription unavailable).'}
+                        </span>
+                      ) : null}
+                    </p>
+                  </div>
+                )}
+
                 {/* Audio Playback Preview + Submit to Gemini */}
                 {recordedUrl && !isRecording && (
                   <div className="rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-3 space-y-2.5">
@@ -1316,10 +1483,48 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
               </div>
             ) : (
               <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs text-[#6B655E] dark:text-[#A39D93] font-mono tabular-nums">
+                    {countTranscriptWords(textDraft)} words
+                    {speechStatus === 'listening' && dictationTarget === 'text'
+                      ? ' · Listening...'
+                      : ''}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleToggleTextDictation}
+                    disabled={coachLoading}
+                    aria-pressed={speechStatus === 'listening' && dictationTarget === 'text'}
+                    className={`min-h-[40px] px-3 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-55 ${
+                      speechStatus === 'listening' && dictationTarget === 'text'
+                        ? 'border-[#B91C1C] bg-[#B91C1C] text-white hover:bg-[#991B1B]'
+                        : 'border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320]'
+                    }`}
+                  >
+                    {speechStatus === 'listening' && dictationTarget === 'text' ? (
+                      <>
+                        <Square className="w-3.5 h-3.5 fill-current shrink-0" />
+                        <span>Stop Dictation</span>
+                      </>
+                    ) : (
+                      <>
+                        <Mic className="w-3.5 h-3.5 text-[#1E5B45] dark:text-[#4CA683] shrink-0" />
+                        <span>Dictate Voice</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
                 <textarea
+                  ref={textInputRef}
                   rows={4}
                   value={textDraft}
-                  onChange={(e) => setTextDraft(e.target.value)}
+                  onChange={(e) => {
+                    setTextDraft(e.target.value);
+                    if (speechStatus !== 'listening') {
+                      speechControllerRef.current?.reset(e.target.value);
+                    }
+                  }}
                   maxLength={4000}
                   placeholder="Type or dictate what you would say for today's speaking prompt..."
                   className="w-full min-h-[96px] rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] px-3.5 py-2.5 text-base sm:text-sm leading-relaxed text-[#1C1917] dark:text-[#F4F1EC] placeholder:text-[#6B655E]/70 dark:placeholder:text-[#A39D93]/60 focus:outline-none focus:border-[#1E5B45] dark:focus:border-[#4CA683] resize-y"
@@ -1342,6 +1547,48 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
                     </>
                   )}
                 </button>
+              </div>
+            )}
+
+            {/* Graceful Web Speech API Fallback Notice */}
+            {speechFallback && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="rounded-xl border border-[#B45309]/30 dark:border-[#F59E0B]/35 bg-[#B45309]/8 dark:bg-[#F59E0B]/12 px-3.5 py-2.5 space-y-2"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-[#B45309] dark:text-[#F59E0B]">
+                      {speechFallback.title}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[#6B655E] dark:text-[#A39D93] leading-relaxed">
+                      {speechFallback.message}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSpeechFallback(null)}
+                    className="text-xs font-medium text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC] whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+
+                {speechFallback.canFallbackToText && inputMode !== 'text' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (isRecording) stopRecording();
+                      setInputMode('text');
+                      setSpeechFallback(null);
+                      window.setTimeout(() => textInputRef.current?.focus(), 40);
+                    }}
+                    className="min-h-[36px] px-3 rounded-lg bg-[#FFFFFF] dark:bg-[#1C1B19] border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#1E5B45] dark:text-[#4CA683] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer"
+                  >
+                    Switch to Type Response
+                  </button>
+                )}
               </div>
             )}
 

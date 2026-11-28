@@ -1,8 +1,21 @@
 apply plugin: 'com.android.application'
 
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+def rawGeminiApiKey = (localProperties.getProperty('GEMINI_API_KEY') ?: System.getenv('GEMINI_API_KEY') ?: '').trim()
+def escapedGeminiApiKey = rawGeminiApiKey.replace('\\', '\\\\').replace('"', '\\"')
+
 android {
     namespace = "app.daymark.tracker"
     compileSdk = rootProject.ext.compileSdkVersion
+    buildFeatures {
+        buildConfig = true
+    }
     defaultConfig {
         applicationId "app.daymark.tracker"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -10,6 +23,7 @@ android {
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField "String", "GEMINI_API_KEY", "\"${escapedGeminiApiKey}\""
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
