@@ -1,7 +1,7 @@
 {
   "name": "Daymark",
   "description": "Offline-first personal goal, daily habit, study topic, and exercise tracker with persistent timers, wake-up alarms, and weekly/monthly consistency analytics.",
-  "requestFramePermissions": [],
+  "requestFramePermissions": ["microphone"],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]

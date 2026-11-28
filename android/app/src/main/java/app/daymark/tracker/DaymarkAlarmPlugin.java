@@ -1,12 +1,21 @@
 package app.daymark.tracker;
 
 import android.Manifest;
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.PowerManager;
+import android.provider.OpenableColumns;
 import android.provider.Settings;
+import androidx.activity.result.ActivityResult;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 import com.getcapacitor.JSArray;
@@ -15,9 +24,13 @@ import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import org.json.JSONArray;
 
 @CapacitorPlugin(
@@ -26,10 +39,18 @@ import org.json.JSONArray;
         @Permission(
             alias = "notifications",
             strings = { Manifest.permission.POST_NOTIFICATIONS }
+        ),
+        @Permission(
+            alias = "microphone",
+            strings = { Manifest.permission.RECORD_AUDIO }
         )
     }
 )
 public class DaymarkAlarmPlugin extends Plugin {
+    private static final long MAX_CUSTOM_AUDIO_BYTES = 30L * 1024L * 1024L;
+    private MediaPlayer previewPlayer;
+    private final Handler previewHandler = new Handler(Looper.getMainLooper());
+    private final Runnable stopPreviewRunnable = this::stopPreviewInternal;
 
     @PluginMethod
     public void checkPermissions(PluginCall call) {
@@ -57,7 +78,18 @@ public class DaymarkAlarmPlugin extends Plugin {
             batteryIgnored = pm.isIgnoringBatteryOptimizations(ctx.getPackageName());
         }
 
+        PermissionState micPerm = getPermissionState("microphone");
+        String micState;
+        if (micPerm == PermissionState.GRANTED) {
+            micState = "granted";
+        } else if (micPerm == PermissionState.DENIED) {
+            micState = "denied";
+        } else {
+            micState = "prompt";
+        }
+
         ret.put("notifications", notifState);
+        ret.put("microphone", micState);
         ret.put("exactAlarms", exactAlarms);
         ret.put("batteryOptimizationIgnored", batteryIgnored);
         call.resolve(ret);
@@ -84,6 +116,24 @@ public class DaymarkAlarmPlugin extends Plugin {
     private void notificationsPermsCallback(PluginCall call) {
         JSObject ret = new JSObject();
         ret.put("granted", getPermissionState("notifications") == PermissionState.GRANTED);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void requestMicrophonePermission(PluginCall call) {
+        if (getPermissionState("microphone") == PermissionState.GRANTED) {
+            JSObject ret = new JSObject();
+            ret.put("granted", true);
+            call.resolve(ret);
+            return;
+        }
+        requestPermissionForAlias("microphone", call, "microphonePermsCallback");
+    }
+
+    @PermissionCallback
+    private void microphonePermsCallback(PluginCall call) {
+        JSObject ret = new JSObject();
+        ret.put("granted", getPermissionState("microphone") == PermissionState.GRANTED);
         call.resolve(ret);
     }
 
@@ -144,19 +194,80 @@ public class DaymarkAlarmPlugin extends Plugin {
         String title = call.getString("title", "Wake-up Alarm Test");
         String toneId = call.getString("toneId", "classic-alarm");
         boolean isWakeUp = Boolean.TRUE.equals(call.getBoolean("isWakeUpAlarm", true));
+        String mode = call.getString("challengeMode");
+        String mantraText = call.getString("mantraText");
 
         Context ctx = getContext();
+        if (mode != null && ("mantra".equals(mode) || "math".equals(mode) || "tap-game".equals(mode) || "none".equals(mode))) {
+            SharedPreferences prefs = ctx.getSharedPreferences(AlarmSoundService.PREFS_NAME, Context.MODE_PRIVATE);
+            SharedPreferences.Editor editor = prefs.edit().putString(AlarmSoundService.KEY_CHALLENGE_MODE, mode);
+            if (mantraText != null && !mantraText.trim().isEmpty()) {
+                editor.putString(AlarmSoundService.KEY_CHALLENGE_MANTRA, mantraText.trim());
+            }
+            editor.apply();
+        }
+
         AlarmSoundService.ensureChannels(ctx);
 
         Intent serviceIntent = new Intent(ctx, AlarmSoundService.class);
         serviceIntent.setAction(AlarmSoundService.ACTION_START_ALARM);
         serviceIntent.putExtra(AlarmReceiver.EXTRA_ALARM_ID, AlarmScheduler.TEST_REQUEST_CODE);
         serviceIntent.putExtra(AlarmReceiver.EXTRA_TITLE, title);
-        serviceIntent.putExtra(AlarmReceiver.EXTRA_BODY, "Testing Android alarm sound and vibration.");
+        serviceIntent.putExtra(AlarmReceiver.EXTRA_BODY, "Complete your wake-up challenge to stop.");
         serviceIntent.putExtra(AlarmReceiver.EXTRA_IS_WAKEUP, isWakeUp);
         serviceIntent.putExtra(AlarmReceiver.EXTRA_IS_COUNTDOWN, !isWakeUp);
         serviceIntent.putExtra(AlarmReceiver.EXTRA_TONE_ID, toneId);
         ContextCompat.startForegroundService(ctx, serviceIntent);
+
+        if (isWakeUp) {
+            Intent alarmUi = new Intent(ctx, AlarmActivity.class);
+            alarmUi.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            alarmUi.putExtra(AlarmReceiver.EXTRA_ALARM_ID, AlarmScheduler.TEST_REQUEST_CODE);
+            alarmUi.putExtra(AlarmReceiver.EXTRA_TITLE, title);
+            alarmUi.putExtra(AlarmReceiver.EXTRA_BODY, "Complete your wake-up challenge to stop.");
+            alarmUi.putExtra(AlarmReceiver.EXTRA_IS_WAKEUP, true);
+            alarmUi.putExtra(AlarmReceiver.EXTRA_IS_COUNTDOWN, false);
+            alarmUi.putExtra(AlarmReceiver.EXTRA_TONE_ID, toneId);
+            ctx.startActivity(alarmUi);
+        }
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void saveWakeUpChallengeConfig(PluginCall call) {
+        String mode = call.getString("mode", "mantra");
+        String mantraText = call.getString("mantraText", AlarmSoundService.DEFAULT_MANTRA);
+        if (mode == null || (!"mantra".equals(mode) && !"math".equals(mode) && !"tap-game".equals(mode) && !"none".equals(mode))) {
+            mode = "mantra";
+        }
+        if (mantraText == null || mantraText.trim().isEmpty()) {
+            mantraText = AlarmSoundService.DEFAULT_MANTRA;
+        }
+        SharedPreferences prefs = getContext().getSharedPreferences(AlarmSoundService.PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit()
+            .putString(AlarmSoundService.KEY_CHALLENGE_MODE, mode)
+            .putString(AlarmSoundService.KEY_CHALLENGE_MANTRA, mantraText.trim())
+            .apply();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void temporarilyMuteNativeAlarm(PluginCall call) {
+        Long durationMs = call.getLong("durationMs", 8500L);
+        Context ctx = getContext();
+        Intent mute = new Intent(ctx, AlarmSoundService.class);
+        mute.setAction(AlarmSoundService.ACTION_TEMP_MUTE);
+        mute.putExtra(AlarmSoundService.EXTRA_MUTE_DURATION_MS, durationMs != null ? durationMs : 8500L);
+        ctx.startService(mute);
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void resumeNativeAlarmAudio(PluginCall call) {
+        Context ctx = getContext();
+        Intent resume = new Intent(ctx, AlarmSoundService.class);
+        resume.setAction(AlarmSoundService.ACTION_RESUME_AUDIO);
+        ctx.startService(resume);
         call.resolve();
     }
 
@@ -167,5 +278,190 @@ public class DaymarkAlarmPlugin extends Plugin {
         stop.setAction(AlarmSoundService.ACTION_STOP_ALARM);
         ctx.startService(stop);
         call.resolve();
+    }
+
+    @PluginMethod
+    public void pickCustomAlarmSound(PluginCall call) {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("audio/*");
+        intent.putExtra(Intent.EXTRA_LOCAL_ONLY, true);
+        startActivityForResult(call, intent, "handlePickAudioResult");
+    }
+
+    @ActivityCallback
+    private void handlePickAudioResult(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        JSObject ret = new JSObject();
+        if (result == null || result.getResultCode() != Activity.RESULT_OK || result.getData() == null) {
+            ret.put("picked", false);
+            call.resolve(ret);
+            return;
+        }
+        Uri uri = result.getData().getData();
+        if (uri == null) {
+            ret.put("picked", false);
+            call.resolve(ret);
+            return;
+        }
+
+        Context ctx = getContext();
+        String displayName = queryDisplayName(ctx, uri);
+        File outFile = new File(ctx.getFilesDir(), AlarmSoundService.CUSTOM_SOUND_FILENAME);
+
+        try (InputStream in = ctx.getContentResolver().openInputStream(uri);
+             FileOutputStream out = new FileOutputStream(outFile)) {
+            if (in == null) {
+                ret.put("picked", false);
+                call.resolve(ret);
+                return;
+            }
+            byte[] buf = new byte[8192];
+            long total = 0;
+            int read;
+            while ((read = in.read(buf)) != -1) {
+                total += read;
+                if (total > MAX_CUSTOM_AUDIO_BYTES) {
+                    break;
+                }
+                out.write(buf, 0, read);
+            }
+            out.flush();
+            if (total <= 0) {
+                ret.put("picked", false);
+                call.resolve(ret);
+                return;
+            }
+        } catch (Exception e) {
+            ret.put("picked", false);
+            call.resolve(ret);
+            return;
+        }
+
+        SharedPreferences prefs = ctx.getSharedPreferences(AlarmSoundService.PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit()
+            .putString(AlarmSoundService.KEY_CUSTOM_SOUND_PATH, outFile.getAbsolutePath())
+            .putString(AlarmSoundService.KEY_CUSTOM_SOUND_NAME, displayName)
+            .putBoolean(AlarmSoundService.KEY_USE_CUSTOM_SOUND, true)
+            .apply();
+
+        ret.put("picked", true);
+        ret.put("name", displayName);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void getCustomAlarmSoundInfo(PluginCall call) {
+        Context ctx = getContext();
+        SharedPreferences prefs = ctx.getSharedPreferences(AlarmSoundService.PREFS_NAME, Context.MODE_PRIVATE);
+        String path = prefs.getString(AlarmSoundService.KEY_CUSTOM_SOUND_PATH, null);
+        String name = prefs.getString(AlarmSoundService.KEY_CUSTOM_SOUND_NAME, null);
+        boolean enabled = prefs.getBoolean(AlarmSoundService.KEY_USE_CUSTOM_SOUND, false);
+        boolean exists = path != null && new File(path).exists() && new File(path).length() > 0;
+
+        JSObject ret = new JSObject();
+        ret.put("hasCustom", exists);
+        ret.put("name", exists && name != null ? name : "");
+        ret.put("enabled", exists && enabled);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void setUseCustomAlarmSound(PluginCall call) {
+        boolean enabled = Boolean.TRUE.equals(call.getBoolean("enabled", false));
+        SharedPreferences prefs = getContext().getSharedPreferences(AlarmSoundService.PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit().putBoolean(AlarmSoundService.KEY_USE_CUSTOM_SOUND, enabled).apply();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void previewCustomAlarmSound(PluginCall call) {
+        stopPreviewInternal();
+        Context ctx = getContext();
+        SharedPreferences prefs = ctx.getSharedPreferences(AlarmSoundService.PREFS_NAME, Context.MODE_PRIVATE);
+        String path = prefs.getString(AlarmSoundService.KEY_CUSTOM_SOUND_PATH, null);
+
+        JSObject ret = new JSObject();
+        if (path == null || !new File(path).exists()) {
+            ret.put("playing", false);
+            call.resolve(ret);
+            return;
+        }
+
+        try {
+            previewPlayer = new MediaPlayer();
+            previewPlayer.setDataSource(path);
+            AudioAttributes attrs = new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build();
+            previewPlayer.setAudioAttributes(attrs);
+            previewPlayer.setOnCompletionListener(mp -> stopPreviewInternal());
+            previewPlayer.prepare();
+            previewPlayer.start();
+            previewHandler.postDelayed(stopPreviewRunnable, 5000L);
+            ret.put("playing", true);
+        } catch (Exception e) {
+            stopPreviewInternal();
+            ret.put("playing", false);
+        }
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void stopCustomPreview(PluginCall call) {
+        stopPreviewInternal();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void clearCustomAlarmSound(PluginCall call) {
+        stopPreviewInternal();
+        Context ctx = getContext();
+        File outFile = new File(ctx.getFilesDir(), AlarmSoundService.CUSTOM_SOUND_FILENAME);
+        if (outFile.exists()) {
+            //noinspection ResultOfMethodCallIgnored
+            outFile.delete();
+        }
+        SharedPreferences prefs = ctx.getSharedPreferences(AlarmSoundService.PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit()
+            .remove(AlarmSoundService.KEY_CUSTOM_SOUND_PATH)
+            .remove(AlarmSoundService.KEY_CUSTOM_SOUND_NAME)
+            .putBoolean(AlarmSoundService.KEY_USE_CUSTOM_SOUND, false)
+            .apply();
+        call.resolve();
+    }
+
+    private void stopPreviewInternal() {
+        previewHandler.removeCallbacks(stopPreviewRunnable);
+        if (previewPlayer != null) {
+            try {
+                if (previewPlayer.isPlaying()) previewPlayer.stop();
+                previewPlayer.release();
+            } catch (Exception ignored) {}
+            previewPlayer = null;
+        }
+    }
+
+    private String queryDisplayName(Context ctx, Uri uri) {
+        String fallback = "Custom Alarm Tune";
+        try (Cursor cursor = ctx.getContentResolver().query(uri, null, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (idx >= 0) {
+                    String name = cursor.getString(idx);
+                    if (name != null && !name.trim().isEmpty()) {
+                        return name.trim();
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
+        return fallback;
+    }
+
+    @Override
+    protected void handleOnDestroy() {
+        stopPreviewInternal();
+        super.handleOnDestroy();
     }
 }

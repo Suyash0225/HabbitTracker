@@ -1,11 +1,12 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
-import { Goal, ToneId } from '../types';
+import { Goal, ToneId, WakeUpChallengeMode } from '../types';
 import { addDays, parseDateKey, todayKey } from '../utils/date';
 import { matchesSchedule } from '../utils/analytics';
 
 export interface AndroidAlarmPermissionStatus {
   platform: 'android' | 'web';
   notifications: 'granted' | 'denied' | 'prompt' | 'unsupported';
+  microphone: 'granted' | 'denied' | 'prompt' | 'unsupported';
   exactAlarms: boolean;
   batteryOptimizationIgnored: boolean;
 }
@@ -26,13 +27,19 @@ export interface ScheduledGoalAlarmPayload {
 interface DaymarkAlarmPlugin {
   checkPermissions(): Promise<{
     notifications: 'granted' | 'denied' | 'prompt';
+    microphone?: 'granted' | 'denied' | 'prompt';
     exactAlarms: boolean;
     batteryOptimizationIgnored: boolean;
   }>;
   requestNotificationPermission(): Promise<{ granted: boolean }>;
+  requestMicrophonePermission(): Promise<{ granted: boolean }>;
   openExactAlarmSettings(): Promise<void>;
   openBatteryOptimizationSettings(): Promise<void>;
   syncGoalAlarms(options: { alarms: ScheduledGoalAlarmPayload[] }): Promise<{ scheduledCount: number }>;
+  saveWakeUpChallengeConfig(options: {
+    mode: WakeUpChallengeMode;
+    mantraText: string;
+  }): Promise<void>;
   scheduleCountdownAlert(options: {
     goalId: string;
     title: string;
@@ -44,8 +51,18 @@ interface DaymarkAlarmPlugin {
     title: string;
     toneId: ToneId;
     isWakeUpAlarm: boolean;
+    challengeMode?: WakeUpChallengeMode;
+    mantraText?: string;
   }): Promise<void>;
+  temporarilyMuteNativeAlarm(options: { durationMs: number }): Promise<void>;
+  resumeNativeAlarmAudio(): Promise<void>;
   dismissActiveNativeAlarm(): Promise<void>;
+  pickCustomAlarmSound(): Promise<{ picked: boolean; name?: string }>;
+  getCustomAlarmSoundInfo(): Promise<{ hasCustom: boolean; name?: string; enabled: boolean }>;
+  setUseCustomAlarmSound(options: { enabled: boolean }): Promise<void>;
+  previewCustomAlarmSound(): Promise<{ playing: boolean }>;
+  stopCustomPreview(): Promise<void>;
+  clearCustomAlarmSound(): Promise<void>;
 }
 
 const DaymarkAlarm = registerPlugin<DaymarkAlarmPlugin>('DaymarkAlarm');
@@ -100,9 +117,13 @@ export const androidAlarms = {
           : Notification.permission === 'default'
             ? 'prompt'
             : Notification.permission;
+      const speechSupported =
+        typeof window !== 'undefined' &&
+        ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window);
       return {
         platform: 'web',
         notifications: webPerm,
+        microphone: speechSupported ? 'prompt' : 'unsupported',
         exactAlarms: false,
         batteryOptimizationIgnored: false,
       };
@@ -113,6 +134,7 @@ export const androidAlarms = {
       return {
         platform: 'android',
         notifications: res.notifications,
+        microphone: res.microphone ?? 'prompt',
         exactAlarms: res.exactAlarms,
         batteryOptimizationIgnored: res.batteryOptimizationIgnored,
       };
@@ -120,6 +142,7 @@ export const androidAlarms = {
       return {
         platform: 'android',
         notifications: 'prompt',
+        microphone: 'prompt',
         exactAlarms: false,
         batteryOptimizationIgnored: false,
       };
@@ -134,6 +157,25 @@ export const androidAlarms = {
     }
     try {
       const res = await DaymarkAlarm.requestNotificationPermission();
+      return res.granted;
+    } catch {
+      return false;
+    }
+  },
+
+  async requestMicrophonePermission(): Promise<boolean> {
+    if (!isNativeAndroid()) {
+      if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) return false;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((t) => t.stop());
+        return true;
+      } catch {
+        return false;
+      }
+    }
+    try {
+      const res = await DaymarkAlarm.requestMicrophonePermission();
       return res.granted;
     } catch {
       return false;
@@ -218,13 +260,52 @@ export const androidAlarms = {
     }
   },
 
-  async triggerNativeTestAlarm(title: string, toneId: ToneId, isWakeUpAlarm: boolean): Promise<boolean> {
+  async saveWakeUpChallengeConfig(mode: WakeUpChallengeMode, mantraText: string): Promise<void> {
+    if (!isNativeAndroid()) return;
+    try {
+      await DaymarkAlarm.saveWakeUpChallengeConfig({ mode, mantraText });
+    } catch {
+      // Non-fatal
+    }
+  },
+
+  async triggerNativeTestAlarm(
+    title: string,
+    toneId: ToneId,
+    isWakeUpAlarm: boolean,
+    challengeMode?: WakeUpChallengeMode,
+    mantraText?: string
+  ): Promise<boolean> {
     if (!isNativeAndroid()) return false;
     try {
-      await DaymarkAlarm.triggerTestAlarm({ title, toneId, isWakeUpAlarm });
+      await DaymarkAlarm.triggerTestAlarm({
+        title,
+        toneId,
+        isWakeUpAlarm,
+        challengeMode,
+        mantraText,
+      });
       return true;
     } catch {
       return false;
+    }
+  },
+
+  async temporarilyMuteNativeAlarm(durationMs = 8500): Promise<void> {
+    if (!isNativeAndroid()) return;
+    try {
+      await DaymarkAlarm.temporarilyMuteNativeAlarm({ durationMs });
+    } catch {
+      // Ignore
+    }
+  },
+
+  async resumeNativeAlarmAudio(): Promise<void> {
+    if (!isNativeAndroid()) return;
+    try {
+      await DaymarkAlarm.resumeNativeAlarmAudio();
+    } catch {
+      // Ignore
     }
   },
 
@@ -232,6 +313,61 @@ export const androidAlarms = {
     if (!isNativeAndroid()) return;
     try {
       await DaymarkAlarm.dismissActiveNativeAlarm();
+    } catch {
+      // Ignore
+    }
+  },
+
+  async pickCustomAlarmSound(): Promise<{ picked: boolean; name?: string }> {
+    if (!isNativeAndroid()) return { picked: false };
+    try {
+      return await DaymarkAlarm.pickCustomAlarmSound();
+    } catch {
+      return { picked: false };
+    }
+  },
+
+  async getCustomAlarmSoundInfo(): Promise<{ hasCustom: boolean; name?: string; enabled: boolean }> {
+    if (!isNativeAndroid()) return { hasCustom: false, enabled: false };
+    try {
+      return await DaymarkAlarm.getCustomAlarmSoundInfo();
+    } catch {
+      return { hasCustom: false, enabled: false };
+    }
+  },
+
+  async setUseCustomAlarmSound(enabled: boolean): Promise<void> {
+    if (!isNativeAndroid()) return;
+    try {
+      await DaymarkAlarm.setUseCustomAlarmSound({ enabled });
+    } catch {
+      // Ignore
+    }
+  },
+
+  async previewCustomAlarmSound(): Promise<boolean> {
+    if (!isNativeAndroid()) return false;
+    try {
+      const res = await DaymarkAlarm.previewCustomAlarmSound();
+      return res.playing;
+    } catch {
+      return false;
+    }
+  },
+
+  async stopCustomPreview(): Promise<void> {
+    if (!isNativeAndroid()) return;
+    try {
+      await DaymarkAlarm.stopCustomPreview();
+    } catch {
+      // Ignore
+    }
+  },
+
+  async clearCustomAlarmSound(): Promise<void> {
+    if (!isNativeAndroid()) return;
+    try {
+      await DaymarkAlarm.clearCustomAlarmSound();
     } catch {
       // Ignore
     }

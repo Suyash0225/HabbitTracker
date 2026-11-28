@@ -94,9 +94,9 @@ export const TaskTimerModal: React.FC<TaskTimerModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="timer-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs sm:p-4"
+      className="fixed inset-0 z-50 pt-safe-top flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs sm:p-4"
     >
-      <div className="w-full sm:max-w-md max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 pb-safe-sheet shadow-xl">
+      <div className="w-full sm:max-w-md max-h-full sm:max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 pb-safe-sheet shadow-xl">
         <div className="w-10 h-1.5 rounded-full bg-[#E7E3DC] dark:bg-[#2E2C28] mx-auto mb-3 sm:hidden" />
 
         {/* Header */}

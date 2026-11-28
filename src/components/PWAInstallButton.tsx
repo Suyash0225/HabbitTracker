@@ -45,7 +45,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
         </button>
 
         {showManualGuide && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+          <div className="fixed inset-0 z-50 pt-safe-top pb-safe-nav flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
             <div className="w-full max-w-sm rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-6 shadow-xl">
               <div className="flex items-center justify-between gap-4">
                 <h3 className="text-base font-semibold text-[#1C1917] dark:text-[#F4F1EC]">

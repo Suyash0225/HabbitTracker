@@ -6,11 +6,11 @@ export type ScheduleType = 'one-time' | 'daily' | 'weekdays';
 
 export type GoalStatus = 'active' | 'paused' | 'archived';
 
-export type ToneId = 'sunrise' | 'chime' | 'classic-alarm' | 'soft-pulse';
+export type ToneId = 'sunrise' | 'chime' | 'classic-alarm' | 'soft-pulse' | 'custom';
 
 export type TimerMode = 'stopwatch' | 'countdown';
 
-export type AppScreen = 'today' | 'goals' | 'progress';
+export type AppScreen = 'today' | 'goals' | 'voice' | 'progress';
 
 export interface ScheduleConfig {
   type: ScheduleType;
@@ -99,10 +99,52 @@ export interface ActiveTimerState {
   countdownCompletedNotified?: boolean;
 }
 
+export type WakeUpChallengeMode = 'mantra' | 'math' | 'tap-game' | 'none';
+
 export interface AppPreferences {
   theme: 'light' | 'dark';
   defaultToneId: ToneId;
+  customToneName?: string;
   vibrationEnabled: boolean;
+  wakeUpChallengeMode: WakeUpChallengeMode;
+  wakeUpMantra: string;
+}
+
+export interface VoiceMasteryDurations {
+  warmupMin: number;
+  speakingMin: number;
+  readingMin: number;
+  recordingMaxSec: number;
+  guidedStepSec: number;
+}
+
+export interface VoiceDailyChecklist {
+  warmup: boolean;
+  speaking: boolean;
+  reading: boolean;
+}
+
+export interface VoicePracticeScript {
+  markedSentence: string;
+  spokenText: string;
+  contextLabel: string;
+  deliveryTip: string;
+  generatedAt: string;
+}
+
+export interface VoiceCoachFeedback {
+  prompt: string;
+  mode: 'audio' | 'text';
+  userText?: string;
+  rawFeedback: string;
+  createdAt: string;
+}
+
+export interface VoiceMasteryState {
+  durations: VoiceMasteryDurations;
+  dailyChecks: Record<string, VoiceDailyChecklist>; // key: dateKey (YYYY-MM-DD)
+  dailyScripts: Record<string, VoicePracticeScript>; // key: dateKey (YYYY-MM-DD)
+  feedbackHistory: Record<string, VoiceCoachFeedback>; // key: dateKey (YYYY-MM-DD)
 }
 
 export interface PersistedState {
@@ -113,6 +155,7 @@ export interface PersistedState {
   activeTimer: ActiveTimerState | null;
   lastStudyContext: LastStudyContext | null;
   preferences: AppPreferences;
+  voiceMastery: VoiceMasteryState;
 }
 
 export interface ActiveAlarmAlert {

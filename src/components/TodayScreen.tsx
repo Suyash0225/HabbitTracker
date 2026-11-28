@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlarmClock,
   AlertTriangle,
@@ -8,21 +8,36 @@ import {
   Check,
   CheckCircle2,
   ChevronRight,
+  Flame,
+  Mic,
   Minus,
   Play,
   Plus,
   RotateCcw,
   SlidersHorizontal,
   StickyNote,
+  Wind,
   X,
 } from 'lucide-react';
+import { QuickFocusBreathingOverlay } from './QuickFocusBreathingOverlay';
 import {
   androidAlarms,
   AndroidAlarmPermissionStatus,
   computeNextAlarmEpochMs,
 } from '../native/androidAlarms';
-import { ActiveTimerState, DailyLog, Goal, LastStudyContext } from '../types';
+import {
+  ActiveTimerState,
+  DailyLog,
+  Goal,
+  LastStudyContext,
+  VoiceMasteryState,
+} from '../types';
 import { evaluateDayGoals, ScheduledGoalEvaluation } from '../utils/analytics';
+import {
+  computeVoiceMasteryStats,
+  countVoiceChecks,
+  VOICE_MASTERY_GOAL_ID,
+} from '../utils/voiceMastery';
 import {
   addDays,
   formatDurationShort,
@@ -42,6 +57,28 @@ const PRESET_MISSED_REASONS = [
   'Forgot',
   'Not feeling well',
 ] as const;
+
+interface ConfettiParticle {
+  tx: string;
+  ty: string;
+  rot: string;
+  colorClass: string;
+  shapeClass: string;
+  delayMs: number;
+}
+
+const CELEBRATION_CONFETTI: ConfettiParticle[] = [
+  { tx: '-34px', ty: '-28px', rot: '-42deg', colorClass: 'bg-[#1E5B45] dark:bg-[#4CA683]', shapeClass: 'w-2 h-1 rounded-full', delayMs: 0 },
+  { tx: '-18px', ty: '-40px', rot: '28deg', colorClass: 'bg-[#D97706] dark:bg-[#F59E0B]', shapeClass: 'w-1.5 h-1.5 rounded-full', delayMs: 25 },
+  { tx: '2px', ty: '-42px', rot: '-18deg', colorClass: 'bg-[#34D399] dark:bg-[#6EE7B7]', shapeClass: 'w-2 h-1 rounded-full', delayMs: 10 },
+  { tx: '20px', ty: '-36px', rot: '46deg', colorClass: 'bg-[#1E5B45] dark:bg-[#4CA683]', shapeClass: 'w-1.5 h-1.5 rounded-xs', delayMs: 35 },
+  { tx: '36px', ty: '-24px', rot: '64deg', colorClass: 'bg-[#B45309] dark:bg-[#FBBF24]', shapeClass: 'w-2 h-1 rounded-full', delayMs: 15 },
+  { tx: '40px', ty: '-4px', rot: '22deg', colorClass: 'bg-[#34D399] dark:bg-[#6EE7B7]', shapeClass: 'w-1.5 h-1.5 rounded-full', delayMs: 40 },
+  { tx: '28px', ty: '16px', rot: '-35deg', colorClass: 'bg-[#D6CFC4] dark:bg-[#A39D93]', shapeClass: 'w-2 h-1 rounded-full', delayMs: 20 },
+  { tx: '-26px', ty: '14px', rot: '50deg', colorClass: 'bg-[#D97706] dark:bg-[#F59E0B]', shapeClass: 'w-1.5 h-1.5 rounded-xs', delayMs: 30 },
+  { tx: '-40px', ty: '-6px', rot: '-58deg', colorClass: 'bg-[#34D399] dark:bg-[#6EE7B7]', shapeClass: 'w-1.5 h-1.5 rounded-full', delayMs: 15 },
+  { tx: '8px', ty: '20px', rot: '30deg', colorClass: 'bg-[#1E5B45] dark:bg-[#4CA683]', shapeClass: 'w-1.5 h-1.5 rounded-full', delayMs: 45 },
+];
 
 interface TodayScreenProps {
   goals: Goal[];
@@ -64,6 +101,8 @@ interface TodayScreenProps {
   onOpenSettings: () => void;
   settingsOpen: boolean;
   onEditGoal: (goal: Goal) => void;
+  voiceMastery: VoiceMasteryState;
+  onOpenVoiceScreen: () => void;
 }
 
 function getCategoryLabel(goal: Goal): string {
@@ -91,14 +130,21 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
   onOpenSettings,
   settingsOpen,
   onEditGoal,
+  voiceMastery,
+  onOpenVoiceScreen,
 }) => {
   const [inspectGoalId, setInspectGoalId] = useState<string | null>(null);
   const [showRetroactivePicker, setShowRetroactivePicker] = useState(false);
   const [showMobileDateStrip, setShowMobileDateStrip] = useState(false);
+  const [showQuickFocus, setShowQuickFocus] = useState(false);
+  const [celebratingGoals, setCelebratingGoals] = useState<Record<string, number>>({});
   const [customReasonDraft, setCustomReasonDraft] = useState('');
+  const prevCompletionRef = useRef<{ dateKey: string; map: Record<string, boolean> } | null>(null);
+  const celebrationTimersRef = useRef<Record<string, number>>({});
   const [permStatus, setPermStatus] = useState<AndroidAlarmPermissionStatus>({
     platform: androidAlarms.isNativeAndroid() ? 'android' : 'web',
     notifications: 'prompt',
+    microphone: 'prompt',
     exactAlarms: false,
     batteryOptimizationIgnored: false,
   });
@@ -130,11 +176,83 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
     [goals, logs, selectedDate]
   );
 
+  // Detect newly completed goals on the active date to trigger subtle celebration animation
+  useEffect(() => {
+    const nextMap: Record<string, boolean> = {};
+    for (const ev of evaluations) {
+      nextMap[ev.goal.id] = ev.isComplete;
+    }
+
+    const prev = prevCompletionRef.current;
+    if (prev && prev.dateKey === selectedDate) {
+      const newlyCompletedIds: string[] = [];
+      for (const ev of evaluations) {
+        if (ev.isComplete && prev.map[ev.goal.id] === false) {
+          newlyCompletedIds.push(ev.goal.id);
+        }
+      }
+
+      if (newlyCompletedIds.length > 0) {
+        const stamp = Date.now();
+        setCelebratingGoals((current) => {
+          const updated = { ...current };
+          for (const id of newlyCompletedIds) {
+            updated[id] = stamp;
+          }
+          return updated;
+        });
+
+        try {
+          if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+            navigator.vibrate(16);
+          }
+        } catch {
+          // Ignore unsupported vibration
+        }
+
+        for (const id of newlyCompletedIds) {
+          const existingTimer = celebrationTimersRef.current[id];
+          if (existingTimer) {
+            window.clearTimeout(existingTimer);
+          }
+          celebrationTimersRef.current[id] = window.setTimeout(() => {
+            setCelebratingGoals((current) => {
+              if (current[id] !== stamp) return current;
+              const copy = { ...current };
+              delete copy[id];
+              return copy;
+            });
+            delete celebrationTimersRef.current[id];
+          }, 820);
+        }
+      }
+    } else if (prev && prev.dateKey !== selectedDate) {
+      // Clear any active bursts when switching dates
+      Object.values(celebrationTimersRef.current).forEach((timerId) =>
+        window.clearTimeout(timerId)
+      );
+      celebrationTimersRef.current = {};
+      setCelebratingGoals({});
+    }
+
+    prevCompletionRef.current = { dateKey: selectedDate, map: nextMap };
+  }, [evaluations, selectedDate]);
+
+  useEffect(() => {
+    return () => {
+      Object.values(celebrationTimersRef.current).forEach((timerId) =>
+        window.clearTimeout(timerId)
+      );
+    };
+  }, []);
+
   const { timedTasks, unscheduledTasks } = useMemo(() => {
     const timed: ScheduledGoalEvaluation[] = [];
     const unscheduled: ScheduledGoalEvaluation[] = [];
 
     for (const ev of evaluations) {
+      // Rendered inside its dedicated Voice & English Mastery module card above
+      if (ev.goal.id === VOICE_MASTERY_GOAL_ID) continue;
       if (ev.goal.reminder.enabled && ev.goal.reminder.timeHHMM) {
         timed.push(ev);
       } else {
@@ -342,6 +460,8 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
   const renderTaskCard = (ev: ScheduledGoalEvaluation) => {
     const { goal, snapshot, log, isComplete, progressFraction } = ev;
     const isTimerRunningForThis = activeTimer?.goalId === goal.id;
+    const celebrationKey = celebratingGoals[goal.id];
+    const isCelebrating = Boolean(celebrationKey);
     const currentCount = log?.countValue ?? 0;
     const currentSeconds = log?.durationSeconds ?? 0;
     const completedTopics = goal.topics.filter((t) => t.completed).length;
@@ -353,13 +473,25 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
     return (
       <article
         key={goal.id}
-        className={`rounded-2xl border transition-colors bg-[#FFFFFF] dark:bg-[#1C1B19] ${
-          isTimerRunningForThis
-            ? 'border-[#1E5B45] dark:border-[#4CA683]'
-            : 'border-[#E7E3DC] dark:border-[#2E2C28]'
+        data-celebrating={isCelebrating ? 'true' : undefined}
+        className={`relative rounded-2xl border transition-colors bg-[#FFFFFF] dark:bg-[#1C1B19] ${
+          isCelebrating
+            ? 'border-[#1E5B45] dark:border-[#4CA683] animate-daymark-card-settle'
+            : isTimerRunningForThis
+              ? 'border-[#1E5B45] dark:border-[#4CA683]'
+              : 'border-[#E7E3DC] dark:border-[#2E2C28]'
         }`}
       >
-        <div className="p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        {/* Subtle emerald completion sheen inside the card */}
+        {isCelebrating && (
+          <div
+            key={`wash-${celebrationKey}`}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-2xl bg-[#1E5B45]/[0.07] dark:bg-[#4CA683]/[0.11] animate-daymark-card-wash"
+          />
+        )}
+
+        <div className="relative p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           {/* Task Title, Single-Line Time & Metadata/Progress Below (tappable for details/corrections) */}
           <button
             type="button"
@@ -368,15 +500,28 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
           >
             {/* Row 1: Title gets most of the card width; time stays on one line */}
             <div className="flex items-start justify-between gap-2.5">
-              <h3
-                className={`flex-1 min-w-0 text-[16px] font-semibold leading-snug break-words transition-colors ${
-                  isComplete
-                    ? 'line-through text-[#6B655E] dark:text-[#A39D93]'
-                    : 'text-[#1C1917] dark:text-[#F4F1EC] group-hover:text-[#1E5B45] dark:group-hover:text-[#4CA683]'
-                }`}
-              >
-                {goal.name}
-              </h3>
+              <div className="flex items-start gap-2 flex-1 min-w-0">
+                {isComplete && (
+                  <span
+                    key={celebrationKey ? `badge-${celebrationKey}` : 'badge-static'}
+                    aria-hidden="true"
+                    className={`mt-0.5 w-5 h-5 rounded-full bg-[#1E5B45]/14 dark:bg-[#4CA683]/20 text-[#1E5B45] dark:text-[#4CA683] inline-flex items-center justify-center shrink-0 ${
+                      isCelebrating ? 'animate-daymark-check-pop' : ''
+                    }`}
+                  >
+                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                  </span>
+                )}
+                <h3
+                  className={`flex-1 min-w-0 text-[16px] font-semibold leading-snug break-words transition-colors ${
+                    isComplete
+                      ? 'line-through text-[#6B655E] dark:text-[#A39D93]'
+                      : 'text-[#1C1917] dark:text-[#F4F1EC] group-hover:text-[#1E5B45] dark:group-hover:text-[#4CA683]'
+                  }`}
+                >
+                  {goal.name}
+                </h3>
+              </div>
 
               {goal.reminder.enabled && goal.reminder.timeHHMM && (
                 <span className="inline-flex items-center gap-1 pt-0.5 font-mono tabular-nums text-xs font-medium text-[#1C1917] dark:text-[#F4F1EC] whitespace-nowrap shrink-0">
@@ -445,7 +590,32 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
           </button>
 
           {/* Primary Action Button — below title & progress on narrow screens, right side on sm+ */}
-          <div className="w-full sm:w-auto shrink-0 flex items-center">
+          <div className="relative w-full sm:w-auto shrink-0 flex items-center">
+            {/* Subtle celebratory confetti burst + ripple anchored on the action button */}
+            {isCelebrating && (
+              <div
+                key={`confetti-${celebrationKey}`}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible z-20"
+              >
+                <span className="absolute w-10 h-10 rounded-full border-2 border-[#1E5B45]/50 dark:border-[#4CA683]/60 animate-daymark-ring-ripple" />
+                {CELEBRATION_CONFETTI.map((particle, idx) => (
+                  <span
+                    key={idx}
+                    className={`absolute ${particle.shapeClass} ${particle.colorClass} animate-daymark-confetti`}
+                    style={
+                      {
+                        '--tx': particle.tx,
+                        '--ty': particle.ty,
+                        '--rot': particle.rot,
+                        animationDelay: `${particle.delayMs}ms`,
+                      } as React.CSSProperties
+                    }
+                  />
+                ))}
+              </div>
+            )}
+
             {snapshot.targetType === 'done' && (
               <button
                 type="button"
@@ -456,7 +626,11 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                     : 'bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] hover:bg-[#164635] dark:hover:bg-[#5BB894]'
                 }`}
               >
-                <Check className="w-4 h-4 shrink-0" />
+                <Check
+                  className={`w-4 h-4 shrink-0 ${
+                    isCelebrating ? 'animate-daymark-check-pop stroke-[2.75]' : ''
+                  }`}
+                />
                 <span>{isComplete ? 'Done' : 'Mark Done'}</span>
               </button>
             )}
@@ -471,7 +645,11 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                     : 'bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] hover:bg-[#164635] dark:hover:bg-[#5BB894]'
                 }`}
               >
-                <Plus className="w-4 h-4 shrink-0" />
+                {isCelebrating ? (
+                  <Check className="w-4 h-4 shrink-0 animate-daymark-check-pop stroke-[2.75]" />
+                ) : (
+                  <Plus className="w-4 h-4 shrink-0" />
+                )}
                 <span>+1 {unitCapitalized}</span>
               </button>
             )}
@@ -623,6 +801,33 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
             </button>
           </div>
 
+          {/* Quick Focus 1–3 Min Deep Breathing Trigger */}
+          <div className="mt-2.5 pt-2.5 border-t border-[#E7E3DC] dark:border-[#2E2C28]">
+            <button
+              type="button"
+              onClick={() => setShowQuickFocus(true)}
+              aria-label="Open Quick Focus breathing timer"
+              className="w-[calc(100%+1rem)] min-h-[44px] -my-2 -mx-2 px-2 rounded-xl flex items-center justify-between gap-2 text-left hover:bg-[#F2EFE9] dark:hover:bg-[#252320] transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <Wind className="w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" />
+                <span className="text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] whitespace-nowrap shrink-0">
+                  Quick Focus
+                </span>
+                <span aria-hidden="true" className="text-xs text-[#6B655E] dark:text-[#A39D93]">
+                  ·
+                </span>
+                <span className="text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
+                  1–3 min breathing
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#1E5B45] dark:text-[#4CA683] whitespace-nowrap shrink-0">
+                <span>Breathe</span>
+                <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+              </span>
+            </button>
+          </div>
+
           {!isToday && (
             <div className="mt-2.5 pt-2.5 border-t border-[#E7E3DC] dark:border-[#2E2C28] flex items-center justify-between gap-2">
               <span className="text-xs text-[#B45309] dark:text-[#F59E0B] font-medium truncate">
@@ -725,7 +930,66 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
 
       {/* Right Column on Desktop / Immediately Below Compact Summary on Mobile */}
       <div className="lg:col-span-8 space-y-5">
-        {evaluations.length === 0 ? (
+        {/* Compact Quick-Launch Card for Dedicated Voice & English Tab */}
+        {(() => {
+          const vChecks = voiceMastery.dailyChecks[selectedDate];
+          const vDone = countVoiceChecks(vChecks);
+          const vComplete = vDone === 3;
+          const vStats = computeVoiceMasteryStats(voiceMastery.dailyChecks, today);
+          const vTotalMin =
+            voiceMastery.durations.warmupMin +
+            voiceMastery.durations.speakingMin +
+            voiceMastery.durations.readingMin;
+          return (
+            <article className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <Mic className="w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" />
+                  <h3
+                    className={`text-[16px] font-semibold leading-snug truncate ${
+                      vComplete
+                        ? 'line-through text-[#6B655E] dark:text-[#A39D93]'
+                        : 'text-[#1C1917] dark:text-[#F4F1EC]'
+                    }`}
+                  >
+                    Voice &amp; English Mastery
+                  </h3>
+                </div>
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#6B655E] dark:text-[#A39D93]">
+                  <span className="font-mono tabular-nums">
+                    {vDone}/3 drills · {vTotalMin}m
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="inline-flex items-center gap-1 font-mono tabular-nums text-[#B45309] dark:text-[#F59E0B] font-medium">
+                    <Flame className="w-3.5 h-3.5 shrink-0" />
+                    {vStats.currentStreak}d streak ({vStats.totalCompletedDays}/90)
+                  </span>
+                </div>
+                <div className="mt-2 h-1.5 w-full rounded-full bg-[#F2EFE9] dark:bg-[#252320] overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#1E5B45] dark:bg-[#4CA683] transition-all duration-200"
+                    style={{ width: `${Math.round((vDone / 3) * 100)}%` }}
+                  />
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={onOpenVoiceScreen}
+                className={`w-full sm:w-auto min-h-[48px] px-4 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  vComplete
+                    ? 'border border-[#1E5B45]/30 dark:border-[#4CA683]/40 bg-[#1E5B45]/10 dark:bg-[#4CA683]/15 text-[#1E5B45] dark:text-[#4CA683]'
+                    : 'bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] hover:bg-[#164635] dark:hover:bg-[#5BB894]'
+                }`}
+              >
+                <span>{vComplete ? 'Done · Review' : 'Open Practice'}</span>
+                <ChevronRight className="w-4 h-4 shrink-0" />
+              </button>
+            </article>
+          );
+        })()}
+
+        {timedTasks.length === 0 && unscheduledTasks.length === 0 ? (
           <div className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-6 sm:p-8 text-center">
             <h2 className="text-base font-semibold text-[#1C1917] dark:text-[#F4F1EC]">
               {isToday
@@ -826,9 +1090,9 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="inspect-task-title"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs sm:p-4"
+          className="fixed inset-0 z-50 pt-safe-top flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs sm:p-4"
         >
-          <div className="w-full sm:max-w-md max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 pb-safe-sheet shadow-xl">
+          <div className="w-full sm:max-w-md max-h-full sm:max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 pb-safe-sheet shadow-xl">
             <div className="w-10 h-1.5 rounded-full bg-[#E7E3DC] dark:bg-[#2E2C28] mx-auto mb-3 sm:hidden" />
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -1101,6 +1365,11 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {/* Quick Focus Breathing Overlay */}
+      {showQuickFocus && (
+        <QuickFocusBreathingOverlay onClose={() => setShowQuickFocus(false)} />
       )}
     </div>
   );

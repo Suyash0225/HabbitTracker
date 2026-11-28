@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   BarChart3,
   CheckCircle2,
+  Mic,
   Moon,
   Plus,
   SlidersHorizontal,
@@ -16,6 +17,7 @@ import { ProgressScreen } from './components/ProgressScreen';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { ActiveTimerBar, TaskTimerModal } from './components/TaskTimerModal';
 import { TodayScreen } from './components/TodayScreen';
+import { VoiceMasteryCard } from './components/VoiceMasteryCard';
 import { WakeUpAlarmOverlay } from './components/WakeUpAlarmOverlay';
 import { useAppStore } from './store/useAppStore';
 import { AppScreen, Goal, TimerMode } from './types';
@@ -116,7 +118,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#121110] text-[#1C1917] dark:text-[#F4F1EC] transition-colors">
+    <div className="min-h-[100dvh] flex flex-col bg-[#FAF8F5] dark:bg-[#121110] text-[#1C1917] dark:text-[#F4F1EC] transition-colors">
       <OfflineIndicator />
 
       {/* Top Navigation Bar — Desktop 3-Zone Contract / Mobile Compact 48px Bar + Status Bar Safe Area */}
@@ -131,7 +133,7 @@ export default function App() {
             Daymark
           </button>
 
-          {/* Zone 2: Desktop Navigation Links (3 main screens) */}
+          {/* Zone 2: Desktop Navigation Links (4 main screens) */}
           <nav
             aria-label="Primary navigation"
             className="hidden lg:flex items-center gap-8 text-sm font-medium"
@@ -140,6 +142,7 @@ export default function App() {
               [
                 { id: 'today', label: 'Today' },
                 { id: 'goals', label: 'Goals' },
+                { id: 'voice', label: 'Voice' },
                 { id: 'progress', label: 'Progress' },
               ] as const
             ).map((item) => (
@@ -215,7 +218,7 @@ export default function App() {
 
       {/* Main Content Workspace (generous bottom padding clears + Add Goal, ActiveTimerBar, bottom nav & Android gesture area) */}
       <main
-        className={`max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3 sm:pt-4 lg:pt-6 ${
+        className={`w-full flex-1 max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3 sm:pt-4 lg:pt-6 ${
           state.activeTimer
             ? screen === 'today'
               ? 'pb-[calc(232px+var(--safe-bottom))] lg:pb-24'
@@ -247,6 +250,8 @@ export default function App() {
             onOpenSettings={() => setShowSettings(true)}
             settingsOpen={showSettings}
             onEditGoal={openEditGoal}
+            voiceMastery={state.voiceMastery}
+            onOpenVoiceScreen={() => setScreen('voice')}
           />
         )}
 
@@ -258,6 +263,19 @@ export default function App() {
             onSetStatus={store.setGoalStatus}
             onToggleReminder={store.toggleGoalReminder}
             onToggleTopic={store.toggleStudyTopic}
+          />
+        )}
+
+        {screen === 'voice' && (
+          <VoiceMasteryCard
+            selectedDate={selectedDate}
+            onSelectDate={setSelectedDate}
+            voiceMastery={state.voiceMastery}
+            onToggleCheck={store.toggleVoiceCheck}
+            onSetCheck={store.setVoiceCheck}
+            onUpdateDurations={store.updateVoiceDurations}
+            onSaveScript={store.saveVoiceScript}
+            onSaveFeedback={store.saveVoiceFeedback}
           />
         )}
 
@@ -301,16 +319,17 @@ export default function App() {
         />
       )}
 
-      {/* Mobile Fixed 3-Tab Bottom Bar (60px + Android bottom gesture inset; combined with 48px top bar <= 15% cap) */}
+      {/* Mobile Fixed 4-Tab Bottom Bar (60px + Android bottom gesture inset; combined with 48px top bar <= 15% cap) */}
       <nav
         aria-label="Mobile navigation"
         className="lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF]/95 dark:bg-[#1C1B19]/95 backdrop-blur-md pb-safe-nav"
       >
-        <div className="grid grid-cols-3 h-[60px]">
+        <div className="grid grid-cols-4 h-[60px]">
           {(
             [
               { id: 'today', label: 'Today', Icon: CheckCircle2 },
               { id: 'goals', label: 'Goals', Icon: Target },
+              { id: 'voice', label: 'Voice', Icon: Mic },
               { id: 'progress', label: 'Progress', Icon: BarChart3 },
             ] as const
           ).map(({ id, label, Icon }) => {
@@ -339,6 +358,7 @@ export default function App() {
         <GoalEditorSheet
           existingGoal={editingGoal}
           defaultToneId={state.preferences.defaultToneId}
+          customToneName={state.preferences.customToneName}
           onSave={handleSaveGoal}
           onClose={() => {
             setShowGoalEditor(false);
@@ -370,7 +390,7 @@ export default function App() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 pt-safe-top pb-safe-nav flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
         >
           <div className="w-full max-w-sm rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-6 shadow-xl">
             <h2 className="text-base font-bold font-display text-[#1C1917] dark:text-[#F4F1EC]">
@@ -425,6 +445,10 @@ export default function App() {
         <SettingsDrawer
           preferences={state.preferences}
           onUpdatePreferences={store.updatePreferences}
+          onPickCustomSound={store.pickCustomAlarmSound}
+          onRemoveCustomSound={store.removeCustomAlarmSound}
+          onPreviewCustomSound={store.previewCustomAlarmSound}
+          onStopCustomPreview={store.stopCustomPreview}
           onTestAlarm={store.triggerTestAlarm}
           onExportBackup={store.exportBackupJson}
           onImportBackup={store.importBackupJson}
@@ -435,6 +459,10 @@ export default function App() {
       {activeAlarm && (
         <WakeUpAlarmOverlay
           alarm={activeAlarm}
+          challengeMode={state.preferences.wakeUpChallengeMode}
+          mantraText={state.preferences.wakeUpMantra}
+          onTempMute={store.temporarilyMuteActiveAlarm}
+          onResumeAudio={store.resumeActiveAlarmImmediately}
           onDismiss={store.dismissActiveAlarm}
           onSnooze={store.snoozeActiveAlarm}
         />

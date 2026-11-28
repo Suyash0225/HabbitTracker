@@ -11,6 +11,8 @@
   color-scheme: light;
   --safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
   --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --safe-left: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+  --safe-right: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
   --surface-canvas: #FAF8F5;
   --surface-card: #FFFFFF;
   --surface-subtle: #F2EFE9;
@@ -84,6 +86,96 @@ h1, h2, h3, .font-display {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes daymark-confetti-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(calc(var(--tx) * 0.45), calc(var(--ty) * 0.45), 0) scale(1.05) rotate(calc(var(--rot) * 0.45));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx), calc(var(--ty) + 12px), 0) scale(0.7) rotate(var(--rot));
+  }
+}
+
+@keyframes daymark-check-pop {
+  0% {
+    transform: scale(0.55);
+  }
+  45% {
+    transform: scale(1.24);
+  }
+  75% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes daymark-ring-ripple {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+@keyframes daymark-card-settle {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.012);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes daymark-card-wash {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-daymark-confetti {
+  animation: daymark-confetti-burst 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-daymark-check-pop {
+  animation: daymark-check-pop 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform;
+}
+
+.animate-daymark-ring-ripple {
+  animation: daymark-ring-ripple 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-daymark-card-settle {
+  animation: daymark-card-settle 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.animate-daymark-card-wash {
+  animation: daymark-card-wash 720ms ease-out forwards;
+  will-change: opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {

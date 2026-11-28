@@ -10,10 +10,16 @@ import {
   PersistedState,
   TimerMode,
   ToneId,
+  VoiceCoachFeedback,
+  VoiceDailyChecklist,
+  VoiceMasteryDurations,
+  VoicePracticeScript,
 } from '../types';
 import { isLogComplete, makeLogKey, matchesSchedule } from '../utils/analytics';
 import { audioEngine } from '../utils/audio';
+import { deleteCustomAudioFile, saveCustomAudioFile } from '../utils/customSoundStorage';
 import { formatDurationShort, todayKey } from '../utils/date';
+import { countVoiceChecks, VOICE_MASTERY_GOAL_ID } from '../utils/voiceMastery';
 import { Capacitor } from '@capacitor/core';
 import { androidAlarms } from '../native/androidAlarms';
 import { loadPersistedState, savePersistedState, validateImportedState } from './storage';
@@ -140,6 +146,57 @@ export function useAppStore() {
     void androidAlarms.syncGoalReminders(state.goals);
   }, [state.goals]);
 
+  // Sync wake-up anti-sleep challenge mode & mantra to Android SharedPreferences
+  useEffect(() => {
+    void androidAlarms.saveWakeUpChallengeConfig(
+      state.preferences.wakeUpChallengeMode,
+      state.preferences.wakeUpMantra
+    );
+  }, [state.preferences.wakeUpChallengeMode, state.preferences.wakeUpMantra]);
+
+  // Sync whether custom phone audio should play for native Android wake-up alarms
+  useEffect(() => {
+    void androidAlarms.setUseCustomAlarmSound(state.preferences.defaultToneId === 'custom');
+  }, [state.preferences.defaultToneId]);
+
+  // Hydrate custom phone audio on startup (IndexedDB on web, internal storage info on native Android)
+  useEffect(() => {
+    let active = true;
+    const hydrate = async () => {
+      if (androidAlarms.isNativeAndroid()) {
+        const info = await androidAlarms.getCustomAlarmSoundInfo();
+        if (!active) return;
+        if (info.hasCustom && info.name) {
+          setState((prev) =>
+            prev.preferences.customToneName === info.name
+              ? prev
+              : {
+                  ...prev,
+                  preferences: { ...prev.preferences, customToneName: info.name },
+                }
+          );
+        }
+      } else {
+        const loadedName = await audioEngine.loadCustomAudioFromStorage();
+        if (!active) return;
+        if (loadedName) {
+          setState((prev) =>
+            prev.preferences.customToneName === loadedName
+              ? prev
+              : {
+                  ...prev,
+                  preferences: { ...prev.preferences, customToneName: loadedName },
+                }
+          );
+        }
+      }
+    };
+    void hydrate();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Sync running countdown timer completion alert with native Android AlarmManager
   useEffect(() => {
     const timer = state.activeTimer;
@@ -249,6 +306,10 @@ export function useAppStore() {
         if (isLogComplete(log, goal.targetType, goal.targetValue)) continue;
 
         if (goal.reminder.isWakeUpAlarm) {
+          const effectiveTone: ToneId =
+            state.preferences.defaultToneId === 'custom' && audioEngine.hasCustomAudio()
+              ? 'custom'
+              : goal.reminder.toneId;
           const alert: ActiveAlarmAlert = {
             id: fireKey,
             goalId: goal.id,
@@ -256,11 +317,11 @@ export function useAppStore() {
             subtitle: 'Wake-up alarm',
             timeHHMM: goal.reminder.timeHHMM,
             isWakeUpAlarm: true,
-            toneId: goal.reminder.toneId,
+            toneId: effectiveTone,
           };
           setActiveAlarm(alert);
-          audioEngine.startAlarmLoop(goal.reminder.toneId, state.preferences.vibrationEnabled);
-          showBrowserNotification(`Alarm: ${goal.name}`, 'Tap to dismiss or snooze your wake-up alarm.');
+          audioEngine.startAlarmLoop(effectiveTone, state.preferences.vibrationEnabled);
+          showBrowserNotification(`Alarm: ${goal.name}`, 'Complete your wake-up challenge to stop.');
         } else {
           audioEngine.playToneOnce(goal.reminder.toneId, state.preferences.vibrationEnabled);
           showBrowserNotification(`Reminder: ${goal.name}`, `Scheduled for ${hhmm}`);
@@ -271,7 +332,7 @@ export function useAppStore() {
 
     const handle = window.setInterval(checkReminders, 1000);
     return () => window.clearInterval(handle);
-  }, [pushToast, state.goals, state.logs, state.preferences.vibrationEnabled]);
+  }, [pushToast, state.goals, state.logs, state.preferences.defaultToneId, state.preferences.vibrationEnabled]);
 
   // --- Goal CRUD (preserves past completion records & schedule history) ---
 
@@ -719,34 +780,52 @@ export function useAppStore() {
         void androidAlarms.triggerNativeTestAlarm(
           isWakeUpAlarm ? 'Wake-up Alarm Test' : 'Daymark Reminder Test',
           chosenTone,
-          isWakeUpAlarm
+          isWakeUpAlarm,
+          state.preferences.wakeUpChallengeMode,
+          state.preferences.wakeUpMantra
         );
+        if (!isWakeUpAlarm) {
+          pushToast('Played test reminder chime');
+        }
+        return;
       }
 
       if (isWakeUpAlarm) {
         const alert: ActiveAlarmAlert = {
           id: `test-alarm-${Date.now()}`,
           title: 'Wake-up Alarm Test',
-          subtitle: 'Checking sound & vibration on your device',
+          subtitle: 'Anti-sleep challenge active',
           timeHHMM: new Date().toTimeString().slice(0, 5),
           isWakeUpAlarm: true,
           toneId: chosenTone,
           isTest: true,
         };
         setActiveAlarm(alert);
-        if (!androidAlarms.isNativeAndroid()) {
-          audioEngine.startAlarmLoop(chosenTone, state.preferences.vibrationEnabled);
-        }
+        audioEngine.startAlarmLoop(chosenTone, state.preferences.vibrationEnabled);
       } else {
-        if (!androidAlarms.isNativeAndroid()) {
-          audioEngine.playToneOnce(chosenTone, state.preferences.vibrationEnabled);
-          showBrowserNotification('Daymark Test Reminder', 'Reminder tone played successfully.');
-        }
+        audioEngine.playToneOnce(chosenTone, state.preferences.vibrationEnabled);
+        showBrowserNotification('Daymark Test Reminder', 'Reminder tone played successfully.');
         pushToast('Played test reminder chime');
       }
     },
-    [pushToast, state.preferences.defaultToneId, state.preferences.vibrationEnabled]
+    [
+      pushToast,
+      state.preferences.defaultToneId,
+      state.preferences.vibrationEnabled,
+      state.preferences.wakeUpChallengeMode,
+      state.preferences.wakeUpMantra,
+    ]
   );
+
+  const temporarilyMuteActiveAlarm = useCallback((durationMs = 8500) => {
+    audioEngine.temporarilyMuteLoop(durationMs);
+    void androidAlarms.temporarilyMuteNativeAlarm(durationMs);
+  }, []);
+
+  const resumeActiveAlarmImmediately = useCallback(() => {
+    audioEngine.resumeAlarmLoopImmediately();
+    void androidAlarms.resumeNativeAlarmAudio();
+  }, []);
 
   const dismissActiveAlarm = useCallback(
     (markGoalDone = false) => {
@@ -754,7 +833,9 @@ export function useAppStore() {
       void androidAlarms.dismissActiveNativeAlarm();
       if (markGoalDone && activeAlarm?.goalId) {
         upsertLog(todayKey(), activeAlarm.goalId, (c) => ({ ...c, completed: true }));
-        pushToast(`Dismissed alarm & marked "${activeAlarm.title}" done`);
+        pushToast(`Alarm stopped & "${activeAlarm.title}" marked done`);
+      } else if (activeAlarm) {
+        pushToast(activeAlarm.isTest ? 'Wake-up challenge passed — test alarm stopped' : 'Alarm stopped');
       }
       setActiveAlarm(null);
     },
@@ -783,6 +864,254 @@ export function useAppStore() {
       preferences: { ...prev.preferences, ...patch },
     }));
   }, []);
+
+  const pickCustomAlarmSound = useCallback(
+    async (webFile?: File): Promise<boolean> => {
+      if (androidAlarms.isNativeAndroid()) {
+        const res = await androidAlarms.pickCustomAlarmSound();
+        if (!res.picked) return false;
+        const cleanName = (res.name || 'Custom Alarm Tune').trim();
+        setState((prev) => ({
+          ...prev,
+          preferences: {
+            ...prev.preferences,
+            defaultToneId: 'custom',
+            customToneName: cleanName,
+          },
+        }));
+        pushToast(`Alarm tune set: ${cleanName}`);
+        return true;
+      }
+
+      if (!webFile) return false;
+      const cleanName = webFile.name.trim() || 'Custom Alarm Tune';
+      audioEngine.setCustomAudioBlob(webFile);
+      await saveCustomAudioFile(webFile, cleanName);
+      setState((prev) => ({
+        ...prev,
+        preferences: {
+          ...prev.preferences,
+          defaultToneId: 'custom',
+          customToneName: cleanName,
+        },
+      }));
+      pushToast(`Alarm tune set: ${cleanName}`);
+      return true;
+    },
+    [pushToast]
+  );
+
+  const removeCustomAlarmSound = useCallback(async () => {
+    audioEngine.clearCustomAudio();
+    await deleteCustomAudioFile();
+    await androidAlarms.clearCustomAlarmSound();
+    setState((prev) => ({
+      ...prev,
+      preferences: {
+        ...prev.preferences,
+        defaultToneId:
+          prev.preferences.defaultToneId === 'custom' ? 'classic-alarm' : prev.preferences.defaultToneId,
+        customToneName: undefined,
+      },
+    }));
+    pushToast('Custom alarm tune removed');
+  }, [pushToast]);
+
+  const previewCustomAlarmSound = useCallback(async (): Promise<boolean> => {
+    if (androidAlarms.isNativeAndroid()) {
+      return await androidAlarms.previewCustomAlarmSound();
+    }
+    audioEngine.unlock();
+    return audioEngine.previewCustomAudio(5000);
+  }, []);
+
+  const stopCustomPreview = useCallback(() => {
+    audioEngine.stopCustomPreview();
+    void androidAlarms.stopCustomPreview();
+  }, []);
+
+  // --- Voice & English Mastery Actions (synced with daily streak goal) ---
+
+  const setVoiceCheck = useCallback(
+    (dateKey: string, field: keyof VoiceDailyChecklist, value: boolean) => {
+      setState((prev) => {
+        const existingCheck: VoiceDailyChecklist = prev.voiceMastery.dailyChecks[dateKey] ?? {
+          warmup: false,
+          speaking: false,
+          reading: false,
+        };
+        if (existingCheck[field] === value) return prev;
+        const nextCheck: VoiceDailyChecklist = {
+          ...existingCheck,
+          [field]: value,
+        };
+        const doneCount = countVoiceChecks(nextCheck);
+        const logKey = makeLogKey(dateKey, VOICE_MASTERY_GOAL_ID);
+        const existingLog: DailyLog = prev.logs[logKey] ?? {
+          dateKey,
+          goalId: VOICE_MASTERY_GOAL_ID,
+          completed: false,
+          countValue: 0,
+          durationSeconds: 0,
+          sessions: [],
+          updatedAt: new Date().toISOString(),
+        };
+        return {
+          ...prev,
+          voiceMastery: {
+            ...prev.voiceMastery,
+            dailyChecks: {
+              ...prev.voiceMastery.dailyChecks,
+              [dateKey]: nextCheck,
+            },
+          },
+          logs: {
+            ...prev.logs,
+            [logKey]: {
+              ...existingLog,
+              countValue: doneCount,
+              completed: doneCount === 3,
+              updatedAt: new Date().toISOString(),
+            },
+          },
+        };
+      });
+    },
+    []
+  );
+
+  const toggleVoiceCheck = useCallback(
+    (dateKey: string, field: keyof VoiceDailyChecklist) => {
+      setState((prev) => {
+        const existingCheck: VoiceDailyChecklist = prev.voiceMastery.dailyChecks[dateKey] ?? {
+          warmup: false,
+          speaking: false,
+          reading: false,
+        };
+        const nextCheck: VoiceDailyChecklist = {
+          ...existingCheck,
+          [field]: !existingCheck[field],
+        };
+        const doneCount = countVoiceChecks(nextCheck);
+        const logKey = makeLogKey(dateKey, VOICE_MASTERY_GOAL_ID);
+        const existingLog: DailyLog = prev.logs[logKey] ?? {
+          dateKey,
+          goalId: VOICE_MASTERY_GOAL_ID,
+          completed: false,
+          countValue: 0,
+          durationSeconds: 0,
+          sessions: [],
+          updatedAt: new Date().toISOString(),
+        };
+        return {
+          ...prev,
+          voiceMastery: {
+            ...prev.voiceMastery,
+            dailyChecks: {
+              ...prev.voiceMastery.dailyChecks,
+              [dateKey]: nextCheck,
+            },
+          },
+          logs: {
+            ...prev.logs,
+            [logKey]: {
+              ...existingLog,
+              countValue: doneCount,
+              completed: doneCount === 3,
+              updatedAt: new Date().toISOString(),
+            },
+          },
+        };
+      });
+    },
+    []
+  );
+
+  const updateVoiceDurations = useCallback((patch: Partial<VoiceMasteryDurations>) => {
+    setState((prev) => {
+      const curr = prev.voiceMastery.durations;
+      const clamp = (val: number | undefined, fallback: number, min: number, max: number) =>
+        val === undefined ? fallback : Math.max(min, Math.min(max, Math.round(val)));
+      return {
+        ...prev,
+        voiceMastery: {
+          ...prev.voiceMastery,
+          durations: {
+            warmupMin: clamp(patch.warmupMin, curr.warmupMin, 1, 30),
+            speakingMin: clamp(patch.speakingMin, curr.speakingMin, 1, 30),
+            readingMin: clamp(patch.readingMin, curr.readingMin, 1, 60),
+            recordingMaxSec: clamp(patch.recordingMaxSec, curr.recordingMaxSec, 15, 180),
+            guidedStepSec: clamp(patch.guidedStepSec, curr.guidedStepSec, 15, 180),
+          },
+        },
+      };
+    });
+  }, []);
+
+  const saveVoiceScript = useCallback((dateKey: string, script: VoicePracticeScript) => {
+    setState((prev) => ({
+      ...prev,
+      voiceMastery: {
+        ...prev.voiceMastery,
+        dailyScripts: {
+          ...prev.voiceMastery.dailyScripts,
+          [dateKey]: script,
+        },
+      },
+    }));
+  }, []);
+
+  const saveVoiceFeedback = useCallback(
+    (dateKey: string, feedback: VoiceCoachFeedback) => {
+      setState((prev) => {
+        const existingCheck: VoiceDailyChecklist = prev.voiceMastery.dailyChecks[dateKey] ?? {
+          warmup: false,
+          speaking: false,
+          reading: false,
+        };
+        const nextCheck: VoiceDailyChecklist = {
+          ...existingCheck,
+          speaking: true,
+        };
+        const doneCount = countVoiceChecks(nextCheck);
+        const logKey = makeLogKey(dateKey, VOICE_MASTERY_GOAL_ID);
+        const existingLog: DailyLog = prev.logs[logKey] ?? {
+          dateKey,
+          goalId: VOICE_MASTERY_GOAL_ID,
+          completed: false,
+          countValue: 0,
+          durationSeconds: 0,
+          sessions: [],
+          updatedAt: new Date().toISOString(),
+        };
+        return {
+          ...prev,
+          voiceMastery: {
+            ...prev.voiceMastery,
+            dailyChecks: {
+              ...prev.voiceMastery.dailyChecks,
+              [dateKey]: nextCheck,
+            },
+            feedbackHistory: {
+              ...prev.voiceMastery.feedbackHistory,
+              [dateKey]: feedback,
+            },
+          },
+          logs: {
+            ...prev.logs,
+            [logKey]: {
+              ...existingLog,
+              countValue: doneCount,
+              completed: doneCount === 3,
+              updatedAt: new Date().toISOString(),
+            },
+          },
+        };
+      });
+      pushToast('AI Voice Coach feedback ready & Speaking Practice checked off');
+    },
+    [pushToast]
+  );
 
   const exportBackupJson = useCallback(() => {
     return JSON.stringify(state, null, 2);
@@ -824,9 +1153,20 @@ export function useAppStore() {
     finishTimer,
     discardTimer,
     triggerTestAlarm,
+    temporarilyMuteActiveAlarm,
+    resumeActiveAlarmImmediately,
     dismissActiveAlarm,
     snoozeActiveAlarm,
     updatePreferences,
+    pickCustomAlarmSound,
+    removeCustomAlarmSound,
+    previewCustomAlarmSound,
+    stopCustomPreview,
+    toggleVoiceCheck,
+    setVoiceCheck,
+    updateVoiceDurations,
+    saveVoiceScript,
+    saveVoiceFeedback,
     exportBackupJson,
     importBackupJson,
   };

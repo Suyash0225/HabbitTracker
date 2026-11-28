@@ -7,6 +7,7 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.ServiceInfo;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
@@ -21,6 +22,7 @@ import android.os.Vibrator;
 import android.os.VibratorManager;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
+import java.io.File;
 
 public class AlarmSoundService extends Service {
     public static final String CHANNEL_WAKEUP = "daymark_wakeup_alarm";
@@ -30,14 +32,35 @@ public class AlarmSoundService extends Service {
     public static final String ACTION_START_ALARM = "app.daymark.tracker.ACTION_START_ALARM";
     public static final String ACTION_STOP_ALARM = "app.daymark.tracker.ACTION_STOP_ALARM";
     public static final String ACTION_SNOOZE_ALARM = "app.daymark.tracker.ACTION_SNOOZE_ALARM";
+    public static final String ACTION_TEMP_MUTE = "app.daymark.tracker.ACTION_TEMP_MUTE";
+    public static final String ACTION_RESUME_AUDIO = "app.daymark.tracker.ACTION_RESUME_AUDIO";
+    public static final String EXTRA_MUTE_DURATION_MS = "mute_duration_ms";
+
+    public static final String PREFS_NAME = "daymark_native_alarms";
+    public static final String KEY_CHALLENGE_MODE = "wakeup_challenge_mode";
+    public static final String KEY_CHALLENGE_MANTRA = "wakeup_challenge_mantra";
+    public static final String KEY_CUSTOM_SOUND_PATH = "custom_alarm_sound_path";
+    public static final String KEY_CUSTOM_SOUND_NAME = "custom_alarm_sound_name";
+    public static final String KEY_USE_CUSTOM_SOUND = "use_custom_alarm_sound";
+    public static final String CUSTOM_SOUND_FILENAME = "daymark_custom_alarm_audio";
+    public static final String DEFAULT_MANTRA = "I am awake, focused, and ready to win today";
 
     private static final int FOREGROUND_NOTIF_ID = 9001;
-    private static final long MAX_RING_MS = 5 * 60 * 1000L; // 5-minute safety timeout
+    private static final long MAX_RING_MS = 15 * 60 * 1000L; // 15-minute persistent wake-up timeout
 
     private MediaPlayer mediaPlayer;
     private Vibrator vibrator;
+    private boolean isAlarmActive = false;
+    private boolean currentIsWakeUp = true;
+    private boolean currentIsCountdown = false;
+    private String currentToneId = "classic-alarm";
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable autoStopRunnable = this::stopPlaybackAndSelf;
+    private final Runnable resumeAudioRunnable = () -> {
+        if (isAlarmActive) {
+            startAudioAndVibration(currentIsWakeUp, currentIsCountdown, currentToneId);
+        }
+    };
 
     public static void ensureChannels(Context context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
@@ -97,6 +120,27 @@ public class AlarmSoundService extends Service {
             return START_NOT_STICKY;
         }
 
+        if (ACTION_TEMP_MUTE.equals(action)) {
+            if (isAlarmActive) {
+                long durationMs = intent.getLongExtra(EXTRA_MUTE_DURATION_MS, 10000L);
+                long clamped = Math.max(2000L, Math.min(durationMs, 90000L));
+                stopAudioOnly();
+                handler.removeCallbacks(resumeAudioRunnable);
+                handler.postDelayed(resumeAudioRunnable, clamped);
+            }
+            return START_NOT_STICKY;
+        }
+
+        if (ACTION_RESUME_AUDIO.equals(action)) {
+            if (isAlarmActive) {
+                handler.removeCallbacks(resumeAudioRunnable);
+                if (mediaPlayer == null || !mediaPlayer.isPlaying()) {
+                    startAudioAndVibration(currentIsWakeUp, currentIsCountdown, currentToneId);
+                }
+            }
+            return START_NOT_STICKY;
+        }
+
         if (ACTION_SNOOZE_ALARM.equals(action)) {
             int alarmId = intent.getIntExtra(AlarmReceiver.EXTRA_ALARM_ID, AlarmScheduler.TEST_REQUEST_CODE);
             String goalId = intent.getStringExtra(AlarmReceiver.EXTRA_GOAL_ID);
@@ -123,7 +167,14 @@ public class AlarmSoundService extends Service {
         String toneId = intent.getStringExtra(AlarmReceiver.EXTRA_TONE_ID);
 
         if (title == null) title = isCountdown ? "Timer finished" : "Daymark Wake-up Alarm";
-        if (body == null) body = isCountdown ? "Target duration reached." : "Tap to dismiss or snooze.";
+        if (body == null) body = isCountdown ? "Target duration reached." : "Complete your wake-up challenge to stop.";
+        if (toneId == null) toneId = "classic-alarm";
+
+        isAlarmActive = true;
+        currentIsWakeUp = isWakeUp;
+        currentIsCountdown = isCountdown;
+        currentToneId = toneId;
+        handler.removeCallbacks(resumeAudioRunnable);
 
         Notification notification = buildForegroundNotification(
             alarmId,
@@ -132,7 +183,7 @@ public class AlarmSoundService extends Service {
             body,
             isWakeUp,
             isCountdown,
-            toneId != null ? toneId : "classic-alarm"
+            toneId
         );
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -145,7 +196,7 @@ public class AlarmSoundService extends Service {
             startForeground(FOREGROUND_NOTIF_ID, notification);
         }
 
-        startAudioAndVibration(isWakeUp, isCountdown);
+        startAudioAndVibration(isWakeUp, isCountdown, toneId);
         handler.removeCallbacks(autoStopRunnable);
         handler.postDelayed(autoStopRunnable, isCountdown ? 35_000L : MAX_RING_MS);
 
@@ -175,9 +226,9 @@ public class AlarmSoundService extends Service {
 
         PendingIntent fullScreenPending = PendingIntent.getActivity(this, alarmId, fullScreenIntent, piFlags);
 
-        Intent dismissIntent = new Intent(this, AlarmSoundService.class);
-        dismissIntent.setAction(ACTION_STOP_ALARM);
-        PendingIntent dismissPending = PendingIntent.getService(this, alarmId + 1, dismissIntent, piFlags);
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        String challengeMode = prefs.getString(KEY_CHALLENGE_MODE, "mantra");
+        boolean requireChallenge = isWakeUp && !isCountdown && !"none".equals(challengeMode);
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(
             this,
@@ -185,58 +236,94 @@ public class AlarmSoundService extends Service {
         )
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle(title)
-            .setContentText(body)
+            .setContentText(requireChallenge ? "Complete your wake-up challenge to stop" : body)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOngoing(true)
             .setAutoCancel(false)
-            .setContentIntent(fullScreenPending)
-            .addAction(0, "Dismiss", dismissPending);
+            .setContentIntent(fullScreenPending);
 
-        if (isWakeUp) {
-            Intent snoozeIntent = new Intent(this, AlarmSoundService.class);
-            snoozeIntent.setAction(ACTION_SNOOZE_ALARM);
-            snoozeIntent.putExtra(AlarmReceiver.EXTRA_ALARM_ID, alarmId);
-            snoozeIntent.putExtra(AlarmReceiver.EXTRA_GOAL_ID, goalId);
-            snoozeIntent.putExtra(AlarmReceiver.EXTRA_TITLE, title);
-            snoozeIntent.putExtra(AlarmReceiver.EXTRA_TONE_ID, toneId);
-            PendingIntent snoozePending = PendingIntent.getService(this, alarmId + 2, snoozeIntent, piFlags);
-            builder.addAction(0, "Snooze 5m", snoozePending);
+        if (requireChallenge) {
+            builder.addAction(0, "Open Wake-Up Challenge", fullScreenPending);
             builder.setFullScreenIntent(fullScreenPending, true);
-        } else if (isCountdown) {
-            builder.setFullScreenIntent(fullScreenPending, true);
+        } else {
+            Intent dismissIntent = new Intent(this, AlarmSoundService.class);
+            dismissIntent.setAction(ACTION_STOP_ALARM);
+            PendingIntent dismissPending = PendingIntent.getService(this, alarmId + 1, dismissIntent, piFlags);
+            builder.addAction(0, "Dismiss", dismissPending);
+
+            if (isWakeUp) {
+                Intent snoozeIntent = new Intent(this, AlarmSoundService.class);
+                snoozeIntent.setAction(ACTION_SNOOZE_ALARM);
+                snoozeIntent.putExtra(AlarmReceiver.EXTRA_ALARM_ID, alarmId);
+                snoozeIntent.putExtra(AlarmReceiver.EXTRA_GOAL_ID, goalId);
+                snoozeIntent.putExtra(AlarmReceiver.EXTRA_TITLE, title);
+                snoozeIntent.putExtra(AlarmReceiver.EXTRA_TONE_ID, toneId);
+                PendingIntent snoozePending = PendingIntent.getService(this, alarmId + 2, snoozeIntent, piFlags);
+                builder.addAction(0, "Snooze 5m", snoozePending);
+                builder.setFullScreenIntent(fullScreenPending, true);
+            } else if (isCountdown) {
+                builder.setFullScreenIntent(fullScreenPending, true);
+            }
         }
 
         return builder.build();
     }
 
-    private void startAudioAndVibration(boolean isWakeUp, boolean isCountdown) {
+    private void startAudioAndVibration(boolean isWakeUp, boolean isCountdown, String toneId) {
         stopAudioOnly();
-        Uri uri = RingtoneManager.getDefaultUri(
-            isWakeUp ? RingtoneManager.TYPE_ALARM : RingtoneManager.TYPE_NOTIFICATION
-        );
-        if (uri == null) {
-            uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
-        }
-        if (uri == null) {
-            uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+
+        AudioAttributes attrs = new AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ALARM)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build();
+
+        boolean startedCustom = false;
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        boolean useCustom = prefs.getBoolean(KEY_USE_CUSTOM_SOUND, false);
+        String customPath = prefs.getString(KEY_CUSTOM_SOUND_PATH, null);
+
+        if (((useCustom && isWakeUp) || "custom".equals(toneId)) && customPath != null) {
+            File customFile = new File(customPath);
+            if (customFile.exists() && customFile.length() > 0) {
+                try {
+                    mediaPlayer = new MediaPlayer();
+                    mediaPlayer.setDataSource(customFile.getAbsolutePath());
+                    mediaPlayer.setAudioAttributes(attrs);
+                    mediaPlayer.setLooping(isWakeUp || isCountdown);
+                    mediaPlayer.prepare();
+                    mediaPlayer.start();
+                    startedCustom = true;
+                } catch (Exception ignored) {
+                    stopAudioOnly();
+                    startedCustom = false;
+                }
+            }
         }
 
-        if (uri != null) {
-            try {
-                mediaPlayer = new MediaPlayer();
-                mediaPlayer.setDataSource(this, uri);
-                AudioAttributes attrs = new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ALARM)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build();
-                mediaPlayer.setAudioAttributes(attrs);
-                mediaPlayer.setLooping(isWakeUp || isCountdown);
-                mediaPlayer.prepare();
-                mediaPlayer.start();
-            } catch (Exception ignored) {
-                stopAudioOnly();
+        if (!startedCustom) {
+            Uri uri = RingtoneManager.getDefaultUri(
+                isWakeUp ? RingtoneManager.TYPE_ALARM : RingtoneManager.TYPE_NOTIFICATION
+            );
+            if (uri == null) {
+                uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
+            }
+            if (uri == null) {
+                uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+            }
+
+            if (uri != null) {
+                try {
+                    mediaPlayer = new MediaPlayer();
+                    mediaPlayer.setDataSource(this, uri);
+                    mediaPlayer.setAudioAttributes(attrs);
+                    mediaPlayer.setLooping(isWakeUp || isCountdown);
+                    mediaPlayer.prepare();
+                    mediaPlayer.start();
+                } catch (Exception ignored) {
+                    stopAudioOnly();
+                }
             }
         }
 
@@ -276,7 +363,9 @@ public class AlarmSoundService extends Service {
     }
 
     private void stopPlaybackAndSelf() {
+        isAlarmActive = false;
         handler.removeCallbacks(autoStopRunnable);
+        handler.removeCallbacks(resumeAudioRunnable);
         stopAudioOnly();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             stopForeground(STOP_FOREGROUND_REMOVE);
@@ -288,7 +377,9 @@ public class AlarmSoundService extends Service {
 
     @Override
     public void onDestroy() {
+        isAlarmActive = false;
         handler.removeCallbacks(autoStopRunnable);
+        handler.removeCallbacks(resumeAudioRunnable);
         stopAudioOnly();
         super.onDestroy();
     }

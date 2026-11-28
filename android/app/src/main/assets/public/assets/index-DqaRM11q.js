@@ -11655,6 +11655,81 @@ var BookOpen = createLucideIcon("book-open", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Briefcase = createLucideIcon("briefcase", [["path", {
+	d: "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16",
+	key: "jecpp"
+}], ["rect", {
+	width: "20",
+	height: "14",
+	x: "2",
+	y: "6",
+	rx: "2",
+	key: "i6l2r4"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Calculator = createLucideIcon("calculator", [
+	["rect", {
+		width: "16",
+		height: "20",
+		x: "4",
+		y: "2",
+		rx: "2",
+		key: "1nb95v"
+	}],
+	["line", {
+		x1: "8",
+		x2: "16",
+		y1: "6",
+		y2: "6",
+		key: "x4nwl0"
+	}],
+	["line", {
+		x1: "16",
+		x2: "16",
+		y1: "14",
+		y2: "18",
+		key: "wjye3r"
+	}],
+	["path", {
+		d: "M16 10h.01",
+		key: "1m94wz"
+	}],
+	["path", {
+		d: "M12 10h.01",
+		key: "1nrarc"
+	}],
+	["path", {
+		d: "M8 10h.01",
+		key: "19clt8"
+	}],
+	["path", {
+		d: "M12 14h.01",
+		key: "1etili"
+	}],
+	["path", {
+		d: "M8 14h.01",
+		key: "6423bh"
+	}],
+	["path", {
+		d: "M12 18h.01",
+		key: "mhygvu"
+	}],
+	["path", {
+		d: "M8 18h.01",
+		key: "lrp35t"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Calendar = createLucideIcon("calendar", [
 	["path", {
 		d: "M8 2v4",
@@ -11878,6 +11953,176 @@ var Flame = createLucideIcon("flame", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Grid3x3 = createLucideIcon("grid-3x3", [
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2",
+		key: "afitv7"
+	}],
+	["path", {
+		d: "M3 9h18",
+		key: "1pudct"
+	}],
+	["path", {
+		d: "M3 15h18",
+		key: "5xshup"
+	}],
+	["path", {
+		d: "M9 3v18",
+		key: "fh3hqa"
+	}],
+	["path", {
+		d: "M15 3v18",
+		key: "14nvp0"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Keyboard = createLucideIcon("keyboard", [
+	["path", {
+		d: "M10 8h.01",
+		key: "1r9ogq"
+	}],
+	["path", {
+		d: "M12 12h.01",
+		key: "1mp3jc"
+	}],
+	["path", {
+		d: "M14 8h.01",
+		key: "1primd"
+	}],
+	["path", {
+		d: "M16 12h.01",
+		key: "1l6xoz"
+	}],
+	["path", {
+		d: "M18 8h.01",
+		key: "emo2bl"
+	}],
+	["path", {
+		d: "M6 8h.01",
+		key: "x9i8wu"
+	}],
+	["path", {
+		d: "M7 16h10",
+		key: "wp8him"
+	}],
+	["path", {
+		d: "M8 12h.01",
+		key: "czm47f"
+	}],
+	["rect", {
+		width: "20",
+		height: "16",
+		x: "2",
+		y: "4",
+		rx: "2",
+		key: "18n3k1"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LoaderCircle = createLucideIcon("loader-circle", [["path", {
+	d: "M21 12a9 9 0 1 1-6.219-8.56",
+	key: "13zald"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MessageSquareText = createLucideIcon("message-square-text", [
+	["path", {
+		d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
+		key: "18887p"
+	}],
+	["path", {
+		d: "M7 11h10",
+		key: "1twpyw"
+	}],
+	["path", {
+		d: "M7 15h6",
+		key: "d9of3u"
+	}],
+	["path", {
+		d: "M7 7h8",
+		key: "af5zfr"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MicOff = createLucideIcon("mic-off", [
+	["path", {
+		d: "M12 19v3",
+		key: "npa21l"
+	}],
+	["path", {
+		d: "M15 9.34V5a3 3 0 0 0-5.68-1.33",
+		key: "1gzdoj"
+	}],
+	["path", {
+		d: "M16.95 16.95A7 7 0 0 1 5 12v-2",
+		key: "cqa7eg"
+	}],
+	["path", {
+		d: "M18.89 13.23A7 7 0 0 0 19 12v-2",
+		key: "16hl24"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}],
+	["path", {
+		d: "M9 9v3a3 3 0 0 0 5.12 2.12",
+		key: "r2i35w"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Mic = createLucideIcon("mic", [
+	["path", {
+		d: "M12 19v3",
+		key: "npa21l"
+	}],
+	["path", {
+		d: "M19 10v2a7 7 0 0 1-14 0v-2",
+		key: "1vc78b"
+	}],
+	["rect", {
+		x: "9",
+		y: "2",
+		width: "6",
+		height: "13",
+		rx: "3",
+		key: "s6n7sd"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Minus = createLucideIcon("minus", [["path", {
 	d: "M5 12h14",
 	key: "1ays0h"
@@ -11892,6 +12137,30 @@ var Moon = createLucideIcon("moon", [["path", {
 	d: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401",
 	key: "kfwtm"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Music = createLucideIcon("music", [
+	["path", {
+		d: "M9 18V5l12-2v13",
+		key: "1jmyc2"
+	}],
+	["circle", {
+		cx: "6",
+		cy: "18",
+		r: "3",
+		key: "fqmcym"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "16",
+		r: "3",
+		key: "1hluhg"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -11955,12 +12224,69 @@ var Plus = createLucideIcon("plus", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var RefreshCw = createLucideIcon("refresh-cw", [
+	["path", {
+		d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",
+		key: "v9h5vc"
+	}],
+	["path", {
+		d: "M21 3v5h-5",
+		key: "1q7to0"
+	}],
+	["path", {
+		d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",
+		key: "3uifl3"
+	}],
+	["path", {
+		d: "M8 16H3v5",
+		key: "1cv678"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
 	d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
 	key: "1357e3"
 }], ["path", {
 	d: "M3 3v5h5",
 	key: "1xhq8a"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ShieldAlert = createLucideIcon("shield-alert", [
+	["path", {
+		d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+		key: "oel41y"
+	}],
+	["path", {
+		d: "M12 8v4",
+		key: "1got3b"
+	}],
+	["path", {
+		d: "M12 16h.01",
+		key: "1drbdi"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ShieldCheck = createLucideIcon("shield-check", [["path", {
+	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+	key: "oel41y"
+}], ["path", {
+	d: "m9 12 2 2 4-4",
+	key: "dzmm74"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -12024,6 +12350,32 @@ var Smartphone = createLucideIcon("smartphone", [["rect", {
 	d: "M12 18h.01",
 	key: "mhygvu"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Sparkles = createLucideIcon("sparkles", [
+	["path", {
+		d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
+		key: "1s2grr"
+	}],
+	["path", {
+		d: "M20 2v4",
+		key: "1rf3ol"
+	}],
+	["path", {
+		d: "M22 4h-4",
+		key: "gwowj6"
+	}],
+	["circle", {
+		cx: "4",
+		cy: "20",
+		r: "2",
+		key: "6kqj1y"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12245,6 +12597,32 @@ var Volume2 = createLucideIcon("volume-2", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var VolumeX = createLucideIcon("volume-x", [
+	["path", {
+		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+		key: "uqj9uw"
+	}],
+	["line", {
+		x1: "22",
+		x2: "16",
+		y1: "9",
+		y2: "15",
+		key: "1ewh16"
+	}],
+	["line", {
+		x1: "16",
+		x2: "22",
+		y1: "9",
+		y2: "15",
+		key: "5ykzw1"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var WifiOff = createLucideIcon("wifi-off", [
 	["path", {
 		d: "M12 20h.01",
@@ -12281,6 +12659,26 @@ var WifiOff = createLucideIcon("wifi-off", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Wind = createLucideIcon("wind", [
+	["path", {
+		d: "M12.8 19.6A2 2 0 1 0 14 16H2",
+		key: "148xed"
+	}],
+	["path", {
+		d: "M17.5 8a2.5 2.5 0 1 1 2 4H2",
+		key: "1u4tom"
+	}],
+	["path", {
+		d: "M9.8 4.4A2 2 0 1 1 11 8H2",
+		key: "75valh"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var X = createLucideIcon("x", [["path", {
 	d: "M18 6 6 18",
 	key: "1bl5f8"
@@ -12288,8 +12686,103 @@ var X = createLucideIcon("x", [["path", {
 	d: "m6 6 12 12",
 	key: "d8bk6v"
 }]]);
-// src/utils/audio.ts
+// src/utils/customSoundStorage.ts
 var import_client = require_client();
+var DB_NAME = "daymark_custom_audio_db";
+var DB_VERSION = 1;
+var STORE_NAME = "sounds";
+var CUSTOM_ALARM_KEY = "alarm_custom_tune";
+function openAudioDb() {
+	if (typeof window === "undefined" || !("indexedDB" in window)) return Promise.resolve(null);
+	return new Promise((resolve) => {
+		try {
+			const request = window.indexedDB.open(DB_NAME, DB_VERSION);
+			request.onupgradeneeded = () => {
+				const db = request.result;
+				if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+			};
+			request.onsuccess = () => resolve(request.result);
+			request.onerror = () => resolve(null);
+		} catch {
+			resolve(null);
+		}
+	});
+}
+async function saveCustomAudioFile(blob, name) {
+	const db = await openAudioDb();
+	if (!db) return false;
+	return new Promise((resolve) => {
+		try {
+			const tx = db.transaction(STORE_NAME, "readwrite");
+			const store = tx.objectStore(STORE_NAME);
+			const record = {
+				blob,
+				name,
+				type: blob.type || "audio/mpeg",
+				updatedAt: Date.now()
+			};
+			store.put(record, CUSTOM_ALARM_KEY);
+			tx.oncomplete = () => {
+				db.close();
+				resolve(true);
+			};
+			tx.onerror = () => {
+				db.close();
+				resolve(false);
+			};
+		} catch {
+			db.close();
+			resolve(false);
+		}
+	});
+}
+async function loadCustomAudioFile() {
+	const db = await openAudioDb();
+	if (!db) return null;
+	return new Promise((resolve) => {
+		try {
+			const req = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).get(CUSTOM_ALARM_KEY);
+			req.onsuccess = () => {
+				db.close();
+				const record = req.result;
+				if (record && record.blob instanceof Blob) resolve({
+					blob: record.blob,
+					name: record.name || "Custom Tune"
+				});
+				else resolve(null);
+			};
+			req.onerror = () => {
+				db.close();
+				resolve(null);
+			};
+		} catch {
+			db.close();
+			resolve(null);
+		}
+	});
+}
+async function deleteCustomAudioFile() {
+	const db = await openAudioDb();
+	if (!db) return;
+	return new Promise((resolve) => {
+		try {
+			const tx = db.transaction(STORE_NAME, "readwrite");
+			tx.objectStore(STORE_NAME).delete(CUSTOM_ALARM_KEY);
+			tx.oncomplete = () => {
+				db.close();
+				resolve();
+			};
+			tx.onerror = () => {
+				db.close();
+				resolve();
+			};
+		} catch {
+			db.close();
+			resolve();
+		}
+	});
+}
+// src/utils/audio.ts
 var TONE_OPTIONS = [
 	{
 		id: "sunrise",
@@ -12316,6 +12809,12 @@ var OfflineAudioEngine = class {
 	constructor() {
 		this.ctx = null;
 		this.loopHandle = null;
+		this.tempMuteHandle = null;
+		this.previewStopHandle = null;
+		this.activeLoopTone = null;
+		this.activeLoopVibrate = true;
+		this.customAudioUrl = null;
+		this.customAudioEl = null;
 	}
 	getContext() {
 		if (typeof window === "undefined") return null;
@@ -12328,21 +12827,92 @@ var OfflineAudioEngine = class {
 	unlock() {
 		this.getContext();
 	}
-	playToneOnce(toneId, vibrate = true) {
-		const ctx = this.getContext();
-		if (vibrate && typeof navigator !== "undefined" && "vibrate" in navigator) try {
-			navigator.vibrate(toneId === "classic-alarm" ? [
-				220,
-				120,
-				220,
-				120,
-				220
+	hasCustomAudio() {
+		return this.customAudioUrl !== null;
+	}
+	setCustomAudioBlob(blob) {
+		if (typeof window === "undefined") return;
+		this.stopCustomAudioElement();
+		if (this.customAudioUrl) URL.revokeObjectURL(this.customAudioUrl);
+		this.customAudioUrl = URL.createObjectURL(blob);
+	}
+	async loadCustomAudioFromStorage() {
+		const saved = await loadCustomAudioFile();
+		if (!saved) return null;
+		this.setCustomAudioBlob(saved.blob);
+		return saved.name;
+	}
+	clearCustomAudio() {
+		this.stopCustomAudioElement();
+		if (this.customAudioUrl) {
+			URL.revokeObjectURL(this.customAudioUrl);
+			this.customAudioUrl = null;
+		}
+	}
+	stopCustomPreview() {
+		if (this.previewStopHandle !== null) {
+			window.clearTimeout(this.previewStopHandle);
+			this.previewStopHandle = null;
+		}
+		if (!this.activeLoopTone) this.stopCustomAudioElement();
+	}
+	previewCustomAudio(durationMs = 5e3) {
+		if (!this.customAudioUrl) return false;
+		this.stopCustomPreview();
+		if (!this.startCustomAudioElement(false)) return false;
+		this.previewStopHandle = window.setTimeout(() => {
+			this.previewStopHandle = null;
+			if (!this.activeLoopTone) this.stopCustomAudioElement();
+		}, durationMs);
+		return true;
+	}
+	startCustomAudioElement(loop) {
+		if (typeof window === "undefined" || !this.customAudioUrl) return false;
+		try {
+			this.stopCustomAudioElement();
+			const audio = new Audio(this.customAudioUrl);
+			audio.loop = loop;
+			audio.volume = 1;
+			this.customAudioEl = audio;
+			const playPromise = audio.play();
+			if (playPromise && typeof playPromise.catch === "function") playPromise.catch(() => {});
+			return true;
+		} catch {
+			return false;
+		}
+	}
+	stopCustomAudioElement() {
+		if (this.customAudioEl) {
+			try {
+				this.customAudioEl.pause();
+				this.customAudioEl.currentTime = 0;
+			} catch {}
+			this.customAudioEl = null;
+		}
+	}
+	vibratePattern(toneId) {
+		if (typeof navigator !== "undefined" && "vibrate" in navigator) try {
+			navigator.vibrate(toneId === "classic-alarm" || toneId === "custom" ? [
+				260,
+				140,
+				260,
+				140,
+				260
 			] : [
 				140,
 				80,
 				140
 			]);
 		} catch {}
+	}
+	playToneOnce(toneId, vibrate = true) {
+		if (toneId === "custom") {
+			if (vibrate) this.vibratePattern("custom");
+			if (this.previewCustomAudio(4e3)) return;
+			toneId = "classic-alarm";
+		}
+		const ctx = this.getContext();
+		if (vibrate) this.vibratePattern(toneId);
 		if (!ctx) return;
 		const now = ctx.currentTime + .02;
 		if (toneId === "sunrise") {
@@ -12371,13 +12941,81 @@ var OfflineAudioEngine = class {
 	}
 	startAlarmLoop(toneId, vibrate = true) {
 		this.stopAlarmLoop();
-		this.playToneOnce(toneId, vibrate);
-		const intervalMs = toneId === "classic-alarm" ? 1450 : 2100;
+		this.activeLoopTone = toneId;
+		this.activeLoopVibrate = vibrate;
+		if (toneId === "custom" && this.customAudioUrl) {
+			this.startCustomAudioElement(true);
+			if (vibrate) {
+				this.vibratePattern("custom");
+				this.loopHandle = window.setInterval(() => {
+					this.vibratePattern("custom");
+				}, 1800);
+			}
+			return;
+		}
+		const effectiveTone = toneId === "custom" ? "classic-alarm" : toneId;
+		this.playToneOnce(effectiveTone, vibrate);
+		const intervalMs = effectiveTone === "classic-alarm" ? 1450 : 2100;
 		this.loopHandle = window.setInterval(() => {
-			this.playToneOnce(toneId, vibrate);
+			this.playToneOnce(effectiveTone, vibrate);
+		}, intervalMs);
+	}
+	temporarilyMuteLoop(durationMs = 8500) {
+		if (!this.activeLoopTone) return;
+		if (this.loopHandle !== null) {
+			window.clearInterval(this.loopHandle);
+			this.loopHandle = null;
+		}
+		if (this.customAudioEl) try {
+			this.customAudioEl.pause();
+		} catch {}
+		if (this.tempMuteHandle !== null) {
+			window.clearTimeout(this.tempMuteHandle);
+			this.tempMuteHandle = null;
+		}
+		if (typeof navigator !== "undefined" && "vibrate" in navigator) try {
+			navigator.vibrate(0);
+		} catch {}
+		this.tempMuteHandle = window.setTimeout(() => {
+			this.tempMuteHandle = null;
+			this.resumeAlarmLoopImmediately();
+		}, durationMs);
+	}
+	resumeAlarmLoopImmediately() {
+		if (this.tempMuteHandle !== null) {
+			window.clearTimeout(this.tempMuteHandle);
+			this.tempMuteHandle = null;
+		}
+		if (!this.activeLoopTone) return;
+		const tone = this.activeLoopTone;
+		const vibrate = this.activeLoopVibrate;
+		if (tone === "custom" && this.customAudioUrl) {
+			if (this.customAudioEl) this.customAudioEl.play().catch(() => {});
+			else this.startCustomAudioElement(true);
+			if (vibrate && this.loopHandle === null) {
+				this.vibratePattern("custom");
+				this.loopHandle = window.setInterval(() => {
+					this.vibratePattern("custom");
+				}, 1800);
+			}
+			return;
+		}
+		if (this.loopHandle !== null) return;
+		const effectiveTone = tone === "custom" ? "classic-alarm" : tone;
+		this.playToneOnce(effectiveTone, vibrate);
+		const intervalMs = effectiveTone === "classic-alarm" ? 1450 : 2100;
+		this.loopHandle = window.setInterval(() => {
+			this.playToneOnce(effectiveTone, vibrate);
 		}, intervalMs);
 	}
 	stopAlarmLoop() {
+		this.activeLoopTone = null;
+		this.stopCustomPreview();
+		this.stopCustomAudioElement();
+		if (this.tempMuteHandle !== null) {
+			window.clearTimeout(this.tempMuteHandle);
+			this.tempMuteHandle = null;
+		}
 		if (this.loopHandle !== null) {
 			window.clearInterval(this.loopHandle);
 			this.loopHandle = null;
@@ -12585,7 +13223,7 @@ var CATEGORIES = [
 	"Exercise",
 	"Custom"
 ];
-var GoalEditorSheet = ({ existingGoal, defaultToneId, onSave, onClose }) => {
+var GoalEditorSheet = ({ existingGoal, defaultToneId, customToneName, onSave, onClose }) => {
 	const [name, setName] = (0, import_react.useState)(existingGoal?.name ?? "");
 	const [category, setCategory] = (0, import_react.useState)(existingGoal?.category ?? "Morning Routine");
 	const [customCategoryName, setCustomCategoryName] = (0, import_react.useState)(existingGoal?.customCategoryName ?? "");
@@ -13041,19 +13679,22 @@ var GoalEditorSheet = ({ existingGoal, defaultToneId, onSave, onClose }) => {
 									children: "Alert tone"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
 										id: "goal-alert-tone",
 										value: toneId,
 										onChange: (e) => setToneId(e.target.value),
 										className: "flex-1 min-w-0 min-h-[48px] rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] px-3 text-base text-[#1C1917] dark:text-[#F4F1EC]",
-										children: TONE_OPTIONS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+										children: [customToneName && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+											value: "custom",
+											children: ["My Phone Tune — ", customToneName]
+										}), TONE_OPTIONS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
 											value: t.id,
 											children: [
 												t.name,
 												" — ",
 												t.description
 											]
-										}, t.id))
+										}, t.id))]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => audioEngine.playToneOnce(toneId, true),
@@ -13451,7 +14092,7 @@ var PWAInstallButton = ({ compact = false }) => {
 		className: `inline-flex items-center justify-center gap-2 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] font-medium transition-colors hover:bg-[#F2EFE9] dark:hover:bg-[#252320] whitespace-nowrap shrink-0 cursor-pointer ${compact ? "min-h-[40px] px-3 py-2 text-xs" : "w-full min-h-[44px] px-4 py-2.5 text-sm"}`,
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Install on iPhone" })]
 	}), showManualGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4",
+		className: "fixed inset-0 z-50 pt-safe-top pb-safe-nav flex items-center justify-center bg-black/50 backdrop-blur-xs p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "w-full max-w-sm rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-6 shadow-xl",
 			children: [
@@ -14859,6 +15500,7 @@ var androidAlarms = {
 		if (!isNativeAndroid()) return {
 			platform: "web",
 			notifications: typeof window === "undefined" || !("Notification" in window) ? "unsupported" : Notification.permission === "default" ? "prompt" : Notification.permission,
+			microphone: typeof window !== "undefined" && ("SpeechRecognition" in window || "webkitSpeechRecognition" in window) ? "prompt" : "unsupported",
 			exactAlarms: false,
 			batteryOptimizationIgnored: false
 		};
@@ -14867,6 +15509,7 @@ var androidAlarms = {
 			return {
 				platform: "android",
 				notifications: res.notifications,
+				microphone: res.microphone ?? "prompt",
 				exactAlarms: res.exactAlarms,
 				batteryOptimizationIgnored: res.batteryOptimizationIgnored
 			};
@@ -14874,6 +15517,7 @@ var androidAlarms = {
 			return {
 				platform: "android",
 				notifications: "prompt",
+				microphone: "prompt",
 				exactAlarms: false,
 				batteryOptimizationIgnored: false
 			};
@@ -14886,6 +15530,22 @@ var androidAlarms = {
 		}
 		try {
 			return (await DaymarkAlarm.requestNotificationPermission()).granted;
+		} catch {
+			return false;
+		}
+	},
+	async requestMicrophonePermission() {
+		if (!isNativeAndroid()) {
+			if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) return false;
+			try {
+				(await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach((t) => t.stop());
+				return true;
+			} catch {
+				return false;
+			}
+		}
+		try {
+			return (await DaymarkAlarm.requestMicrophonePermission()).granted;
 		} catch {
 			return false;
 		}
@@ -14944,36 +15604,310 @@ var androidAlarms = {
 			await DaymarkAlarm.cancelCountdownAlert();
 		} catch {}
 	},
-	async triggerNativeTestAlarm(title, toneId, isWakeUpAlarm) {
+	async saveWakeUpChallengeConfig(mode, mantraText) {
+		if (!isNativeAndroid()) return;
+		try {
+			await DaymarkAlarm.saveWakeUpChallengeConfig({
+				mode,
+				mantraText
+			});
+		} catch {}
+	},
+	async triggerNativeTestAlarm(title, toneId, isWakeUpAlarm, challengeMode, mantraText) {
 		if (!isNativeAndroid()) return false;
 		try {
 			await DaymarkAlarm.triggerTestAlarm({
 				title,
 				toneId,
-				isWakeUpAlarm
+				isWakeUpAlarm,
+				challengeMode,
+				mantraText
 			});
 			return true;
 		} catch {
 			return false;
 		}
 	},
+	async temporarilyMuteNativeAlarm(durationMs = 8500) {
+		if (!isNativeAndroid()) return;
+		try {
+			await DaymarkAlarm.temporarilyMuteNativeAlarm({ durationMs });
+		} catch {}
+	},
+	async resumeNativeAlarmAudio() {
+		if (!isNativeAndroid()) return;
+		try {
+			await DaymarkAlarm.resumeNativeAlarmAudio();
+		} catch {}
+	},
 	async dismissActiveNativeAlarm() {
 		if (!isNativeAndroid()) return;
 		try {
 			await DaymarkAlarm.dismissActiveNativeAlarm();
 		} catch {}
+	},
+	async pickCustomAlarmSound() {
+		if (!isNativeAndroid()) return { picked: false };
+		try {
+			return await DaymarkAlarm.pickCustomAlarmSound();
+		} catch {
+			return { picked: false };
+		}
+	},
+	async getCustomAlarmSoundInfo() {
+		if (!isNativeAndroid()) return {
+			hasCustom: false,
+			enabled: false
+		};
+		try {
+			return await DaymarkAlarm.getCustomAlarmSoundInfo();
+		} catch {
+			return {
+				hasCustom: false,
+				enabled: false
+			};
+		}
+	},
+	async setUseCustomAlarmSound(enabled) {
+		if (!isNativeAndroid()) return;
+		try {
+			await DaymarkAlarm.setUseCustomAlarmSound({ enabled });
+		} catch {}
+	},
+	async previewCustomAlarmSound() {
+		if (!isNativeAndroid()) return false;
+		try {
+			return (await DaymarkAlarm.previewCustomAlarmSound()).playing;
+		} catch {
+			return false;
+		}
+	},
+	async stopCustomPreview() {
+		if (!isNativeAndroid()) return;
+		try {
+			await DaymarkAlarm.stopCustomPreview();
+		} catch {}
+	},
+	async clearCustomAlarmSound() {
+		if (!isNativeAndroid()) return;
+		try {
+			await DaymarkAlarm.clearCustomAlarmSound();
+		} catch {}
 	}
 };
+// src/utils/wakeupChallenge.ts
+var DEFAULT_WAKEUP_MANTRA = "I am awake, focused, and ready to win today";
+function normalizeMantraText(text) {
+	return text.toLowerCase().replace(/[^a-z0-9\s\u0900-\u097F]/g, " ").replace(/\s+/g, " ").trim();
+}
+function detectMantraSpeechLang(mantra) {
+	if (/[\u0900-\u097F]/.test(mantra)) return "hi-IN";
+	if (typeof navigator !== "undefined" && navigator.language) return navigator.language;
+	return "en-US";
+}
+function computeMuteDurationMs(mantra) {
+	const words = mantra.trim().split(/\s+/).filter(Boolean).length;
+	return Math.max(1e4, Math.min(9e4, words * 900 + 6e3));
+}
+function levenshteinDistance(a, b) {
+	if (a === b) return 0;
+	if (a.length === 0) return b.length;
+	if (b.length === 0) return a.length;
+	const prev = new Array(b.length + 1);
+	const curr = new Array(b.length + 1);
+	for (let j = 0; j <= b.length; j++) prev[j] = j;
+	for (let i = 1; i <= a.length; i++) {
+		curr[0] = i;
+		for (let j = 1; j <= b.length; j++) {
+			const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+			curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+		}
+		for (let j = 0; j <= b.length; j++) prev[j] = curr[j];
+	}
+	return prev[b.length];
+}
+function singleWordMatches(targetWord, candidate, strict) {
+	if (!targetWord) return true;
+	if (candidate === targetWord) return true;
+	if (!strict) {
+		const maxEdits = targetWord.length >= 7 ? 2 : targetWord.length >= 4 ? 1 : 0;
+		if (maxEdits > 0 && Math.abs(candidate.length - targetWord.length) <= maxEdits) {
+			if (levenshteinDistance(targetWord, candidate) <= maxEdits) return true;
+		}
+	}
+	return false;
+}
+function tokenizeDisplayWithParagraphs(text) {
+	const lines = text.split(/\r?\n/);
+	const tokens = [];
+	lines.forEach((line, lineIdx) => {
+		line.trim().split(/\s+/).filter(Boolean).forEach((part, partIdx) => {
+			tokens.push({
+				display: part,
+				clean: normalizeMantraText(part),
+				isNewParagraph: lineIdx > 0 && partIdx === 0 && tokens.length > 0
+			});
+		});
+	});
+	return tokens;
+}
+function evaluateMantraMatch(rawTarget, rawAttempt, strictTyping = false) {
+	const effectiveTarget = rawTarget.trim() || "I am awake, focused, and ready to win today";
+	const displayTokens = tokenizeDisplayWithParagraphs(effectiveTarget);
+	const targetNormalized = normalizeMantraText(effectiveTarget);
+	const attemptNormalized = normalizeMantraText(rawAttempt);
+	const attemptWords = attemptNormalized ? attemptNormalized.split(" ") : [];
+	const matchedFlags = new Array(displayTokens.length).fill(false);
+	const isLongMantra = displayTokens.length > 10;
+	let seqCursor = 0;
+	if (attemptWords.length > 0) {
+		if (isLongMantra) {
+			const lookahead = strictTyping ? 3 : 8;
+			for (const spoken of attemptWords) {
+				if (seqCursor >= displayTokens.length) break;
+				const limit = Math.min(displayTokens.length, seqCursor + lookahead);
+				for (let idx = seqCursor; idx < limit; idx++) {
+					const clean = displayTokens[idx].clean;
+					if (!clean) {
+						matchedFlags[idx] = true;
+						if (idx === seqCursor) seqCursor = idx + 1;
+						continue;
+					}
+					if (!matchedFlags[idx] && singleWordMatches(clean, spoken, strictTyping)) {
+						matchedFlags[idx] = true;
+						if (idx - seqCursor <= 3) seqCursor = idx + 1;
+						break;
+					}
+				}
+			}
+			for (let i = 0; i < displayTokens.length; i++) if (!displayTokens[i].clean && i <= seqCursor) matchedFlags[i] = true;
+		} else {
+			let lastMatchedIdx = -1;
+			for (let i = 0; i < displayTokens.length; i++) {
+				const clean = displayTokens[i].clean;
+				if (!clean) {
+					matchedFlags[i] = true;
+					continue;
+				}
+				const hit = attemptWords.some((spoken) => singleWordMatches(clean, spoken, strictTyping));
+				matchedFlags[i] = hit;
+				if (hit) lastMatchedIdx = i;
+			}
+			seqCursor = Math.min(displayTokens.length, lastMatchedIdx + 1);
+		}
+	}
+	const wordStates = displayTokens.map((tok, idx) => ({
+		display: tok.display,
+		matched: matchedFlags[idx],
+		isNewParagraph: tok.isNewParagraph
+	}));
+	const countable = displayTokens.map((tok, idx) => ({
+		clean: tok.clean,
+		matched: matchedFlags[idx]
+	})).filter((w) => w.clean.length > 0);
+	const totalCount = Math.max(1, countable.length);
+	const matchedCount = countable.filter((w) => w.matched).length;
+	const wordRatio = matchedCount / totalCount;
+	const compactTarget = targetNormalized.replace(/\s+/g, "");
+	const compactAttempt = attemptNormalized.replace(/\s+/g, "");
+	let compactSimilarity = 0;
+	if (!strictTyping && compactTarget.length >= 5 && compactTarget.length <= 240 && compactAttempt.length >= Math.ceil(compactTarget.length * .55)) {
+		const dist = levenshteinDistance(compactTarget, compactAttempt);
+		compactSimilarity = Math.max(0, 1 - dist / Math.max(compactTarget.length, compactAttempt.length));
+	}
+	const effectiveRatio = strictTyping ? wordRatio : Math.max(wordRatio, compactSimilarity);
+	const wordThreshold = strictTyping ? 1 : totalCount <= 2 ? 1 : .72;
+	const matched = attemptWords.length > 0 && (wordRatio >= wordThreshold || !strictTyping && compactSimilarity >= .82);
+	let activeWordIndex = 0;
+	if (matched) activeWordIndex = Math.max(0, displayTokens.length - 1);
+	else if (isLongMantra) activeWordIndex = Math.min(Math.max(0, displayTokens.length - 1), seqCursor);
+	else {
+		const firstUnmatched = wordStates.findIndex((w) => !w.matched);
+		activeWordIndex = firstUnmatched >= 0 ? firstUnmatched : Math.max(0, displayTokens.length - 1);
+	}
+	const finalWordStates = matched && !strictTyping ? wordStates.map((w) => ({
+		...w,
+		matched: true
+	})) : wordStates;
+	return {
+		matched,
+		ratio: effectiveRatio,
+		similarityPercent: Math.round(Math.min(1, Math.max(0, effectiveRatio)) * 100),
+		matchedCount: matched && !strictTyping ? totalCount : matchedCount,
+		totalCount,
+		activeWordIndex,
+		wordStates: finalWordStates
+	};
+}
+function evaluateBestMantraCandidate(rawTarget, candidates) {
+	let bestTranscript = candidates[0] ?? "";
+	let bestEvaluation = evaluateMantraMatch(rawTarget, bestTranscript, false);
+	for (const candidate of candidates) {
+		const cleaned = candidate.trim();
+		if (!cleaned) continue;
+		const evaluation = evaluateMantraMatch(rawTarget, cleaned, false);
+		if (evaluation.matched && !bestEvaluation.matched || evaluation.matched === bestEvaluation.matched && evaluation.ratio > bestEvaluation.ratio) {
+			bestTranscript = cleaned;
+			bestEvaluation = evaluation;
+		}
+	}
+	return {
+		transcript: bestTranscript,
+		evaluation: bestEvaluation
+	};
+}
+function randInt(min, max) {
+	return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+function generateMathQuestion(stepIndex) {
+	if (stepIndex === 0) {
+		const a = randInt(14, 49);
+		const b = randInt(12, 39);
+		return {
+			prompt: `${a} + ${b}`,
+			answer: a + b
+		};
+	}
+	if (stepIndex === 1) {
+		const a = randInt(42, 89);
+		const b = randInt(13, a - 9);
+		return {
+			prompt: `${a} − ${b}`,
+			answer: a - b
+		};
+	}
+	const a = randInt(4, 9);
+	const b = randInt(6, 13);
+	const c = randInt(3, 14);
+	return {
+		prompt: `${a} × ${b} + ${c}`,
+		answer: a * b + c
+	};
+}
+function generateShuffledGrid(size = 6) {
+	const arr = Array.from({ length: size }, (_, i) => i + 1);
+	for (let i = arr.length - 1; i > 0; i--) {
+		const j = Math.floor(Math.random() * (i + 1));
+		[arr[i], arr[j]] = [arr[j], arr[i]];
+	}
+	return arr;
+}
 // src/components/SettingsDrawer.tsx
-var SettingsDrawer = ({ preferences, onUpdatePreferences, onTestAlarm, onExportBackup, onImportBackup, onClose }) => {
+var SettingsDrawer = ({ preferences, onUpdatePreferences, onPickCustomSound, onRemoveCustomSound, onPreviewCustomSound, onStopCustomPreview, onTestAlarm, onExportBackup, onImportBackup, onClose }) => {
 	const [permStatus, setPermStatus] = (0, import_react.useState)({
 		platform: androidAlarms.isNativeAndroid() ? "android" : "web",
 		notifications: "prompt",
+		microphone: "prompt",
 		exactAlarms: false,
 		batteryOptimizationIgnored: false
 	});
 	const [importError, setImportError] = (0, import_react.useState)(null);
+	const [customAudioError, setCustomAudioError] = (0, import_react.useState)(null);
+	const [isPickingAudio, setIsPickingAudio] = (0, import_react.useState)(false);
+	const [isPreviewingCustom, setIsPreviewingCustom] = (0, import_react.useState)(false);
 	const fileInputRef = (0, import_react.useRef)(null);
+	const customAudioInputRef = (0, import_react.useRef)(null);
+	const previewTimerRef = (0, import_react.useRef)(null);
 	const refreshPermissions = async () => {
 		const status = await androidAlarms.checkPermissions();
 		setPermStatus(status);
@@ -14983,8 +15917,10 @@ var SettingsDrawer = ({ preferences, onUpdatePreferences, onTestAlarm, onExportB
 		document.body.style.overflow = "hidden";
 		return () => {
 			document.body.style.overflow = prevOverflow;
+			if (previewTimerRef.current !== null) window.clearTimeout(previewTimerRef.current);
+			onStopCustomPreview();
 		};
-	}, []);
+	}, [onStopCustomPreview]);
 	(0, import_react.useEffect)(() => {
 		refreshPermissions();
 		const onFocus = () => void refreshPermissions();
@@ -14995,10 +15931,73 @@ var SettingsDrawer = ({ preferences, onUpdatePreferences, onTestAlarm, onExportB
 		await androidAlarms.requestNotificationPermission();
 		await refreshPermissions();
 	};
+	const handleRequestMicrophone = async () => {
+		await androidAlarms.requestMicrophonePermission();
+		await refreshPermissions();
+	};
+	const stopPreviewUi = () => {
+		if (previewTimerRef.current !== null) {
+			window.clearTimeout(previewTimerRef.current);
+			previewTimerRef.current = null;
+		}
+		onStopCustomPreview();
+		setIsPreviewingCustom(false);
+	};
 	const handleSelectTone = (toneId) => {
+		stopPreviewUi();
 		onUpdatePreferences({ defaultToneId: toneId });
 		audioEngine.unlock();
-		audioEngine.playToneOnce(toneId, false);
+		if (toneId === "custom") handleToggleCustomPreview();
+		else audioEngine.playToneOnce(toneId, false);
+	};
+	const handleTriggerPickAudio = async () => {
+		setCustomAudioError(null);
+		stopPreviewUi();
+		if (androidAlarms.isNativeAndroid()) {
+			setIsPickingAudio(true);
+			try {
+				await onPickCustomSound();
+			} finally {
+				setIsPickingAudio(false);
+			}
+		} else customAudioInputRef.current?.click();
+	};
+	const handleWebAudioFilePicked = async (e) => {
+		const file = e.target.files?.[0];
+		e.target.value = "";
+		if (!file) return;
+		if (file.size > 31457280) {
+			setCustomAudioError("Please choose an audio file smaller than 30 MB.");
+			return;
+		}
+		setCustomAudioError(null);
+		setIsPickingAudio(true);
+		try {
+			await onPickCustomSound(file);
+		} finally {
+			setIsPickingAudio(false);
+		}
+	};
+	const handleToggleCustomPreview = async () => {
+		if (isPreviewingCustom) {
+			stopPreviewUi();
+			return;
+		}
+		if (!await onPreviewCustomSound()) {
+			setCustomAudioError("Could not play this audio file. Try picking another MP3/WAV file.");
+			return;
+		}
+		setCustomAudioError(null);
+		setIsPreviewingCustom(true);
+		previewTimerRef.current = window.setTimeout(() => {
+			previewTimerRef.current = null;
+			setIsPreviewingCustom(false);
+		}, 5e3);
+	};
+	const handleRemoveCustom = async () => {
+		stopPreviewUi();
+		setCustomAudioError(null);
+		await onRemoveCustomSound();
 	};
 	const handleDownloadBackup = () => {
 		const json = onExportBackup();
@@ -15157,47 +16156,263 @@ var SettingsDrawer = ({ preferences, onUpdatePreferences, onTestAlarm, onExportB
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-medium text-[#6B655E] dark:text-[#A39D93]",
-										children: "Default alert tone"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[11px] text-[#6B655E] dark:text-[#A39D93]",
-										children: "Tap to preview"
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "space-y-2",
-									role: "radiogroup",
-									"aria-label": "Default alert tone",
-									children: TONE_OPTIONS.map((tone) => {
-										const selected = preferences.defaultToneId === tone.id;
-										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											role: "radio",
-											"aria-checked": selected,
-											onClick: () => handleSelectTone(tone.id),
-											className: `w-full min-h-[52px] px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${selected ? "border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45]/8 dark:bg-[#4CA683]/15" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] hover:bg-[#F2EFE9] dark:hover:bg-[#252320]"}`,
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "min-w-0",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													className: `text-sm font-semibold leading-snug ${selected ? "text-[#1E5B45] dark:text-[#4CA683]" : "text-[#1C1917] dark:text-[#F4F1EC]"}`,
-													children: tone.name
-												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													className: "text-xs text-[#6B655E] dark:text-[#A39D93] leading-snug",
-													children: tone.description
+								className: "space-y-3 pt-1",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-0.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+											children: "Wake-up Challenge (Anti-Sleep)"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-[11px] leading-relaxed text-[#6B655E] dark:text-[#A39D93]",
+											children: "Alarm keeps ringing with no snooze until you complete your chosen challenge."
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "space-y-2",
+										role: "radiogroup",
+										"aria-label": "Wake-up alarm challenge mode",
+										children: [
+											{
+												id: "mantra",
+												title: "Speak Mantra / Manifestation",
+												desc: "Say your affirmation out loud until your words match",
+												Icon: Sparkles
+											},
+											{
+												id: "math",
+												title: "Math Puzzle (3 Questions)",
+												desc: "Solve 3 quick arithmetic sums to silence the alarm",
+												Icon: Calculator
+											},
+											{
+												id: "tap-game",
+												title: "1–6 Tap Sequence Game",
+												desc: "Tap shuffled numbers 1 to 6 in order for 2 rounds",
+												Icon: Grid3x3
+											},
+											{
+												id: "none",
+												title: "Standard 1-Tap Dismiss",
+												desc: "Regular dismiss & 5-minute snooze buttons",
+												Icon: ShieldCheck
+											}
+										].map(({ id, title, desc, Icon }) => {
+											const selected = preferences.wakeUpChallengeMode === id;
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												role: "radio",
+												"aria-checked": selected,
+												onClick: () => onUpdatePreferences({ wakeUpChallengeMode: id }),
+												className: `w-full min-h-[54px] px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${selected ? "border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45]/8 dark:bg-[#4CA683]/15" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] hover:bg-[#F2EFE9] dark:hover:bg-[#252320]"}`,
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-start gap-2.5 min-w-0",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: `w-4 h-4 shrink-0 mt-0.5 ${selected ? "text-[#1E5B45] dark:text-[#4CA683]" : "text-[#6B655E] dark:text-[#A39D93]"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "min-w-0",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+															className: `text-sm font-semibold leading-snug ${selected ? "text-[#1E5B45] dark:text-[#4CA683]" : "text-[#1C1917] dark:text-[#F4F1EC]"}`,
+															children: title
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+															className: "text-xs text-[#6B655E] dark:text-[#A39D93] leading-snug",
+															children: desc
+														})]
+													})]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: `w-6 h-6 rounded-full flex items-center justify-center shrink-0 border ${selected ? "border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45] dark:bg-[#4CA683] text-white dark:text-[#0E1A15]" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-transparent"}`,
+													children: selected && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+														className: "w-3.5 h-3.5",
+														strokeWidth: 2.5
+													})
 												})]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: `w-6 h-6 rounded-full flex items-center justify-center shrink-0 border ${selected ? "border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45] dark:bg-[#4CA683] text-white dark:text-[#0E1A15]" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-transparent"}`,
-												children: selected && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
-													className: "w-3.5 h-3.5",
-													strokeWidth: 2.5
+											}, id);
+										})
+									}),
+									preferences.wakeUpChallengeMode === "mantra" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3.5 space-y-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "space-y-1.5",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+														htmlFor: "settings-wakeup-mantra",
+														className: "block text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+														children: "Your Morning Mantra / Manifestation"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "text-[11px] font-mono text-[#6B655E] dark:text-[#A39D93]",
+														children: [
+															preferences.wakeUpMantra.trim() ? preferences.wakeUpMantra.trim().split(/\s+/).length : 0,
+															" ",
+															"words"
+														]
+													})]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+													id: "settings-wakeup-mantra",
+													rows: 4,
+													maxLength: 4e3,
+													value: preferences.wakeUpMantra,
+													onChange: (e) => onUpdatePreferences({ wakeUpMantra: e.target.value }),
+													onBlur: () => {
+														if (!preferences.wakeUpMantra.trim()) onUpdatePreferences({ wakeUpMantra: "I am awake, focused, and ready to win today" });
+													},
+													placeholder: "Write a short mantra or a long multi-line manifestation (English, Hinglish, or Hindi) — it auto-scrolls like a teleprompter as you speak...",
+													className: "w-full px-3 py-2.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-sm leading-relaxed text-[#1C1917] dark:text-[#F4F1EC] placeholder:text-[#6B655E] focus:outline-none focus:border-[#1E5B45] dark:focus:border-[#4CA683] resize-y max-h-56 overflow-y-auto"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+													children: "Supports long manifestations — auto-scrolls down smoothly while you read aloud."
 												})
+											]
+										}), isNative && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "pt-2 border-t border-[#E7E3DC] dark:border-[#2E2C28] flex items-center justify-between gap-3",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-start gap-2 min-w-0 text-xs",
+												children: [permStatus.microphone === "granted" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0 mt-0.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "min-w-0",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+														className: "font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+														children: [
+															"Microphone (",
+															permStatus.microphone === "granted" ? "Allowed" : "Needed",
+															")"
+														]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+														className: "text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+														children: "Required so the lock-screen alarm can hear your spoken mantra."
+													})]
+												})]
+											}), permStatus.microphone !== "granted" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => void handleRequestMicrophone(),
+												className: "min-h-[44px] px-3 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
+												children: "Allow Mic"
 											})]
-										}, tone.id);
+										})]
 									})
-								})]
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs font-medium text-[#6B655E] dark:text-[#A39D93]",
+											children: "Alarm sound & phone tune"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+											children: "Tap to preview"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										ref: customAudioInputRef,
+										type: "file",
+										accept: "audio/*,.mp3,.wav,.m4a,.ogg,.aac",
+										onChange: (e) => void handleWebAudioFilePicked(e),
+										className: "sr-only",
+										"aria-label": "Pick custom alarm audio file"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: `rounded-2xl border p-3.5 space-y-3 transition-colors ${preferences.defaultToneId === "custom" && preferences.customToneName ? "border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45]/8 dark:bg-[#4CA683]/15" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110]"}`,
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center justify-between gap-3",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+													type: "button",
+													onClick: () => {
+														if (preferences.customToneName) handleSelectTone("custom");
+														else handleTriggerPickAudio();
+													},
+													className: "flex-1 min-w-0 flex items-start gap-2.5 text-left cursor-pointer",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Music, { className: `w-4 h-4 shrink-0 mt-0.5 ${preferences.defaultToneId === "custom" && preferences.customToneName ? "text-[#1E5B45] dark:text-[#4CA683]" : "text-[#6B655E] dark:text-[#A39D93]"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "min-w-0",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+															className: `text-sm font-semibold leading-snug ${preferences.defaultToneId === "custom" && preferences.customToneName ? "text-[#1E5B45] dark:text-[#4CA683]" : "text-[#1C1917] dark:text-[#F4F1EC]"}`,
+															children: "My Phone Tune"
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+															className: "text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
+															children: preferences.customToneName ? preferences.customToneName : "Pick any song, bhajan, or ringtone from your phone"
+														})]
+													})]
+												}), preferences.customToneName ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: `w-6 h-6 rounded-full flex items-center justify-center shrink-0 border ${preferences.defaultToneId === "custom" ? "border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45] dark:bg-[#4CA683] text-white dark:text-[#0E1A15]" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-transparent"}`,
+													children: preferences.defaultToneId === "custom" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+														className: "w-3.5 h-3.5",
+														strokeWidth: 2.5
+													})
+												}) : null]
+											}),
+											customAudioError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-xs text-red-700 dark:text-red-400",
+												children: customAudioError
+											}),
+											preferences.customToneName ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center gap-2",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => void handleToggleCustomPreview(),
+														className: "flex-1 min-h-[42px] px-2.5 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer",
+														children: isPreviewingCustom ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Stop" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Preview" })] })
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														disabled: isPickingAudio,
+														onClick: () => void handleTriggerPickAudio(),
+														className: "flex-1 min-h-[42px] px-2.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer",
+														children: isPickingAudio ? "Opening..." : "Change Tune"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => void handleRemoveCustom(),
+														className: "min-h-[42px] min-w-[42px] rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#6B655E] dark:text-[#A39D93] hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center cursor-pointer",
+														"aria-label": "Remove custom tune",
+														title: "Remove custom tune",
+														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
+													})
+												]
+											}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												disabled: isPickingAudio,
+												onClick: () => void handleTriggerPickAudio(),
+												className: "w-full min-h-[44px] px-3 rounded-xl border border-[#1E5B45]/40 dark:border-[#4CA683]/50 bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1E5B45] dark:text-[#4CA683] text-xs font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#1E5B45]/8 dark:hover:bg-[#4CA683]/15 transition-colors cursor-pointer",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Music, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isPickingAudio ? "Opening phone files..." : "Pick Tune from Phone" })]
+											})
+										]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "space-y-2",
+										role: "radiogroup",
+										"aria-label": "Default alert tone",
+										children: TONE_OPTIONS.map((tone) => {
+											const selected = preferences.defaultToneId === tone.id;
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												role: "radio",
+												"aria-checked": selected,
+												onClick: () => handleSelectTone(tone.id),
+												className: `w-full min-h-[52px] px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${selected ? "border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45]/8 dark:bg-[#4CA683]/15" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] hover:bg-[#F2EFE9] dark:hover:bg-[#252320]"}`,
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "min-w-0",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+														className: `text-sm font-semibold leading-snug ${selected ? "text-[#1E5B45] dark:text-[#4CA683]" : "text-[#1C1917] dark:text-[#F4F1EC]"}`,
+														children: tone.name
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+														className: "text-xs text-[#6B655E] dark:text-[#A39D93] leading-snug",
+														children: tone.description
+													})]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: `w-6 h-6 rounded-full flex items-center justify-center shrink-0 border ${selected ? "border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45] dark:bg-[#4CA683] text-white dark:text-[#0E1A15]" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-transparent"}`,
+													children: selected && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+														className: "w-3.5 h-3.5",
+														strokeWidth: 2.5
+													})
+												})]
+											}, tone.id);
+										})
+									})
+								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] px-3.5 py-2 flex items-center justify-between gap-3 min-h-[52px]",
@@ -15275,116 +16490,547 @@ var SettingsDrawer = ({ preferences, onUpdatePreferences, onTestAlarm, onExportB
 		})
 	});
 };
+// src/utils/voiceMastery.ts
+var VOICE_MASTERY_GOAL_ID = "goal-voice-english-mastery";
+var DEFAULT_VOICE_DURATIONS = {
+	warmupMin: 3,
+	speakingMin: 2,
+	readingMin: 5,
+	recordingMaxSec: 60,
+	guidedStepSec: 60
+};
+var GUIDED_WARMUP_STEPS = [
+	{
+		id: "breathing",
+		stepNumber: 1,
+		shortTitle: "Breathing",
+		title: "Diaphragmatic Breathing",
+		instruction: "Inhale 4s deeply into your belly, hold 2s, then exhale slowly for 6s.",
+		cue: "Keep shoulders relaxed — feel your belly expand, not your upper chest."
+	},
+	{
+		id: "humming",
+		stepNumber: 2,
+		shortTitle: "Humming",
+		title: "Chest Resonance Humming",
+		instruction: "Hum a low, steady \"Mmmm\" while feeling vibration in your chest, not your throat.",
+		cue: "Place one palm flat on your sternum and drop your jaw slightly behind closed lips."
+	},
+	{
+		id: "jaw-lip",
+		stepNumber: 3,
+		shortTitle: "Jaw & Lip",
+		title: "Jaw & Lip Release",
+		instruction: "Speak exaggerated \"A — E — I — O — U\" slowly and clearly to unlock crisp articulation.",
+		cue: "Open wide on A and O, stretch corners on E, and round lips cleanly on U."
+	}
+];
+var VOICE_SPEAKING_PROMPTS = [
+	"Explain a challenging project you worked on and how you solved the hardest bottleneck.",
+	"Describe your career goals in 60 seconds with calm confidence.",
+	"Summarize what you learned today as if briefing a senior leader.",
+	"Walk through a decision where you had to say no or push back constructively.",
+	"Explain a complex technical or work concept to a non-technical stakeholder.",
+	"Describe a mistake you made recently and the system you built so it never happens again.",
+	"Pitch why you are the right person to lead an upcoming high-stakes initiative.",
+	"Share how you stay calm and structured when deadlines tighten unexpectedly.",
+	"Explain the single skill you are upgrading over the next 90 days and why it matters.",
+	"Give a 60-second executive update on your most important current priority.",
+	"Describe a time you mentored or unblocked a teammate without taking over their work.",
+	"Compare two approaches to solving a recent problem and defend the tradeoff you chose.",
+	"Introduce yourself to an executive panel in 45 seconds without rushing.",
+	"Explain how you measure quality and reliability in your daily work.",
+	"Describe a habit that dramatically improved your focus or productivity.",
+	"Tell a brief story about turning negative feedback into a measurable win."
+];
+function createDefaultVoiceMasteryState() {
+	return {
+		durations: { ...DEFAULT_VOICE_DURATIONS },
+		dailyChecks: {},
+		dailyScripts: {},
+		feedbackHistory: {}
+	};
+}
+function createVoiceMasteryGoal(createdDate = todayKey()) {
+	return {
+		id: VOICE_MASTERY_GOAL_ID,
+		name: "Voice & English Mastery",
+		category: "Custom",
+		customCategoryName: "Voice & English",
+		targetType: "count",
+		targetValue: 3,
+		unitLabel: "drill",
+		schedule: { type: "daily" },
+		status: "active",
+		createdDate,
+		reminder: {
+			enabled: false,
+			timeHHMM: "08:30",
+			isWakeUpAlarm: false,
+			toneId: "sunrise"
+		},
+		topics: [],
+		scheduleHistory: [{
+			effectiveFrom: createdDate,
+			schedule: { type: "daily" },
+			targetType: "count",
+			targetValue: 3,
+			unitLabel: "drill",
+			status: "active"
+		}]
+	};
+}
+function countVoiceChecks(checks) {
+	if (!checks) return 0;
+	return (checks.warmup ? 1 : 0) + (checks.speaking ? 1 : 0) + (checks.reading ? 1 : 0);
+}
+function isVoiceDayComplete(checks) {
+	return countVoiceChecks(checks) === 3;
+}
+function getDailyVoicePrompt(dateKey, shuffleOffset = 0) {
+	let hash = 0;
+	for (let i = 0; i < dateKey.length; i++) hash = hash * 31 + dateKey.charCodeAt(i) >>> 0;
+	return VOICE_SPEAKING_PROMPTS[(hash + Math.abs(shuffleOffset)) % VOICE_SPEAKING_PROMPTS.length];
+}
+function getBreathingPhase(elapsedSeconds) {
+	const cyclePos = Math.max(0, Math.floor(elapsedSeconds)) % 12;
+	if (cyclePos < 4) return {
+		label: "Inhale deeply (belly)",
+		secondsRemaining: 4 - cyclePos,
+		phaseDuration: 4,
+		accent: "inhale"
+	};
+	if (cyclePos < 6) return {
+		label: "Hold softly",
+		secondsRemaining: 6 - cyclePos,
+		phaseDuration: 2,
+		accent: "hold"
+	};
+	return {
+		label: "Exhale slowly",
+		secondsRemaining: 12 - cyclePos,
+		phaseDuration: 6,
+		accent: "exhale"
+	};
+}
+function computeVoiceMasteryStats(dailyChecks, referenceDateKey = todayKey()) {
+	const completedDates = Object.entries(dailyChecks).filter(([, check]) => isVoiceDayComplete(check)).map(([dateKey]) => dateKey).sort();
+	const completedSet = new Set(completedDates);
+	const totalCompletedDays = completedDates.length;
+	const goalDays = 90;
+	const progressPercent = Math.min(100, Math.round(totalCompletedDays / goalDays * 100));
+	let currentStreak = 0;
+	let cursor = completedSet.has(referenceDateKey) ? referenceDateKey : addDays(referenceDateKey, -1);
+	while (completedSet.has(cursor)) {
+		currentStreak += 1;
+		cursor = addDays(cursor, -1);
+	}
+	let bestStreak = 0;
+	let running = 0;
+	let prevDate = null;
+	for (const dateKey of completedDates) {
+		if (prevDate && addDays(prevDate, 1) === dateKey) running += 1;
+		else running = 1;
+		if (running > bestStreak) bestStreak = running;
+		prevDate = dateKey;
+	}
+	return {
+		currentStreak,
+		bestStreak,
+		totalCompletedDays,
+		goalDays,
+		progressPercent
+	};
+}
+function parseMarkedScriptTokens(markedSentence) {
+	const tokens = [];
+	const regex = /(\[PAUSE\]|\[(?:STRESS\/DEEP TONE|STRESS|DEEP TONE)\s*:?\s*([^\]]*)\])/gi;
+	let lastIndex = 0;
+	let match;
+	while ((match = regex.exec(markedSentence)) !== null) {
+		if (match.index > lastIndex) tokens.push({
+			type: "text",
+			value: markedSentence.slice(lastIndex, match.index)
+		});
+		const whole = match[0];
+		if (/^\[PAUSE\]$/i.test(whole)) tokens.push({ type: "pause" });
+		else {
+			const inner = (match[2] ?? "").trim();
+			if (inner) tokens.push({
+				type: "stress",
+				value: inner
+			});
+			else tokens.push({
+				type: "stress",
+				value: "DEEP TONE"
+			});
+		}
+		lastIndex = regex.lastIndex;
+	}
+	if (lastIndex < markedSentence.length) tokens.push({
+		type: "text",
+		value: markedSentence.slice(lastIndex)
+	});
+	return tokens;
+}
+function parseCoachFeedbackSections(rawText) {
+	const cleaned = rawText.replace(/\r\n/g, "\n").trim();
+	const findSectionHeader = (num) => {
+		const match = new RegExp(`(?:^|\\n)[ \\t]*(?:#+[ \\t]*)?(?:\\*\\*)?${num}\\.[ \\t]*(?:\\*\\*)?[^\\n:]{4,100}:(?:\\*\\*)?[ \\t]*\\n?`).exec(cleaned) ?? new RegExp(`(?:^|\\n)[ \\t]*(?:#+[ \\t]*)?(?:\\*\\*)?${num}\\.[ \\t]*[^\\n]+(?:\\n|$)`).exec(cleaned);
+		if (!match) return null;
+		const matchStr = match[0];
+		return {
+			start: match.index + (matchStr.startsWith("\n") ? 1 : 0),
+			end: match.index + matchStr.length
+		};
+	};
+	const s1 = findSectionHeader(1);
+	const s2 = findSectionHeader(2);
+	const s3 = findSectionHeader(3);
+	const stripLeadingHeaderResidue = (text) => text.replace(/^\*{1,2}:?\s*/, "").replace(/^:\s*/, "").trim();
+	if (s1 && s2 && s3 && s1.end <= s2.start && s2.end <= s3.start) return [
+		{
+			index: 1,
+			title: "Vocal Delivery & Resonance Check",
+			body: stripLeadingHeaderResidue(cleaned.slice(s1.end, s2.start))
+		},
+		{
+			index: 2,
+			title: "English Grammar & Professional Upgrade",
+			body: stripLeadingHeaderResidue(cleaned.slice(s2.end, s3.start))
+		},
+		{
+			index: 3,
+			title: "Today's 2-Minute Drill",
+			body: stripLeadingHeaderResidue(cleaned.slice(s3.end))
+		}
+	];
+	return [{
+		index: 1,
+		title: "Coach Feedback",
+		body: cleaned
+	}];
+}
+function cleanBulletPrefix(text) {
+	return text.replace(/^\s*[-*•]\s+/, "").trim();
+}
+function stripOuterQuotes(text) {
+	const trimmed = text.trim();
+	if (trimmed.startsWith("\"") && trimmed.endsWith("\"") || trimmed.startsWith("“") && trimmed.endsWith("”")) return trimmed.slice(1, -1).trim();
+	return trimmed;
+}
+function extractDeliveryParts(body) {
+	const labeledMatch = /(?:^|\n)\s*[-*•]?\s*(?:\*\*)?(?:Actionable\s+)?(?:Physical(?:\s+Delivery)?\s+Tip|Vocal\s+Tip|Actionable\s+Tip|Tip)(?:\*\*)?\s*:?\s*(?:\*\*)?\s*([\s\S]+)$/i.exec(body);
+	if (labeledMatch) return {
+		summary: body.slice(0, labeledMatch.index).trim(),
+		physicalTip: cleanBulletPrefix(labeledMatch[1]).replace(/^\*{1,2}\s*/, "").trim() || null
+	};
+	const sentences = body.replace(/\n+/g, " ").split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+	if (sentences.length >= 2) {
+		const tipIdx = sentences.findIndex((s) => /\b(diaphragm|chest|lower your pitch|pitch|pause|pausing|mouth wider|sustain|vowel|breathe|breathing|try\b|focus on|drop your)\b/i.test(s));
+		if (tipIdx >= 0) {
+			const tipText = sentences.slice(tipIdx).join(" ").trim();
+			return {
+				summary: sentences.slice(0, tipIdx).join(" ").trim(),
+				physicalTip: tipText
+			};
+		}
+		return {
+			summary: sentences.slice(0, -1).join(" ").trim(),
+			physicalTip: sentences[sentences.length - 1]
+		};
+	}
+	return {
+		summary: "",
+		physicalTip: body.trim() || null
+	};
+}
+function extractGrammarParts(body) {
+	const naturalRegex = /(?:^|\n)\s*[-*•]?\s*(?:\*\*)?Natural\s*(?:&|and)\s*Clear(?:\*\*)?\s*:?\s*(?:\*\*)?\s*/i;
+	const corporateRegex = /(?:^|\n)\s*[-*•]?\s*(?:\*\*)?Corporate\s*(?:\/|or|&)\s*Interview\s*Ready(?:\*\*)?\s*:?\s*(?:\*\*)?\s*/i;
+	const natMatch = naturalRegex.exec(body);
+	const corpMatch = corporateRegex.exec(body);
+	if (natMatch && corpMatch) {
+		const firstIdx = Math.min(natMatch.index, corpMatch.index);
+		const correctionNote = body.slice(0, firstIdx).trim();
+		let naturalClear;
+		let corporateReady;
+		if (natMatch.index < corpMatch.index) {
+			naturalClear = body.slice(natMatch.index + natMatch[0].length, corpMatch.index).trim();
+			corporateReady = body.slice(corpMatch.index + corpMatch[0].length).trim();
+		} else {
+			corporateReady = body.slice(corpMatch.index + corpMatch[0].length, natMatch.index).trim();
+			naturalClear = body.slice(natMatch.index + natMatch[0].length).trim();
+		}
+		return {
+			correctionNote,
+			naturalClear: stripOuterQuotes(cleanBulletPrefix(naturalClear)) || null,
+			corporateReady: stripOuterQuotes(cleanBulletPrefix(corporateReady)) || null
+		};
+	}
+	if (natMatch) return {
+		correctionNote: body.slice(0, natMatch.index).trim(),
+		naturalClear: stripOuterQuotes(cleanBulletPrefix(body.slice(natMatch.index + natMatch[0].length))) || null,
+		corporateReady: null
+	};
+	if (corpMatch) return {
+		correctionNote: body.slice(0, corpMatch.index).trim(),
+		naturalClear: null,
+		corporateReady: stripOuterQuotes(cleanBulletPrefix(body.slice(corpMatch.index + corpMatch[0].length))) || null
+	};
+	return {
+		correctionNote: body.trim(),
+		naturalClear: null,
+		corporateReady: null
+	};
+}
+function extractDrillParts(body) {
+	const lines = body.split("\n").map((l) => l.trim()).filter(Boolean);
+	const quotedBlocks = [];
+	const instructionLines = [];
+	for (const line of lines) {
+		const cleaned = cleanBulletPrefix(line);
+		if (/^["“].+["”]$/.test(cleaned) || /^(?:\*\*)?["“].+["”](?:\*\*)?$/.test(cleaned) || /^>\s+/.test(line)) quotedBlocks.push(stripOuterQuotes(cleaned.replace(/^>\s+/, "").replace(/^\*\*|\*\*$/g, "")));
+		else instructionLines.push(cleaned);
+	}
+	if (quotedBlocks.length > 0) return {
+		instruction: instructionLines.join("\n").trim(),
+		practiceText: quotedBlocks.join("\n").trim()
+	};
+	const inlineQuote = /["“]([^"”]{18,})["”]/.exec(body);
+	if (inlineQuote) return {
+		instruction: body.slice(0, inlineQuote.index).replace(/:\s*$/, "").trim(),
+		practiceText: inlineQuote[1].trim()
+	};
+	if (lines.length >= 2) return {
+		instruction: cleanBulletPrefix(lines[0]),
+		practiceText: lines.slice(1).map(cleanBulletPrefix).join("\n")
+	};
+	return {
+		instruction: "",
+		practiceText: body.trim() || null
+	};
+}
+function parseStructuredCoachReport(rawText) {
+	const sections = parseCoachFeedbackSections(rawText);
+	if (sections.length === 3) return {
+		isStructured: true,
+		delivery: extractDeliveryParts(sections[0].body),
+		grammar: extractGrammarParts(sections[1].body),
+		drill: extractDrillParts(sections[2].body)
+	};
+	return {
+		isStructured: false,
+		delivery: {
+			summary: "",
+			physicalTip: null
+		},
+		grammar: {
+			correctionNote: "",
+			naturalClear: null,
+			corporateReady: null
+		},
+		drill: {
+			instruction: "",
+			practiceText: null
+		},
+		fallbackBody: rawText.trim()
+	};
+}
+function formatSecondsClock(totalSeconds) {
+	const safe = Math.max(0, Math.floor(totalSeconds));
+	const mins = Math.floor(safe / 60);
+	const secs = safe % 60;
+	return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+function computeVoiceWeeklySummary(dailyChecks, weekDateKeys, referenceToday = todayKey()) {
+	let elapsedDays = 0;
+	let warmupDoneDays = 0;
+	let speakingDoneDays = 0;
+	let readingDoneDays = 0;
+	let fullCompleteDays = 0;
+	let totalDrillsCompleted = 0;
+	const days = weekDateKeys.map((dateKey) => {
+		const isFuture = dateKey > referenceToday;
+		const isToday = dateKey === referenceToday;
+		const entry = dailyChecks[dateKey];
+		const warmup = Boolean(entry?.warmup);
+		const speaking = Boolean(entry?.speaking);
+		const reading = Boolean(entry?.reading);
+		const completedCount = (warmup ? 1 : 0) + (speaking ? 1 : 0) + (reading ? 1 : 0);
+		if (!isFuture) {
+			elapsedDays += 1;
+			if (warmup) warmupDoneDays += 1;
+			if (speaking) speakingDoneDays += 1;
+			if (reading) readingDoneDays += 1;
+			if (completedCount === 3) fullCompleteDays += 1;
+			totalDrillsCompleted += completedCount;
+		}
+		return {
+			dateKey,
+			warmup,
+			speaking,
+			reading,
+			completedCount,
+			isFuture,
+			isToday
+		};
+	});
+	const totalDrillsPossible = elapsedDays * 3;
+	const consistencyPct = totalDrillsPossible > 0 ? Math.round(totalDrillsCompleted / totalDrillsPossible * 100) : null;
+	return {
+		days,
+		elapsedDays,
+		warmupDoneDays,
+		speakingDoneDays,
+		readingDoneDays,
+		fullCompleteDays,
+		totalDrillsCompleted,
+		totalDrillsPossible,
+		consistencyPct
+	};
+}
+function buildVoice90DayTimeline(dailyChecks, referenceToday = todayKey()) {
+	const cells = [];
+	for (let offset = -89; offset <= 0; offset++) {
+		const dateKey = addDays(referenceToday, offset);
+		const completedCount = countVoiceChecks(dailyChecks[dateKey]);
+		cells.push({
+			dateKey,
+			completedCount,
+			isToday: offset === 0
+		});
+	}
+	return cells;
+}
 // src/store/storage.ts
 var STORAGE_KEY = "daymark.offline.state.v1";
 function createStarterGoals(createdDate = todayKey()) {
-	return [
-		{
-			id: "goal-wakeup-630",
-			name: "Wake up at 6:30 AM",
-			category: "Morning Routine",
+	const wakeUp = {
+		id: "goal-wakeup-630",
+		name: "Wake up at 6:30 AM",
+		category: "Morning Routine",
+		targetType: "done",
+		targetValue: 1,
+		unitLabel: "time",
+		schedule: { type: "daily" },
+		status: "active",
+		createdDate,
+		reminder: {
+			enabled: true,
+			timeHHMM: "06:30",
+			isWakeUpAlarm: true,
+			toneId: "classic-alarm"
+		},
+		topics: [],
+		scheduleHistory: [{
+			effectiveFrom: createdDate,
+			schedule: { type: "daily" },
 			targetType: "done",
 			targetValue: 1,
 			unitLabel: "time",
-			schedule: { type: "daily" },
-			status: "active",
-			createdDate,
-			reminder: {
-				enabled: true,
-				timeHHMM: "06:30",
-				isWakeUpAlarm: true,
-				toneId: "classic-alarm"
-			},
-			topics: [],
-			scheduleHistory: [{
-				effectiveFrom: createdDate,
-				schedule: { type: "daily" },
-				targetType: "done",
-				targetValue: 1,
-				unitLabel: "time",
-				status: "active"
-			}]
+			status: "active"
+		}]
+	};
+	const water = {
+		id: "goal-water-8",
+		name: "Drink 8 glasses of water",
+		category: "Custom",
+		customCategoryName: "Hydration",
+		targetType: "count",
+		targetValue: 8,
+		unitLabel: "glass",
+		schedule: { type: "daily" },
+		status: "active",
+		createdDate,
+		reminder: {
+			enabled: false,
+			timeHHMM: "10:00",
+			isWakeUpAlarm: false,
+			toneId: "chime"
 		},
-		{
-			id: "goal-water-8",
-			name: "Drink 8 glasses of water",
-			category: "Custom",
-			customCategoryName: "Hydration",
+		topics: [],
+		scheduleHistory: [{
+			effectiveFrom: createdDate,
+			schedule: { type: "daily" },
 			targetType: "count",
 			targetValue: 8,
 			unitLabel: "glass",
-			schedule: { type: "daily" },
-			status: "active",
-			createdDate,
-			reminder: {
-				enabled: false,
-				timeHHMM: "10:00",
-				isWakeUpAlarm: false,
-				toneId: "chime"
-			},
-			topics: [],
-			scheduleHistory: [{
-				effectiveFrom: createdDate,
-				schedule: { type: "daily" },
-				targetType: "count",
-				targetValue: 8,
-				unitLabel: "glass",
-				status: "active"
-			}]
+			status: "active"
+		}]
+	};
+	const playwright = {
+		id: "goal-study-playwright",
+		name: "Study Playwright for 45 minutes",
+		category: "Study",
+		targetType: "duration",
+		targetValue: 45,
+		unitLabel: "min",
+		schedule: { type: "daily" },
+		status: "active",
+		createdDate,
+		reminder: {
+			enabled: true,
+			timeHHMM: "19:30",
+			isWakeUpAlarm: false,
+			toneId: "sunrise"
 		},
-		{
-			id: "goal-study-playwright",
-			name: "Study Playwright for 45 minutes",
-			category: "Study",
+		studySubject: "Playwright",
+		topics: [
+			{
+				id: "topic-pw-locators",
+				title: "Locators",
+				completed: false,
+				loggedSeconds: 0
+			},
+			{
+				id: "topic-pw-assertions",
+				title: "Assertions",
+				completed: false,
+				loggedSeconds: 0
+			},
+			{
+				id: "topic-pw-fixtures",
+				title: "Fixtures",
+				completed: false,
+				loggedSeconds: 0
+			}
+		],
+		scheduleHistory: [{
+			effectiveFrom: createdDate,
+			schedule: { type: "daily" },
 			targetType: "duration",
 			targetValue: 45,
 			unitLabel: "min",
-			schedule: { type: "daily" },
-			status: "active",
-			createdDate,
-			reminder: {
-				enabled: true,
-				timeHHMM: "19:30",
-				isWakeUpAlarm: false,
-				toneId: "sunrise"
-			},
-			studySubject: "Playwright",
-			topics: [
-				{
-					id: "topic-pw-locators",
-					title: "Locators",
-					completed: false,
-					loggedSeconds: 0
-				},
-				{
-					id: "topic-pw-assertions",
-					title: "Assertions",
-					completed: false,
-					loggedSeconds: 0
-				},
-				{
-					id: "topic-pw-fixtures",
-					title: "Fixtures",
-					completed: false,
-					loggedSeconds: 0
-				}
-			],
-			scheduleHistory: [{
-				effectiveFrom: createdDate,
-				schedule: { type: "daily" },
-				targetType: "duration",
-				targetValue: 45,
-				unitLabel: "min",
-				status: "active"
-			}]
+			status: "active"
+		}]
+	};
+	const exercise = {
+		id: "goal-exercise-30",
+		name: "Exercise for 30 minutes",
+		category: "Exercise",
+		targetType: "duration",
+		targetValue: 30,
+		unitLabel: "min",
+		schedule: {
+			type: "weekdays",
+			weekdays: [
+				1,
+				3,
+				5
+			]
 		},
-		{
-			id: "goal-exercise-30",
-			name: "Exercise for 30 minutes",
-			category: "Exercise",
-			targetType: "duration",
-			targetValue: 30,
-			unitLabel: "min",
+		status: "active",
+		createdDate,
+		reminder: {
+			enabled: true,
+			timeHHMM: "18:00",
+			isWakeUpAlarm: false,
+			toneId: "soft-pulse"
+		},
+		topics: [],
+		scheduleHistory: [{
+			effectiveFrom: createdDate,
 			schedule: {
 				type: "weekdays",
 				weekdays: [
@@ -15393,38 +17039,97 @@ function createStarterGoals(createdDate = todayKey()) {
 					5
 				]
 			},
-			status: "active",
-			createdDate,
-			reminder: {
-				enabled: true,
-				timeHHMM: "18:00",
-				isWakeUpAlarm: false,
-				toneId: "soft-pulse"
-			},
-			topics: [],
-			scheduleHistory: [{
-				effectiveFrom: createdDate,
-				schedule: {
-					type: "weekdays",
-					weekdays: [
-						1,
-						3,
-						5
-					]
-				},
-				targetType: "duration",
-				targetValue: 30,
-				unitLabel: "min",
-				status: "active"
-			}]
-		}
+			targetType: "duration",
+			targetValue: 30,
+			unitLabel: "min",
+			status: "active"
+		}]
+	};
+	return [
+		wakeUp,
+		createVoiceMasteryGoal(createdDate),
+		water,
+		playwright,
+		exercise
 	];
+}
+function ensureVoiceMasteryGoal(goals) {
+	if (goals.some((g) => g.id === "goal-voice-english-mastery")) return goals;
+	return [...goals, createVoiceMasteryGoal(todayKey())];
+}
+function clampInt(raw, fallback, min, max) {
+	const num = Number(raw);
+	if (!Number.isFinite(num)) return fallback;
+	return Math.max(min, Math.min(max, Math.round(num)));
+}
+function sanitizeVoiceMastery(raw) {
+	if (!raw || typeof raw !== "object" || Array.isArray(raw)) return createDefaultVoiceMasteryState();
+	const obj = raw;
+	const rawDur = obj.durations && typeof obj.durations === "object" ? obj.durations : {};
+	const durations = {
+		warmupMin: clampInt(rawDur.warmupMin, DEFAULT_VOICE_DURATIONS.warmupMin, 1, 30),
+		speakingMin: clampInt(rawDur.speakingMin, DEFAULT_VOICE_DURATIONS.speakingMin, 1, 30),
+		readingMin: clampInt(rawDur.readingMin, DEFAULT_VOICE_DURATIONS.readingMin, 1, 60),
+		recordingMaxSec: clampInt(rawDur.recordingMaxSec, DEFAULT_VOICE_DURATIONS.recordingMaxSec, 15, 180),
+		guidedStepSec: clampInt(rawDur.guidedStepSec, DEFAULT_VOICE_DURATIONS.guidedStepSec, 15, 180)
+	};
+	const dailyChecks = {};
+	if (obj.dailyChecks && typeof obj.dailyChecks === "object" && !Array.isArray(obj.dailyChecks)) {
+		for (const [k, v] of Object.entries(obj.dailyChecks)) if (v && typeof v === "object" && !Array.isArray(v)) {
+			const entry = v;
+			dailyChecks[k] = {
+				warmup: Boolean(entry.warmup),
+				speaking: Boolean(entry.speaking),
+				reading: Boolean(entry.reading)
+			};
+		}
+	}
+	const dailyScripts = {};
+	if (obj.dailyScripts && typeof obj.dailyScripts === "object" && !Array.isArray(obj.dailyScripts)) {
+		for (const [k, v] of Object.entries(obj.dailyScripts)) if (v && typeof v === "object" && !Array.isArray(v)) {
+			const entry = v;
+			if (typeof entry.markedSentence === "string" && typeof entry.spokenText === "string") dailyScripts[k] = {
+				markedSentence: entry.markedSentence.slice(0, 1e3),
+				spokenText: entry.spokenText.slice(0, 1e3),
+				contextLabel: typeof entry.contextLabel === "string" ? entry.contextLabel.slice(0, 80) : "Interview Authority",
+				deliveryTip: typeof entry.deliveryTip === "string" ? entry.deliveryTip.slice(0, 300) : "",
+				generatedAt: typeof entry.generatedAt === "string" ? entry.generatedAt : (/* @__PURE__ */ new Date()).toISOString()
+			};
+		}
+	}
+	const feedbackHistory = {};
+	if (obj.feedbackHistory && typeof obj.feedbackHistory === "object" && !Array.isArray(obj.feedbackHistory)) {
+		for (const [k, v] of Object.entries(obj.feedbackHistory)) if (v && typeof v === "object" && !Array.isArray(v)) {
+			const entry = v;
+			if (typeof entry.rawFeedback === "string" && entry.rawFeedback.trim().length > 0) feedbackHistory[k] = {
+				prompt: typeof entry.prompt === "string" ? entry.prompt.slice(0, 500) : "",
+				mode: entry.mode === "audio" ? "audio" : "text",
+				userText: typeof entry.userText === "string" ? entry.userText.slice(0, 4e3) : void 0,
+				rawFeedback: entry.rawFeedback.slice(0, 1e4),
+				createdAt: typeof entry.createdAt === "string" ? entry.createdAt : (/* @__PURE__ */ new Date()).toISOString()
+			};
+		}
+	}
+	return {
+		durations,
+		dailyChecks,
+		dailyScripts,
+		feedbackHistory
+	};
 }
 function sanitizeDailyNotes(raw) {
 	if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
 	const result = {};
 	for (const [key, value] of Object.entries(raw)) if (typeof value === "string" && value.length > 0) result[key] = value;
 	return result;
+}
+function sanitizeChallengeMode(raw) {
+	if (raw === "mantra" || raw === "math" || raw === "tap-game" || raw === "none") return raw;
+	return "mantra";
+}
+function sanitizeMantra(raw) {
+	if (typeof raw === "string" && raw.trim().length > 0) return raw.trim().slice(0, 4e3);
+	return DEFAULT_WAKEUP_MANTRA;
 }
 function createInitialState() {
 	return {
@@ -15437,8 +17142,11 @@ function createInitialState() {
 		preferences: {
 			theme: "light",
 			defaultToneId: "sunrise",
-			vibrationEnabled: true
-		}
+			vibrationEnabled: true,
+			wakeUpChallengeMode: "mantra",
+			wakeUpMantra: DEFAULT_WAKEUP_MANTRA
+		},
+		voiceMastery: createDefaultVoiceMasteryState()
 	};
 }
 function loadPersistedState() {
@@ -15458,7 +17166,7 @@ function loadPersistedState() {
 		}
 		return {
 			version: parsed.version ?? 1,
-			goals: parsed.goals,
+			goals: ensureVoiceMasteryGoal(parsed.goals),
 			logs: parsed.logs && typeof parsed.logs === "object" ? parsed.logs : {},
 			dailyNotes: sanitizeDailyNotes(parsed.dailyNotes),
 			activeTimer: parsed.activeTimer ?? null,
@@ -15466,8 +17174,12 @@ function loadPersistedState() {
 			preferences: {
 				theme: parsed.preferences?.theme === "dark" ? "dark" : "light",
 				defaultToneId: parsed.preferences?.defaultToneId ?? "sunrise",
-				vibrationEnabled: parsed.preferences?.vibrationEnabled ?? true
-			}
+				customToneName: typeof parsed.preferences?.customToneName === "string" && parsed.preferences.customToneName.trim().length > 0 ? parsed.preferences.customToneName.trim().slice(0, 120) : void 0,
+				vibrationEnabled: parsed.preferences?.vibrationEnabled ?? true,
+				wakeUpChallengeMode: sanitizeChallengeMode(parsed.preferences?.wakeUpChallengeMode),
+				wakeUpMantra: sanitizeMantra(parsed.preferences?.wakeUpMantra)
+			},
+			voiceMastery: sanitizeVoiceMastery(parsed.voiceMastery)
 		};
 	} catch {
 		return createInitialState();
@@ -15485,7 +17197,7 @@ function validateImportedState(jsonText) {
 		if (!parsed || !Array.isArray(parsed.goals) || typeof parsed.logs !== "object") return null;
 		return {
 			version: 1,
-			goals: parsed.goals,
+			goals: ensureVoiceMasteryGoal(parsed.goals),
 			logs: parsed.logs ?? {},
 			dailyNotes: sanitizeDailyNotes(parsed.dailyNotes),
 			activeTimer: null,
@@ -15493,8 +17205,12 @@ function validateImportedState(jsonText) {
 			preferences: {
 				theme: parsed.preferences?.theme === "dark" ? "dark" : "light",
 				defaultToneId: parsed.preferences?.defaultToneId ?? "sunrise",
-				vibrationEnabled: parsed.preferences?.vibrationEnabled ?? true
-			}
+				customToneName: typeof parsed.preferences?.customToneName === "string" && parsed.preferences.customToneName.trim().length > 0 ? parsed.preferences.customToneName.trim().slice(0, 120) : void 0,
+				vibrationEnabled: parsed.preferences?.vibrationEnabled ?? true,
+				wakeUpChallengeMode: sanitizeChallengeMode(parsed.preferences?.wakeUpChallengeMode),
+				wakeUpMantra: sanitizeMantra(parsed.preferences?.wakeUpMantra)
+			},
+			voiceMastery: sanitizeVoiceMastery(parsed.voiceMastery)
 		};
 	} catch {
 		return null;
@@ -15583,6 +17299,42 @@ function useAppStore() {
 		androidAlarms.syncGoalReminders(state.goals);
 	}, [state.goals]);
 	(0, import_react.useEffect)(() => {
+		androidAlarms.saveWakeUpChallengeConfig(state.preferences.wakeUpChallengeMode, state.preferences.wakeUpMantra);
+	}, [state.preferences.wakeUpChallengeMode, state.preferences.wakeUpMantra]);
+	(0, import_react.useEffect)(() => {
+		androidAlarms.setUseCustomAlarmSound(state.preferences.defaultToneId === "custom");
+	}, [state.preferences.defaultToneId]);
+	(0, import_react.useEffect)(() => {
+		let active = true;
+		const hydrate = async () => {
+			if (androidAlarms.isNativeAndroid()) {
+				const info = await androidAlarms.getCustomAlarmSoundInfo();
+				if (!active) return;
+				if (info.hasCustom && info.name) setState((prev) => prev.preferences.customToneName === info.name ? prev : {
+					...prev,
+					preferences: {
+						...prev.preferences,
+						customToneName: info.name
+					}
+				});
+			} else {
+				const loadedName = await audioEngine.loadCustomAudioFromStorage();
+				if (!active) return;
+				if (loadedName) setState((prev) => prev.preferences.customToneName === loadedName ? prev : {
+					...prev,
+					preferences: {
+						...prev.preferences,
+						customToneName: loadedName
+					}
+				});
+			}
+		};
+		hydrate();
+		return () => {
+			active = false;
+		};
+	}, []);
+	(0, import_react.useEffect)(() => {
 		const timer = state.activeTimer;
 		if (!timer || timer.mode !== "countdown" || timer.status !== "running" || !timer.startedAtEpochMs || timer.countdownCompletedNotified) {
 			androidAlarms.cancelCountdownAlert();
@@ -15668,6 +17420,7 @@ function useAppStore() {
 				firedAlarmsRef.current.add(fireKey);
 				if (isLogComplete(state.logs[makeLogKey(tKey, goal.id)], goal.targetType, goal.targetValue)) continue;
 				if (goal.reminder.isWakeUpAlarm) {
+					const effectiveTone = state.preferences.defaultToneId === "custom" && audioEngine.hasCustomAudio() ? "custom" : goal.reminder.toneId;
 					const alert = {
 						id: fireKey,
 						goalId: goal.id,
@@ -15675,11 +17428,11 @@ function useAppStore() {
 						subtitle: "Wake-up alarm",
 						timeHHMM: goal.reminder.timeHHMM,
 						isWakeUpAlarm: true,
-						toneId: goal.reminder.toneId
+						toneId: effectiveTone
 					};
 					setActiveAlarm(alert);
-					audioEngine.startAlarmLoop(goal.reminder.toneId, state.preferences.vibrationEnabled);
-					showBrowserNotification(`Alarm: ${goal.name}`, "Tap to dismiss or snooze your wake-up alarm.");
+					audioEngine.startAlarmLoop(effectiveTone, state.preferences.vibrationEnabled);
+					showBrowserNotification(`Alarm: ${goal.name}`, "Complete your wake-up challenge to stop.");
 				} else {
 					audioEngine.playToneOnce(goal.reminder.toneId, state.preferences.vibrationEnabled);
 					showBrowserNotification(`Reminder: ${goal.name}`, `Scheduled for ${hhmm}`);
@@ -15693,6 +17446,7 @@ function useAppStore() {
 		pushToast,
 		state.goals,
 		state.logs,
+		state.preferences.defaultToneId,
 		state.preferences.vibrationEnabled
 	]);
 	const addGoal = (0, import_react.useCallback)((input) => {
@@ -15790,6 +17544,443 @@ function useAppStore() {
 			};
 		});
 	}, []);
+	const toggleDone = (0, import_react.useCallback)((dateKey, goalId) => {
+		let nextCompleted = false;
+		upsertLog(dateKey, goalId, (current) => {
+			nextCompleted = !current.completed;
+			return {
+				...current,
+				completed: nextCompleted
+			};
+		});
+		if (nextCompleted) pushToast("Marked complete", "Undo", () => {
+			upsertLog(dateKey, goalId, (c) => ({
+				...c,
+				completed: false
+			}));
+		});
+	}, [pushToast, upsertLog]);
+	const adjustCount = (0, import_react.useCallback)((dateKey, goalId, delta) => {
+		upsertLog(dateKey, goalId, (current, goal) => {
+			const nextCount = Math.max(0, current.countValue + delta);
+			return {
+				...current,
+				countValue: nextCount,
+				completed: nextCount >= goal.targetValue
+			};
+		});
+	}, [upsertLog]);
+	const setCountValue = (0, import_react.useCallback)((dateKey, goalId, value) => {
+		upsertLog(dateKey, goalId, (current, goal) => {
+			const safeVal = Math.max(0, Math.round(value));
+			return {
+				...current,
+				countValue: safeVal,
+				completed: safeVal >= goal.targetValue
+			};
+		});
+	}, [upsertLog]);
+	const setDurationMinutes = (0, import_react.useCallback)((dateKey, goalId, minutes) => {
+		upsertLog(dateKey, goalId, (current, goal) => {
+			const safeSeconds = Math.max(0, Math.round(minutes * 60));
+			return {
+				...current,
+				durationSeconds: safeSeconds,
+				completed: safeSeconds >= goal.targetValue * 60
+			};
+		});
+	}, [upsertLog]);
+	const setMissedReason = (0, import_react.useCallback)((dateKey, goalId, reason) => {
+		const cleaned = reason.trim();
+		upsertLog(dateKey, goalId, (current) => ({
+			...current,
+			missedReason: cleaned || void 0
+		}));
+		pushToast(cleaned ? "Missed-task reason saved" : "Missed-task reason cleared");
+	}, [pushToast, upsertLog]);
+	const setDailyNote = (0, import_react.useCallback)((dateKey, text) => {
+		setState((prev) => {
+			const nextNotes = { ...prev.dailyNotes };
+			if (text.length === 0) delete nextNotes[dateKey];
+			else nextNotes[dateKey] = text;
+			return {
+				...prev,
+				dailyNotes: nextNotes
+			};
+		});
+	}, []);
+	const toggleStudyTopic = (0, import_react.useCallback)((goalId, topicId, dateKey = todayKey()) => {
+		setState((prev) => ({
+			...prev,
+			lastStudyContext: {
+				goalId,
+				topicId,
+				updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+			},
+			goals: prev.goals.map((g) => {
+				if (g.id !== goalId) return g;
+				return {
+					...g,
+					topics: g.topics.map((t) => {
+						if (t.id !== topicId) return t;
+						const nextDone = !t.completed;
+						return {
+							...t,
+							completed: nextDone,
+							completedDate: nextDone ? dateKey : void 0
+						};
+					})
+				};
+			})
+		}));
+	}, []);
+	const startOrOpenTimer = (0, import_react.useCallback)((goalId, dateKey, mode, topicId, forceReplace = false) => {
+		audioEngine.unlock();
+		if (state.activeTimer && state.activeTimer.goalId !== goalId && !forceReplace) return {
+			ok: false,
+			activeGoalName: state.goals.find((g) => g.id === state.activeTimer?.goalId)?.name ?? "another task"
+		};
+		const goal = state.goals.find((g) => g.id === goalId);
+		if (!goal) return { ok: true };
+		const existingLog = state.logs[makeLogKey(dateKey, goalId)];
+		const remainingSec = Math.max(60, goal.targetValue * 60 - (existingLog?.durationSeconds ?? 0));
+		const targetSeconds = mode === "countdown" ? existingLog && existingLog.durationSeconds > 0 && existingLog.durationSeconds < goal.targetValue * 60 ? remainingSec : goal.targetValue * 60 : goal.targetValue * 60;
+		const defaultTopicId = topicId ?? goal.topics.find((t) => !t.completed)?.id ?? goal.topics[0]?.id;
+		const isStudyGoal = goal.category === "Study" || goal.topics.length > 0;
+		setState((prev) => ({
+			...prev,
+			lastStudyContext: isStudyGoal ? {
+				goalId,
+				topicId: defaultTopicId,
+				updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+			} : prev.lastStudyContext,
+			activeTimer: {
+				goalId,
+				dateKey,
+				topicId: defaultTopicId,
+				mode,
+				targetSeconds,
+				status: "running",
+				accumulatedSeconds: 0,
+				startedAtEpochMs: Date.now(),
+				countdownCompletedNotified: false
+			}
+		}));
+		return { ok: true };
+	}, [
+		state.activeTimer,
+		state.goals,
+		state.logs
+	]);
+	const pauseTimer = (0, import_react.useCallback)(() => {
+		setState((prev) => {
+			const t = prev.activeTimer;
+			if (!t || t.status !== "running") return prev;
+			const elapsed = computeElapsedSeconds(t, Date.now());
+			return {
+				...prev,
+				activeTimer: {
+					...t,
+					status: "paused",
+					accumulatedSeconds: elapsed,
+					startedAtEpochMs: void 0
+				}
+			};
+		});
+	}, []);
+	const resumeTimer = (0, import_react.useCallback)(() => {
+		audioEngine.unlock();
+		setState((prev) => {
+			const t = prev.activeTimer;
+			if (!t || t.status !== "paused") return prev;
+			return {
+				...prev,
+				activeTimer: {
+					...t,
+					status: "running",
+					startedAtEpochMs: Date.now()
+				}
+			};
+		});
+	}, []);
+	const updateActiveTimerConfig = (0, import_react.useCallback)((patch) => {
+		setState((prev) => {
+			if (!prev.activeTimer) return prev;
+			const goal = prev.goals.find((g) => g.id === prev.activeTimer?.goalId);
+			const isStudyGoal = Boolean(goal && (goal.category === "Study" || goal.topics.length > 0));
+			const nextTopicId = "topicId" in patch ? patch.topicId : prev.activeTimer.topicId;
+			return {
+				...prev,
+				lastStudyContext: isStudyGoal && "topicId" in patch ? {
+					goalId: prev.activeTimer.goalId,
+					topicId: nextTopicId,
+					updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+				} : prev.lastStudyContext,
+				activeTimer: {
+					...prev.activeTimer,
+					...patch,
+					countdownCompletedNotified: false
+				}
+			};
+		});
+	}, []);
+	const finishTimer = (0, import_react.useCallback)((markTopicDone = false) => {
+		const timer = state.activeTimer;
+		if (!timer) return;
+		const elapsedSec = Math.max(1, Math.round(computeElapsedSeconds(timer, Date.now())));
+		const endedIso = (/* @__PURE__ */ new Date()).toISOString();
+		const startedIso = (/* @__PURE__ */ new Date(Date.now() - elapsedSec * 1e3)).toISOString();
+		setState((prev) => {
+			const goal = prev.goals.find((g) => g.id === timer.goalId);
+			if (!goal) return {
+				...prev,
+				activeTimer: null
+			};
+			const logKey = makeLogKey(timer.dateKey, timer.goalId);
+			const currentLog = prev.logs[logKey] ?? {
+				dateKey: timer.dateKey,
+				goalId: timer.goalId,
+				completed: false,
+				countValue: 0,
+				durationSeconds: 0,
+				sessions: [],
+				updatedAt: endedIso
+			};
+			const nextDuration = currentLog.durationSeconds + elapsedSec;
+			const nextLog = {
+				...currentLog,
+				durationSeconds: nextDuration,
+				completed: nextDuration >= goal.targetValue * 60,
+				sessions: [...currentLog.sessions, {
+					id: `sess-${Date.now()}`,
+					startedAt: startedIso,
+					endedAt: endedIso,
+					durationSeconds: elapsedSec,
+					topicId: timer.topicId,
+					mode: timer.mode
+				}],
+				updatedAt: endedIso
+			};
+			const nextGoals = prev.goals.map((g) => {
+				if (g.id !== timer.goalId || !timer.topicId) return g;
+				return {
+					...g,
+					topics: g.topics.map((topic) => {
+						if (topic.id !== timer.topicId) return topic;
+						return {
+							...topic,
+							loggedSeconds: topic.loggedSeconds + elapsedSec,
+							completed: markTopicDone ? true : topic.completed,
+							completedDate: markTopicDone ? timer.dateKey : topic.completedDate
+						};
+					})
+				};
+			});
+			const isStudyGoal = goal.category === "Study" || goal.topics.length > 0;
+			return {
+				...prev,
+				goals: nextGoals,
+				logs: {
+					...prev.logs,
+					[logKey]: nextLog
+				},
+				lastStudyContext: isStudyGoal ? {
+					goalId: timer.goalId,
+					topicId: timer.topicId,
+					updatedAt: endedIso
+				} : prev.lastStudyContext,
+				activeTimer: null
+			};
+		});
+		const goal = state.goals.find((g) => g.id === timer.goalId);
+		pushToast(`Saved ${formatDurationShort(elapsedSec)} to ${goal?.name ?? "task"}`);
+	}, [
+		pushToast,
+		state.activeTimer,
+		state.goals
+	]);
+	const discardTimer = (0, import_react.useCallback)(() => {
+		setState((prev) => ({
+			...prev,
+			activeTimer: null
+		}));
+		pushToast("Timer session discarded");
+	}, [pushToast]);
+	const triggerTestAlarm = (0, import_react.useCallback)((toneId, isWakeUpAlarm = true) => {
+		audioEngine.unlock();
+		const chosenTone = toneId ?? state.preferences.defaultToneId;
+		if (androidAlarms.isNativeAndroid()) {
+			androidAlarms.triggerNativeTestAlarm(isWakeUpAlarm ? "Wake-up Alarm Test" : "Daymark Reminder Test", chosenTone, isWakeUpAlarm, state.preferences.wakeUpChallengeMode, state.preferences.wakeUpMantra);
+			if (!isWakeUpAlarm) pushToast("Played test reminder chime");
+			return;
+		}
+		if (isWakeUpAlarm) {
+			const alert = {
+				id: `test-alarm-${Date.now()}`,
+				title: "Wake-up Alarm Test",
+				subtitle: "Anti-sleep challenge active",
+				timeHHMM: (/* @__PURE__ */ new Date()).toTimeString().slice(0, 5),
+				isWakeUpAlarm: true,
+				toneId: chosenTone,
+				isTest: true
+			};
+			setActiveAlarm(alert);
+			audioEngine.startAlarmLoop(chosenTone, state.preferences.vibrationEnabled);
+		} else {
+			audioEngine.playToneOnce(chosenTone, state.preferences.vibrationEnabled);
+			showBrowserNotification("Daymark Test Reminder", "Reminder tone played successfully.");
+			pushToast("Played test reminder chime");
+		}
+	}, [
+		pushToast,
+		state.preferences.defaultToneId,
+		state.preferences.vibrationEnabled,
+		state.preferences.wakeUpChallengeMode,
+		state.preferences.wakeUpMantra
+	]);
+	const temporarilyMuteActiveAlarm = (0, import_react.useCallback)((durationMs = 8500) => {
+		audioEngine.temporarilyMuteLoop(durationMs);
+		androidAlarms.temporarilyMuteNativeAlarm(durationMs);
+	}, []);
+	const resumeActiveAlarmImmediately = (0, import_react.useCallback)(() => {
+		audioEngine.resumeAlarmLoopImmediately();
+		androidAlarms.resumeNativeAlarmAudio();
+	}, []);
+	const dismissActiveAlarm = (0, import_react.useCallback)((markGoalDone = false) => {
+		audioEngine.stopAlarmLoop();
+		androidAlarms.dismissActiveNativeAlarm();
+		if (markGoalDone && activeAlarm?.goalId) {
+			upsertLog(todayKey(), activeAlarm.goalId, (c) => ({
+				...c,
+				completed: true
+			}));
+			pushToast(`Alarm stopped & "${activeAlarm.title}" marked done`);
+		} else if (activeAlarm) pushToast(activeAlarm.isTest ? "Wake-up challenge passed — test alarm stopped" : "Alarm stopped");
+		setActiveAlarm(null);
+	}, [
+		activeAlarm,
+		pushToast,
+		upsertLog
+	]);
+	const snoozeActiveAlarm = (0, import_react.useCallback)((minutes = 5) => {
+		audioEngine.stopAlarmLoop();
+		if (activeAlarm) {
+			snoozedAlarmsRef.current.push({
+				...activeAlarm,
+				subtitle: `Snoozed (${minutes} min)`,
+				snoozedUntilMs: Date.now() + minutes * 60 * 1e3
+			});
+			pushToast(`Alarm snoozed for ${minutes} minutes`);
+		}
+		setActiveAlarm(null);
+	}, [activeAlarm, pushToast]);
+	const updatePreferences = (0, import_react.useCallback)((patch) => {
+		setState((prev) => ({
+			...prev,
+			preferences: {
+				...prev.preferences,
+				...patch
+			}
+		}));
+	}, []);
+	const pickCustomAlarmSound = (0, import_react.useCallback)(async (webFile) => {
+		if (androidAlarms.isNativeAndroid()) {
+			const res = await androidAlarms.pickCustomAlarmSound();
+			if (!res.picked) return false;
+			const cleanName = (res.name || "Custom Alarm Tune").trim();
+			setState((prev) => ({
+				...prev,
+				preferences: {
+					...prev.preferences,
+					defaultToneId: "custom",
+					customToneName: cleanName
+				}
+			}));
+			pushToast(`Alarm tune set: ${cleanName}`);
+			return true;
+		}
+		if (!webFile) return false;
+		const cleanName = webFile.name.trim() || "Custom Alarm Tune";
+		audioEngine.setCustomAudioBlob(webFile);
+		await saveCustomAudioFile(webFile, cleanName);
+		setState((prev) => ({
+			...prev,
+			preferences: {
+				...prev.preferences,
+				defaultToneId: "custom",
+				customToneName: cleanName
+			}
+		}));
+		pushToast(`Alarm tune set: ${cleanName}`);
+		return true;
+	}, [pushToast]);
+	const removeCustomAlarmSound = (0, import_react.useCallback)(async () => {
+		audioEngine.clearCustomAudio();
+		await deleteCustomAudioFile();
+		await androidAlarms.clearCustomAlarmSound();
+		setState((prev) => ({
+			...prev,
+			preferences: {
+				...prev.preferences,
+				defaultToneId: prev.preferences.defaultToneId === "custom" ? "classic-alarm" : prev.preferences.defaultToneId,
+				customToneName: void 0
+			}
+		}));
+		pushToast("Custom alarm tune removed");
+	}, [pushToast]);
+	const previewCustomAlarmSound = (0, import_react.useCallback)(async () => {
+		if (androidAlarms.isNativeAndroid()) return await androidAlarms.previewCustomAlarmSound();
+		audioEngine.unlock();
+		return audioEngine.previewCustomAudio(5e3);
+	}, []);
+	const stopCustomPreview = (0, import_react.useCallback)(() => {
+		audioEngine.stopCustomPreview();
+		androidAlarms.stopCustomPreview();
+	}, []);
+	const setVoiceCheck = (0, import_react.useCallback)((dateKey, field, value) => {
+		setState((prev) => {
+			const existingCheck = prev.voiceMastery.dailyChecks[dateKey] ?? {
+				warmup: false,
+				speaking: false,
+				reading: false
+			};
+			if (existingCheck[field] === value) return prev;
+			const nextCheck = {
+				...existingCheck,
+				[field]: value
+			};
+			const doneCount = countVoiceChecks(nextCheck);
+			const logKey = makeLogKey(dateKey, VOICE_MASTERY_GOAL_ID);
+			const existingLog = prev.logs[logKey] ?? {
+				dateKey,
+				goalId: "goal-voice-english-mastery",
+				completed: false,
+				countValue: 0,
+				durationSeconds: 0,
+				sessions: [],
+				updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+			};
+			return {
+				...prev,
+				voiceMastery: {
+					...prev.voiceMastery,
+					dailyChecks: {
+						...prev.voiceMastery.dailyChecks,
+						[dateKey]: nextCheck
+					}
+				},
+				logs: {
+					...prev.logs,
+					[logKey]: {
+						...existingLog,
+						countValue: doneCount,
+						completed: doneCount === 3,
+						updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+					}
+				}
+			};
+		});
+	}, []);
 	return {
 		state,
 		nowMs,
@@ -15801,333 +17992,151 @@ function useAppStore() {
 		updateGoal,
 		setGoalStatus,
 		toggleGoalReminder,
-		toggleDone: (0, import_react.useCallback)((dateKey, goalId) => {
-			let nextCompleted = false;
-			upsertLog(dateKey, goalId, (current) => {
-				nextCompleted = !current.completed;
-				return {
-					...current,
-					completed: nextCompleted
-				};
-			});
-			if (nextCompleted) pushToast("Marked complete", "Undo", () => {
-				upsertLog(dateKey, goalId, (c) => ({
-					...c,
-					completed: false
-				}));
-			});
-		}, [pushToast, upsertLog]),
-		adjustCount: (0, import_react.useCallback)((dateKey, goalId, delta) => {
-			upsertLog(dateKey, goalId, (current, goal) => {
-				const nextCount = Math.max(0, current.countValue + delta);
-				return {
-					...current,
-					countValue: nextCount,
-					completed: nextCount >= goal.targetValue
-				};
-			});
-		}, [upsertLog]),
-		setCountValue: (0, import_react.useCallback)((dateKey, goalId, value) => {
-			upsertLog(dateKey, goalId, (current, goal) => {
-				const safeVal = Math.max(0, Math.round(value));
-				return {
-					...current,
-					countValue: safeVal,
-					completed: safeVal >= goal.targetValue
-				};
-			});
-		}, [upsertLog]),
-		setDurationMinutes: (0, import_react.useCallback)((dateKey, goalId, minutes) => {
-			upsertLog(dateKey, goalId, (current, goal) => {
-				const safeSeconds = Math.max(0, Math.round(minutes * 60));
-				return {
-					...current,
-					durationSeconds: safeSeconds,
-					completed: safeSeconds >= goal.targetValue * 60
-				};
-			});
-		}, [upsertLog]),
-		setMissedReason: (0, import_react.useCallback)((dateKey, goalId, reason) => {
-			const cleaned = reason.trim();
-			upsertLog(dateKey, goalId, (current) => ({
-				...current,
-				missedReason: cleaned || void 0
-			}));
-			pushToast(cleaned ? "Missed-task reason saved" : "Missed-task reason cleared");
-		}, [pushToast, upsertLog]),
-		setDailyNote: (0, import_react.useCallback)((dateKey, text) => {
+		toggleDone,
+		adjustCount,
+		setCountValue,
+		setDurationMinutes,
+		setMissedReason,
+		setDailyNote,
+		toggleStudyTopic,
+		startOrOpenTimer,
+		pauseTimer,
+		resumeTimer,
+		updateActiveTimerConfig,
+		finishTimer,
+		discardTimer,
+		triggerTestAlarm,
+		temporarilyMuteActiveAlarm,
+		resumeActiveAlarmImmediately,
+		dismissActiveAlarm,
+		snoozeActiveAlarm,
+		updatePreferences,
+		pickCustomAlarmSound,
+		removeCustomAlarmSound,
+		previewCustomAlarmSound,
+		stopCustomPreview,
+		toggleVoiceCheck: (0, import_react.useCallback)((dateKey, field) => {
 			setState((prev) => {
-				const nextNotes = { ...prev.dailyNotes };
-				if (text.length === 0) delete nextNotes[dateKey];
-				else nextNotes[dateKey] = text;
-				return {
-					...prev,
-					dailyNotes: nextNotes
+				const existingCheck = prev.voiceMastery.dailyChecks[dateKey] ?? {
+					warmup: false,
+					speaking: false,
+					reading: false
 				};
-			});
-		}, []),
-		toggleStudyTopic: (0, import_react.useCallback)((goalId, topicId, dateKey = todayKey()) => {
-			setState((prev) => ({
-				...prev,
-				lastStudyContext: {
-					goalId,
-					topicId,
-					updatedAt: (/* @__PURE__ */ new Date()).toISOString()
-				},
-				goals: prev.goals.map((g) => {
-					if (g.id !== goalId) return g;
-					return {
-						...g,
-						topics: g.topics.map((t) => {
-							if (t.id !== topicId) return t;
-							const nextDone = !t.completed;
-							return {
-								...t,
-								completed: nextDone,
-								completedDate: nextDone ? dateKey : void 0
-							};
-						})
-					};
-				})
-			}));
-		}, []),
-		startOrOpenTimer: (0, import_react.useCallback)((goalId, dateKey, mode, topicId, forceReplace = false) => {
-			audioEngine.unlock();
-			if (state.activeTimer && state.activeTimer.goalId !== goalId && !forceReplace) return {
-				ok: false,
-				activeGoalName: state.goals.find((g) => g.id === state.activeTimer?.goalId)?.name ?? "another task"
-			};
-			const goal = state.goals.find((g) => g.id === goalId);
-			if (!goal) return { ok: true };
-			const existingLog = state.logs[makeLogKey(dateKey, goalId)];
-			const remainingSec = Math.max(60, goal.targetValue * 60 - (existingLog?.durationSeconds ?? 0));
-			const targetSeconds = mode === "countdown" ? existingLog && existingLog.durationSeconds > 0 && existingLog.durationSeconds < goal.targetValue * 60 ? remainingSec : goal.targetValue * 60 : goal.targetValue * 60;
-			const defaultTopicId = topicId ?? goal.topics.find((t) => !t.completed)?.id ?? goal.topics[0]?.id;
-			const isStudyGoal = goal.category === "Study" || goal.topics.length > 0;
-			setState((prev) => ({
-				...prev,
-				lastStudyContext: isStudyGoal ? {
-					goalId,
-					topicId: defaultTopicId,
-					updatedAt: (/* @__PURE__ */ new Date()).toISOString()
-				} : prev.lastStudyContext,
-				activeTimer: {
-					goalId,
+				const nextCheck = {
+					...existingCheck,
+					[field]: !existingCheck[field]
+				};
+				const doneCount = countVoiceChecks(nextCheck);
+				const logKey = makeLogKey(dateKey, VOICE_MASTERY_GOAL_ID);
+				const existingLog = prev.logs[logKey] ?? {
 					dateKey,
-					topicId: defaultTopicId,
-					mode,
-					targetSeconds,
-					status: "running",
-					accumulatedSeconds: 0,
-					startedAtEpochMs: Date.now(),
-					countdownCompletedNotified: false
-				}
-			}));
-			return { ok: true };
-		}, [
-			state.activeTimer,
-			state.goals,
-			state.logs
-		]),
-		pauseTimer: (0, import_react.useCallback)(() => {
-			setState((prev) => {
-				const t = prev.activeTimer;
-				if (!t || t.status !== "running") return prev;
-				const elapsed = computeElapsedSeconds(t, Date.now());
-				return {
-					...prev,
-					activeTimer: {
-						...t,
-						status: "paused",
-						accumulatedSeconds: elapsed,
-						startedAtEpochMs: void 0
-					}
-				};
-			});
-		}, []),
-		resumeTimer: (0, import_react.useCallback)(() => {
-			audioEngine.unlock();
-			setState((prev) => {
-				const t = prev.activeTimer;
-				if (!t || t.status !== "paused") return prev;
-				return {
-					...prev,
-					activeTimer: {
-						...t,
-						status: "running",
-						startedAtEpochMs: Date.now()
-					}
-				};
-			});
-		}, []),
-		updateActiveTimerConfig: (0, import_react.useCallback)((patch) => {
-			setState((prev) => {
-				if (!prev.activeTimer) return prev;
-				const goal = prev.goals.find((g) => g.id === prev.activeTimer?.goalId);
-				const isStudyGoal = Boolean(goal && (goal.category === "Study" || goal.topics.length > 0));
-				const nextTopicId = "topicId" in patch ? patch.topicId : prev.activeTimer.topicId;
-				return {
-					...prev,
-					lastStudyContext: isStudyGoal && "topicId" in patch ? {
-						goalId: prev.activeTimer.goalId,
-						topicId: nextTopicId,
-						updatedAt: (/* @__PURE__ */ new Date()).toISOString()
-					} : prev.lastStudyContext,
-					activeTimer: {
-						...prev.activeTimer,
-						...patch,
-						countdownCompletedNotified: false
-					}
-				};
-			});
-		}, []),
-		finishTimer: (0, import_react.useCallback)((markTopicDone = false) => {
-			const timer = state.activeTimer;
-			if (!timer) return;
-			const elapsedSec = Math.max(1, Math.round(computeElapsedSeconds(timer, Date.now())));
-			const endedIso = (/* @__PURE__ */ new Date()).toISOString();
-			const startedIso = (/* @__PURE__ */ new Date(Date.now() - elapsedSec * 1e3)).toISOString();
-			setState((prev) => {
-				const goal = prev.goals.find((g) => g.id === timer.goalId);
-				if (!goal) return {
-					...prev,
-					activeTimer: null
-				};
-				const logKey = makeLogKey(timer.dateKey, timer.goalId);
-				const currentLog = prev.logs[logKey] ?? {
-					dateKey: timer.dateKey,
-					goalId: timer.goalId,
+					goalId: "goal-voice-english-mastery",
 					completed: false,
 					countValue: 0,
 					durationSeconds: 0,
 					sessions: [],
-					updatedAt: endedIso
+					updatedAt: (/* @__PURE__ */ new Date()).toISOString()
 				};
-				const nextDuration = currentLog.durationSeconds + elapsedSec;
-				const nextLog = {
-					...currentLog,
-					durationSeconds: nextDuration,
-					completed: nextDuration >= goal.targetValue * 60,
-					sessions: [...currentLog.sessions, {
-						id: `sess-${Date.now()}`,
-						startedAt: startedIso,
-						endedAt: endedIso,
-						durationSeconds: elapsedSec,
-						topicId: timer.topicId,
-						mode: timer.mode
-					}],
-					updatedAt: endedIso
-				};
-				const nextGoals = prev.goals.map((g) => {
-					if (g.id !== timer.goalId || !timer.topicId) return g;
-					return {
-						...g,
-						topics: g.topics.map((topic) => {
-							if (topic.id !== timer.topicId) return topic;
-							return {
-								...topic,
-								loggedSeconds: topic.loggedSeconds + elapsedSec,
-								completed: markTopicDone ? true : topic.completed,
-								completedDate: markTopicDone ? timer.dateKey : topic.completedDate
-							};
-						})
-					};
-				});
-				const isStudyGoal = goal.category === "Study" || goal.topics.length > 0;
 				return {
 					...prev,
-					goals: nextGoals,
+					voiceMastery: {
+						...prev.voiceMastery,
+						dailyChecks: {
+							...prev.voiceMastery.dailyChecks,
+							[dateKey]: nextCheck
+						}
+					},
 					logs: {
 						...prev.logs,
-						[logKey]: nextLog
-					},
-					lastStudyContext: isStudyGoal ? {
-						goalId: timer.goalId,
-						topicId: timer.topicId,
-						updatedAt: endedIso
-					} : prev.lastStudyContext,
-					activeTimer: null
+						[logKey]: {
+							...existingLog,
+							countValue: doneCount,
+							completed: doneCount === 3,
+							updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+						}
+					}
 				};
 			});
-			const goal = state.goals.find((g) => g.id === timer.goalId);
-			pushToast(`Saved ${formatDurationShort(elapsedSec)} to ${goal?.name ?? "task"}`);
-		}, [
-			pushToast,
-			state.activeTimer,
-			state.goals
-		]),
-		discardTimer: (0, import_react.useCallback)(() => {
-			setState((prev) => ({
-				...prev,
-				activeTimer: null
-			}));
-			pushToast("Timer session discarded");
-		}, [pushToast]),
-		triggerTestAlarm: (0, import_react.useCallback)((toneId, isWakeUpAlarm = true) => {
-			audioEngine.unlock();
-			const chosenTone = toneId ?? state.preferences.defaultToneId;
-			if (androidAlarms.isNativeAndroid()) androidAlarms.triggerNativeTestAlarm(isWakeUpAlarm ? "Wake-up Alarm Test" : "Daymark Reminder Test", chosenTone, isWakeUpAlarm);
-			if (isWakeUpAlarm) {
-				const alert = {
-					id: `test-alarm-${Date.now()}`,
-					title: "Wake-up Alarm Test",
-					subtitle: "Checking sound & vibration on your device",
-					timeHHMM: (/* @__PURE__ */ new Date()).toTimeString().slice(0, 5),
-					isWakeUpAlarm: true,
-					toneId: chosenTone,
-					isTest: true
+		}, []),
+		setVoiceCheck,
+		updateVoiceDurations: (0, import_react.useCallback)((patch) => {
+			setState((prev) => {
+				const curr = prev.voiceMastery.durations;
+				const clamp = (val, fallback, min, max) => val === void 0 ? fallback : Math.max(min, Math.min(max, Math.round(val)));
+				return {
+					...prev,
+					voiceMastery: {
+						...prev.voiceMastery,
+						durations: {
+							warmupMin: clamp(patch.warmupMin, curr.warmupMin, 1, 30),
+							speakingMin: clamp(patch.speakingMin, curr.speakingMin, 1, 30),
+							readingMin: clamp(patch.readingMin, curr.readingMin, 1, 60),
+							recordingMaxSec: clamp(patch.recordingMaxSec, curr.recordingMaxSec, 15, 180),
+							guidedStepSec: clamp(patch.guidedStepSec, curr.guidedStepSec, 15, 180)
+						}
+					}
 				};
-				setActiveAlarm(alert);
-				if (!androidAlarms.isNativeAndroid()) audioEngine.startAlarmLoop(chosenTone, state.preferences.vibrationEnabled);
-			} else {
-				if (!androidAlarms.isNativeAndroid()) {
-					audioEngine.playToneOnce(chosenTone, state.preferences.vibrationEnabled);
-					showBrowserNotification("Daymark Test Reminder", "Reminder tone played successfully.");
-				}
-				pushToast("Played test reminder chime");
-			}
-		}, [
-			pushToast,
-			state.preferences.defaultToneId,
-			state.preferences.vibrationEnabled
-		]),
-		dismissActiveAlarm: (0, import_react.useCallback)((markGoalDone = false) => {
-			audioEngine.stopAlarmLoop();
-			androidAlarms.dismissActiveNativeAlarm();
-			if (markGoalDone && activeAlarm?.goalId) {
-				upsertLog(todayKey(), activeAlarm.goalId, (c) => ({
-					...c,
-					completed: true
-				}));
-				pushToast(`Dismissed alarm & marked "${activeAlarm.title}" done`);
-			}
-			setActiveAlarm(null);
-		}, [
-			activeAlarm,
-			pushToast,
-			upsertLog
-		]),
-		snoozeActiveAlarm: (0, import_react.useCallback)((minutes = 5) => {
-			audioEngine.stopAlarmLoop();
-			if (activeAlarm) {
-				snoozedAlarmsRef.current.push({
-					...activeAlarm,
-					subtitle: `Snoozed (${minutes} min)`,
-					snoozedUntilMs: Date.now() + minutes * 60 * 1e3
-				});
-				pushToast(`Alarm snoozed for ${minutes} minutes`);
-			}
-			setActiveAlarm(null);
-		}, [activeAlarm, pushToast]),
-		updatePreferences: (0, import_react.useCallback)((patch) => {
+			});
+		}, []),
+		saveVoiceScript: (0, import_react.useCallback)((dateKey, script) => {
 			setState((prev) => ({
 				...prev,
-				preferences: {
-					...prev.preferences,
-					...patch
+				voiceMastery: {
+					...prev.voiceMastery,
+					dailyScripts: {
+						...prev.voiceMastery.dailyScripts,
+						[dateKey]: script
+					}
 				}
 			}));
 		}, []),
+		saveVoiceFeedback: (0, import_react.useCallback)((dateKey, feedback) => {
+			setState((prev) => {
+				const nextCheck = {
+					...prev.voiceMastery.dailyChecks[dateKey] ?? {
+						warmup: false,
+						speaking: false,
+						reading: false
+					},
+					speaking: true
+				};
+				const doneCount = countVoiceChecks(nextCheck);
+				const logKey = makeLogKey(dateKey, VOICE_MASTERY_GOAL_ID);
+				const existingLog = prev.logs[logKey] ?? {
+					dateKey,
+					goalId: "goal-voice-english-mastery",
+					completed: false,
+					countValue: 0,
+					durationSeconds: 0,
+					sessions: [],
+					updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+				};
+				return {
+					...prev,
+					voiceMastery: {
+						...prev.voiceMastery,
+						dailyChecks: {
+							...prev.voiceMastery.dailyChecks,
+							[dateKey]: nextCheck
+						},
+						feedbackHistory: {
+							...prev.voiceMastery.feedbackHistory,
+							[dateKey]: feedback
+						}
+					},
+					logs: {
+						...prev.logs,
+						[logKey]: {
+							...existingLog,
+							countValue: doneCount,
+							completed: doneCount === 3,
+							updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+						}
+					}
+				};
+			});
+			pushToast("AI Voice Coach feedback ready & Speaking Practice checked off");
+		}, [pushToast]),
 		exportBackupJson: (0, import_react.useCallback)(() => {
 			return JSON.stringify(state, null, 2);
 		}, [state]),
@@ -16171,9 +18180,9 @@ var TaskTimerModal = ({ goal, dateKey, initialTopicId, log, activeTimer, nowMs, 
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-labelledby": "timer-modal-title",
-		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs sm:p-4",
+		className: "fixed inset-0 z-50 pt-safe-top flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs sm:p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full sm:max-w-md max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 pb-safe-sheet shadow-xl",
+			className: "w-full sm:max-w-md max-h-full sm:max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 pb-safe-sheet shadow-xl",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-10 h-1.5 rounded-full bg-[#E7E3DC] dark:bg-[#2E2C28] mx-auto mb-3 sm:hidden" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -16401,6 +18410,293 @@ var ActiveTimerBar = ({ timer, goal, nowMs, onOpen, onTogglePause, onFinish }) =
 		})]
 	});
 };
+// src/components/QuickFocusBreathingOverlay.tsx
+var DURATION_OPTIONS = [
+	1,
+	2,
+	3
+];
+var CYCLE_MS = 12e3;
+function easeInOutSine(t) {
+	return -(Math.cos(Math.PI * Math.max(0, Math.min(1, t))) - 1) / 2;
+}
+function getOrbScale(elapsedMs, hasStarted, isCompleted) {
+	if (isCompleted) return .78;
+	if (!hasStarted) return .62;
+	const cyclePosMs = elapsedMs % CYCLE_MS;
+	if (cyclePosMs < 4e3) return .58 + .42 * easeInOutSine(cyclePosMs / 4e3);
+	if (cyclePosMs < 6e3) return 1;
+	return 1 - .42 * easeInOutSine((cyclePosMs - 6e3) / 6e3);
+}
+var QuickFocusBreathingOverlay = ({ onClose }) => {
+	const [durationMin, setDurationMin] = (0, import_react.useState)(2);
+	const [isRunning, setIsRunning] = (0, import_react.useState)(false);
+	const [elapsedMs, setElapsedMs] = (0, import_react.useState)(0);
+	const [isCompleted, setIsCompleted] = (0, import_react.useState)(false);
+	const [soundEnabled, setSoundEnabled] = (0, import_react.useState)(true);
+	const accumulatedMsRef = (0, import_react.useRef)(0);
+	const startedAtMsRef = (0, import_react.useRef)(null);
+	const soundEnabledRef = (0, import_react.useRef)(soundEnabled);
+	(0, import_react.useEffect)(() => {
+		soundEnabledRef.current = soundEnabled;
+	}, [soundEnabled]);
+	const totalMs = durationMin * 60 * 1e3;
+	(0, import_react.useEffect)(() => {
+		const prevOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		const handleKeyDown = (event) => {
+			if (event.key === "Escape") onClose();
+		};
+		window.addEventListener("keydown", handleKeyDown);
+		return () => {
+			document.body.style.overflow = prevOverflow;
+			window.removeEventListener("keydown", handleKeyDown);
+		};
+	}, [onClose]);
+	(0, import_react.useEffect)(() => {
+		if (!isRunning) return;
+		startedAtMsRef.current = Date.now();
+		const intervalId = window.setInterval(() => {
+			const startedAt = startedAtMsRef.current;
+			if (startedAt === null) return;
+			const nextElapsed = accumulatedMsRef.current + (Date.now() - startedAt);
+			if (nextElapsed >= totalMs) {
+				accumulatedMsRef.current = totalMs;
+				startedAtMsRef.current = null;
+				setElapsedMs(totalMs);
+				setIsRunning(false);
+				setIsCompleted(true);
+				if (soundEnabledRef.current) audioEngine.playToneOnce("soft-pulse", false);
+				return;
+			}
+			setElapsedMs(nextElapsed);
+		}, 60);
+		return () => {
+			window.clearInterval(intervalId);
+			if (startedAtMsRef.current !== null) {
+				accumulatedMsRef.current = Math.min(totalMs, accumulatedMsRef.current + (Date.now() - startedAtMsRef.current));
+				startedAtMsRef.current = null;
+			}
+		};
+	}, [isRunning, totalMs]);
+	const handleSelectDuration = (mins) => {
+		setIsRunning(false);
+		setIsCompleted(false);
+		accumulatedMsRef.current = 0;
+		startedAtMsRef.current = null;
+		setElapsedMs(0);
+		setDurationMin(mins);
+	};
+	const handleToggleRun = () => {
+		audioEngine.unlock();
+		if (isCompleted) {
+			accumulatedMsRef.current = 0;
+			startedAtMsRef.current = null;
+			setElapsedMs(0);
+			setIsCompleted(false);
+			setIsRunning(true);
+			return;
+		}
+		if (isRunning) {
+			if (startedAtMsRef.current !== null) {
+				accumulatedMsRef.current = Math.min(totalMs, accumulatedMsRef.current + (Date.now() - startedAtMsRef.current));
+				startedAtMsRef.current = null;
+				setElapsedMs(accumulatedMsRef.current);
+			}
+			setIsRunning(false);
+		} else setIsRunning(true);
+	};
+	const handleReset = () => {
+		setIsRunning(false);
+		setIsCompleted(false);
+		accumulatedMsRef.current = 0;
+		startedAtMsRef.current = null;
+		setElapsedMs(0);
+	};
+	const hasStarted = isRunning || elapsedMs > 0;
+	const remainingSec = Math.max(0, Math.ceil((totalMs - elapsedMs) / 1e3));
+	const elapsedSec = Math.floor(elapsedMs / 1e3);
+	const completedCycles = Math.floor(elapsedMs / CYCLE_MS);
+	const phase = getBreathingPhase(elapsedSec);
+	const progressFraction = totalMs > 0 ? Math.min(1, elapsedMs / totalMs) : 0;
+	const orbScale = getOrbScale(elapsedMs, hasStarted, isCompleted);
+	const ringRadius = 104;
+	const ringCircumference = 2 * Math.PI * ringRadius;
+	const ringOffset = ringCircumference * (1 - progressFraction);
+	const phaseTitle = isCompleted ? "Session complete" : !hasStarted ? "Ready to breathe" : phase.label === "Inhale deeply (belly)" ? "Inhale deeply" : phase.label;
+	const phaseSubtext = isCompleted ? `${durationMin} min calm reset · ${completedCycles} full breath ${completedCycles === 1 ? "cycle" : "cycles"}` : !hasStarted ? "Relax your shoulders and unclench your jaw" : phase.accent === "inhale" ? `Breathe into your belly · ${phase.secondsRemaining}s` : phase.accent === "hold" ? `Soft pause at the top · ${phase.secondsRemaining}s` : `Release tension slowly · ${phase.secondsRemaining}s`;
+	const orbToneClass = isCompleted ? "bg-[#1E5B45]/18 dark:bg-[#4CA683]/22 border-[#1E5B45]/40 dark:border-[#4CA683]/45" : phase.accent === "hold" && hasStarted ? "bg-[#B45309]/14 dark:bg-[#F59E0B]/18 border-[#B45309]/35 dark:border-[#F59E0B]/40" : "bg-[#1E5B45]/14 dark:bg-[#4CA683]/18 border-[#1E5B45]/35 dark:border-[#4CA683]/40";
+	const haloToneClass = phase.accent === "hold" && hasStarted && !isCompleted ? "bg-[#B45309]/8 dark:bg-[#F59E0B]/10" : "bg-[#1E5B45]/8 dark:bg-[#4CA683]/10";
+	const ringStrokeClass = phase.accent === "hold" && hasStarted && !isCompleted ? "stroke-[#B45309] dark:stroke-[#F59E0B]" : "stroke-[#1E5B45] dark:stroke-[#4CA683]";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "quick-focus-title",
+		className: "fixed inset-0 z-50 bg-[#FAF8F5]/96 dark:bg-[#121110]/96 backdrop-blur-md pt-safe-top pb-safe-sheet overflow-y-auto",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "min-h-full w-full max-w-md mx-auto px-5 py-4 flex flex-col justify-between gap-6",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
+					className: "flex items-center justify-between gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wind, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								id: "quick-focus-title",
+								className: "text-base font-bold font-display text-[#1C1917] dark:text-[#F4F1EC] truncate",
+								children: "Quick Focus"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-0.5 text-xs text-[#6B655E] dark:text-[#A39D93]",
+							children: "4s inhale · 2s hold · 6s exhale"
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-1 shrink-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setSoundEnabled((v) => !v),
+							"aria-label": soundEnabled ? "Mute finish chime" : "Enable finish chime",
+							"aria-pressed": soundEnabled,
+							className: "min-h-[48px] min-w-[48px] rounded-xl flex items-center justify-center text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] transition-colors cursor-pointer",
+							children: soundEnabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-5 h-5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "w-5 h-5" })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: onClose,
+							"aria-label": "Close Quick Focus",
+							className: "min-h-[48px] min-w-[48px] -mr-2 rounded-xl flex items-center justify-center text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] transition-colors cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-5 h-5" })
+						})]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-col items-center text-center my-auto",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							role: "group",
+							"aria-label": "Session length",
+							className: "inline-flex items-center gap-1 p-1 rounded-2xl bg-[#F2EFE9] dark:bg-[#1C1B19] border border-[#E7E3DC] dark:border-[#2E2C28]",
+							children: DURATION_OPTIONS.map((mins) => {
+								const active = durationMin === mins;
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => handleSelectDuration(mins),
+									"aria-pressed": active,
+									className: `min-h-[44px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${active ? "bg-[#FFFFFF] dark:bg-[#2E2C28] text-[#1C1917] dark:text-[#F4F1EC] shadow-xs" : "text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC]"}`,
+									children: [mins, " min"]
+								}, mins);
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "relative mt-7 w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+									className: "absolute inset-0 w-full h-full -rotate-90",
+									viewBox: "0 0 232 232",
+									"aria-hidden": "true",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+										cx: "116",
+										cy: "116",
+										r: ringRadius,
+										fill: "none",
+										className: "stroke-[#E7E3DC] dark:stroke-[#2E2C28]",
+										strokeWidth: "4"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+										cx: "116",
+										cy: "116",
+										r: ringRadius,
+										fill: "none",
+										className: `${ringStrokeClass} transition-colors duration-300`,
+										strokeWidth: "5",
+										strokeLinecap: "round",
+										strokeDasharray: ringCircumference,
+										strokeDashoffset: ringOffset
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									"aria-hidden": "true",
+									className: `absolute w-48 h-48 rounded-full ${haloToneClass} transition-colors duration-300 motion-reduce:transition-none`,
+									style: {
+										transform: `scale(${Math.min(1.06, orbScale + .08)})`,
+										opacity: hasStarted ? .9 : .45
+									}
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									"aria-hidden": "true",
+									className: `absolute w-40 h-40 rounded-full border ${orbToneClass} transition-colors duration-300 motion-reduce:transition-none`,
+									style: { transform: `scale(${orbScale})` }
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative z-10 flex flex-col items-center justify-center",
+									children: [
+										isCompleted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "w-12 h-12 rounded-full bg-[#1E5B45] dark:bg-[#4CA683] text-white dark:text-[#0E1A15] flex items-center justify-center mb-1.5",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-6 h-6" })
+										}) : null,
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-mono tabular-nums text-4xl sm:text-[42px] font-bold tracking-tight text-[#1C1917] dark:text-[#F4F1EC]",
+											"aria-live": "off",
+											children: formatSecondsClock(remainingSec)
+										}),
+										hasStarted && !isCompleted && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "mt-1 font-mono tabular-nums text-xs text-[#6B655E] dark:text-[#A39D93]",
+											children: ["Cycle ", completedCycles + 1]
+										})
+									]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-6 min-h-[56px] max-w-xs",
+							"aria-live": "polite",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xl font-bold font-display text-[#1C1917] dark:text-[#F4F1EC]",
+								children: phaseTitle
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 text-sm text-[#6B655E] dark:text-[#A39D93] leading-relaxed",
+								children: phaseSubtext
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2.5 pt-2",
+					children: [isCompleted ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-col sm:flex-row items-stretch gap-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: handleToggleRun,
+							className: "flex-1 min-h-[50px] px-5 rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-sm font-semibold text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Breathe Again" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: onClose,
+							className: "flex-1 min-h-[50px] px-5 rounded-2xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-sm font-semibold hover:bg-[#164635] dark:hover:bg-[#5BB894] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Back to Today" })
+						})]
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: handleToggleRun,
+							className: "flex-1 min-h-[52px] px-5 rounded-2xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-sm font-semibold hover:bg-[#164635] dark:hover:bg-[#5BB894] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer",
+							children: isRunning ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "w-4 h-4 fill-current shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Pause" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4 fill-current shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: elapsedMs > 0 ? "Resume" : "Start Breathing" })] })
+						}), elapsedMs > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: handleReset,
+							"aria-label": "Reset breathing timer",
+							className: "min-h-[52px] min-w-[52px] px-4 rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" })
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "text-center text-xs text-[#6B655E] dark:text-[#A39D93]",
+						children: [soundEnabled ? "Soft chime when finished" : "Silent mode", " · Press Esc to exit"]
+					})]
+				})
+			]
+		})
+	});
+};
 // src/components/TodayScreen.tsx
 var PRESET_MISSED_REASONS = [
 	"Ran out of time",
@@ -16409,17 +18705,104 @@ var PRESET_MISSED_REASONS = [
 	"Forgot",
 	"Not feeling well"
 ];
+var CELEBRATION_CONFETTI = [
+	{
+		tx: "-34px",
+		ty: "-28px",
+		rot: "-42deg",
+		colorClass: "bg-[#1E5B45] dark:bg-[#4CA683]",
+		shapeClass: "w-2 h-1 rounded-full",
+		delayMs: 0
+	},
+	{
+		tx: "-18px",
+		ty: "-40px",
+		rot: "28deg",
+		colorClass: "bg-[#D97706] dark:bg-[#F59E0B]",
+		shapeClass: "w-1.5 h-1.5 rounded-full",
+		delayMs: 25
+	},
+	{
+		tx: "2px",
+		ty: "-42px",
+		rot: "-18deg",
+		colorClass: "bg-[#34D399] dark:bg-[#6EE7B7]",
+		shapeClass: "w-2 h-1 rounded-full",
+		delayMs: 10
+	},
+	{
+		tx: "20px",
+		ty: "-36px",
+		rot: "46deg",
+		colorClass: "bg-[#1E5B45] dark:bg-[#4CA683]",
+		shapeClass: "w-1.5 h-1.5 rounded-xs",
+		delayMs: 35
+	},
+	{
+		tx: "36px",
+		ty: "-24px",
+		rot: "64deg",
+		colorClass: "bg-[#B45309] dark:bg-[#FBBF24]",
+		shapeClass: "w-2 h-1 rounded-full",
+		delayMs: 15
+	},
+	{
+		tx: "40px",
+		ty: "-4px",
+		rot: "22deg",
+		colorClass: "bg-[#34D399] dark:bg-[#6EE7B7]",
+		shapeClass: "w-1.5 h-1.5 rounded-full",
+		delayMs: 40
+	},
+	{
+		tx: "28px",
+		ty: "16px",
+		rot: "-35deg",
+		colorClass: "bg-[#D6CFC4] dark:bg-[#A39D93]",
+		shapeClass: "w-2 h-1 rounded-full",
+		delayMs: 20
+	},
+	{
+		tx: "-26px",
+		ty: "14px",
+		rot: "50deg",
+		colorClass: "bg-[#D97706] dark:bg-[#F59E0B]",
+		shapeClass: "w-1.5 h-1.5 rounded-xs",
+		delayMs: 30
+	},
+	{
+		tx: "-40px",
+		ty: "-6px",
+		rot: "-58deg",
+		colorClass: "bg-[#34D399] dark:bg-[#6EE7B7]",
+		shapeClass: "w-1.5 h-1.5 rounded-full",
+		delayMs: 15
+	},
+	{
+		tx: "8px",
+		ty: "20px",
+		rot: "30deg",
+		colorClass: "bg-[#1E5B45] dark:bg-[#4CA683]",
+		shapeClass: "w-1.5 h-1.5 rounded-full",
+		delayMs: 45
+	}
+];
 function getCategoryLabel(goal) {
 	return goal.category === "Custom" ? goal.customCategoryName || "Custom" : goal.category;
 }
-var TodayScreen = ({ goals, logs, dailyNote, activeTimer, lastStudyContext, nowMs, selectedDate, onSelectDate, onToggleDone, onAdjustCount, onSetCountValue, onSetDurationMinutes, onSetMissedReason, onSetDailyNote, onToggleTopic, onOpenTimer, onOpenNewGoal, onOpenSettings, settingsOpen, onEditGoal }) => {
+var TodayScreen = ({ goals, logs, dailyNote, activeTimer, lastStudyContext, nowMs, selectedDate, onSelectDate, onToggleDone, onAdjustCount, onSetCountValue, onSetDurationMinutes, onSetMissedReason, onSetDailyNote, onToggleTopic, onOpenTimer, onOpenNewGoal, onOpenSettings, settingsOpen, onEditGoal, voiceMastery, onOpenVoiceScreen }) => {
 	const [inspectGoalId, setInspectGoalId] = (0, import_react.useState)(null);
 	const [showRetroactivePicker, setShowRetroactivePicker] = (0, import_react.useState)(false);
 	const [showMobileDateStrip, setShowMobileDateStrip] = (0, import_react.useState)(false);
+	const [showQuickFocus, setShowQuickFocus] = (0, import_react.useState)(false);
+	const [celebratingGoals, setCelebratingGoals] = (0, import_react.useState)({});
 	const [customReasonDraft, setCustomReasonDraft] = (0, import_react.useState)("");
+	const prevCompletionRef = (0, import_react.useRef)(null);
+	const celebrationTimersRef = (0, import_react.useRef)({});
 	const [permStatus, setPermStatus] = (0, import_react.useState)({
 		platform: androidAlarms.isNativeAndroid() ? "android" : "web",
 		notifications: "prompt",
+		microphone: "prompt",
 		exactAlarms: false,
 		batteryOptimizationIgnored: false
 	});
@@ -16446,11 +18829,60 @@ var TodayScreen = ({ goals, logs, dailyNote, activeTimer, lastStudyContext, nowM
 		logs,
 		selectedDate
 	]);
+	(0, import_react.useEffect)(() => {
+		const nextMap = {};
+		for (const ev of evaluations) nextMap[ev.goal.id] = ev.isComplete;
+		const prev = prevCompletionRef.current;
+		if (prev && prev.dateKey === selectedDate) {
+			const newlyCompletedIds = [];
+			for (const ev of evaluations) if (ev.isComplete && prev.map[ev.goal.id] === false) newlyCompletedIds.push(ev.goal.id);
+			if (newlyCompletedIds.length > 0) {
+				const stamp = Date.now();
+				setCelebratingGoals((current) => {
+					const updated = { ...current };
+					for (const id of newlyCompletedIds) updated[id] = stamp;
+					return updated;
+				});
+				try {
+					if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(16);
+				} catch {}
+				for (const id of newlyCompletedIds) {
+					const existingTimer = celebrationTimersRef.current[id];
+					if (existingTimer) window.clearTimeout(existingTimer);
+					celebrationTimersRef.current[id] = window.setTimeout(() => {
+						setCelebratingGoals((current) => {
+							if (current[id] !== stamp) return current;
+							const copy = { ...current };
+							delete copy[id];
+							return copy;
+						});
+						delete celebrationTimersRef.current[id];
+					}, 820);
+				}
+			}
+		} else if (prev && prev.dateKey !== selectedDate) {
+			Object.values(celebrationTimersRef.current).forEach((timerId) => window.clearTimeout(timerId));
+			celebrationTimersRef.current = {};
+			setCelebratingGoals({});
+		}
+		prevCompletionRef.current = {
+			dateKey: selectedDate,
+			map: nextMap
+		};
+	}, [evaluations, selectedDate]);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			Object.values(celebrationTimersRef.current).forEach((timerId) => window.clearTimeout(timerId));
+		};
+	}, []);
 	const { timedTasks, unscheduledTasks } = (0, import_react.useMemo)(() => {
 		const timed = [];
 		const unscheduled = [];
-		for (const ev of evaluations) if (ev.goal.reminder.enabled && ev.goal.reminder.timeHHMM) timed.push(ev);
-		else unscheduled.push(ev);
+		for (const ev of evaluations) {
+			if (ev.goal.id === "goal-voice-english-mastery") continue;
+			if (ev.goal.reminder.enabled && ev.goal.reminder.timeHHMM) timed.push(ev);
+			else unscheduled.push(ev);
+		}
 		timed.sort((a, b) => a.goal.reminder.timeHHMM.localeCompare(b.goal.reminder.timeHHMM));
 		return {
 			timedTasks: timed,
@@ -16613,14 +19045,20 @@ var TodayScreen = ({ goals, logs, dailyNote, activeTimer, lastStudyContext, nowM
 	const renderTaskCard = (ev) => {
 		const { goal, snapshot, log, isComplete, progressFraction } = ev;
 		const isTimerRunningForThis = activeTimer?.goalId === goal.id;
+		const celebrationKey = celebratingGoals[goal.id];
+		const isCelebrating = Boolean(celebrationKey);
 		const currentCount = log?.countValue ?? 0;
 		const currentSeconds = log?.durationSeconds ?? 0;
 		const completedTopics = goal.topics.filter((t) => t.completed).length;
 		const unitCapitalized = (snapshot.unitLabel || "unit").charAt(0).toUpperCase() + (snapshot.unitLabel || "unit").slice(1);
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("article", {
-			className: `rounded-2xl border transition-colors bg-[#FFFFFF] dark:bg-[#1C1B19] ${isTimerRunningForThis ? "border-[#1E5B45] dark:border-[#4CA683]" : "border-[#E7E3DC] dark:border-[#2E2C28]"}`,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3",
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+			"data-celebrating": isCelebrating ? "true" : void 0,
+			className: `relative rounded-2xl border transition-colors bg-[#FFFFFF] dark:bg-[#1C1B19] ${isCelebrating ? "border-[#1E5B45] dark:border-[#4CA683] animate-daymark-card-settle" : isTimerRunningForThis ? "border-[#1E5B45] dark:border-[#4CA683]" : "border-[#E7E3DC] dark:border-[#2E2C28]"}`,
+			children: [isCelebrating && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute inset-0 rounded-2xl bg-[#1E5B45]/[0.07] dark:bg-[#4CA683]/[0.11] animate-daymark-card-wash"
+			}, `wash-${celebrationKey}`), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "relative p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => setInspectGoalId(goal.id),
@@ -16628,9 +19066,16 @@ var TodayScreen = ({ goals, logs, dailyNote, activeTimer, lastStudyContext, nowM
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-start justify-between gap-2.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								className: `flex-1 min-w-0 text-[16px] font-semibold leading-snug break-words transition-colors ${isComplete ? "line-through text-[#6B655E] dark:text-[#A39D93]" : "text-[#1C1917] dark:text-[#F4F1EC] group-hover:text-[#1E5B45] dark:group-hover:text-[#4CA683]"}`,
-								children: goal.name
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-start gap-2 flex-1 min-w-0",
+								children: [isComplete && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									"aria-hidden": "true",
+									className: `mt-0.5 w-5 h-5 rounded-full bg-[#1E5B45]/14 dark:bg-[#4CA683]/20 text-[#1E5B45] dark:text-[#4CA683] inline-flex items-center justify-center shrink-0 ${isCelebrating ? "animate-daymark-check-pop" : ""}`,
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 stroke-[2.5]" })
+								}, celebrationKey ? `badge-${celebrationKey}` : "badge-static"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									className: `flex-1 min-w-0 text-[16px] font-semibold leading-snug break-words transition-colors ${isComplete ? "line-through text-[#6B655E] dark:text-[#A39D93]" : "text-[#1C1917] dark:text-[#F4F1EC] group-hover:text-[#1E5B45] dark:group-hover:text-[#4CA683]"}`,
+									children: goal.name
+								})]
 							}), goal.reminder.enabled && goal.reminder.timeHHMM && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 								className: "inline-flex items-center gap-1 pt-0.5 font-mono tabular-nums text-xs font-medium text-[#1C1917] dark:text-[#F4F1EC] whitespace-nowrap shrink-0",
 								children: [goal.reminder.isWakeUpAlarm ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlarmClock, { className: "w-3.5 h-3.5 text-[#B45309] dark:text-[#F59E0B] shrink-0" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-3.5 h-3.5 text-[#6B655E] dark:text-[#A39D93] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatTime12h(goal.reminder.timeHHMM) })]
@@ -16699,19 +19144,32 @@ var TodayScreen = ({ goals, logs, dailyNote, activeTimer, lastStudyContext, nowM
 						})
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "w-full sm:w-auto shrink-0 flex items-center",
+					className: "relative w-full sm:w-auto shrink-0 flex items-center",
 					children: [
+						isCelebrating && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							"aria-hidden": "true",
+							className: "pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible z-20",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute w-10 h-10 rounded-full border-2 border-[#1E5B45]/50 dark:border-[#4CA683]/60 animate-daymark-ring-ripple" }), CELEBRATION_CONFETTI.map((particle, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: `absolute ${particle.shapeClass} ${particle.colorClass} animate-daymark-confetti`,
+								style: {
+									"--tx": particle.tx,
+									"--ty": particle.ty,
+									"--rot": particle.rot,
+									animationDelay: `${particle.delayMs}ms`
+								}
+							}, idx))]
+						}, `confetti-${celebrationKey}`),
 						snapshot.targetType === "done" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => onToggleDone(selectedDate, goal.id),
 							className: `w-full sm:w-auto min-h-[48px] px-4 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isComplete ? "bg-[#1E5B45]/12 dark:bg-[#4CA683]/20 text-[#1E5B45] dark:text-[#4CA683]" : "bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] hover:bg-[#164635] dark:hover:bg-[#5BB894]"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isComplete ? "Done" : "Mark Done" })]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: `w-4 h-4 shrink-0 ${isCelebrating ? "animate-daymark-check-pop stroke-[2.75]" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isComplete ? "Done" : "Mark Done" })]
 						}),
 						snapshot.targetType === "count" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => onAdjustCount(selectedDate, goal.id, 1),
 							className: `w-full sm:w-auto min-h-[48px] px-4 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isComplete ? "border border-[#1E5B45]/30 dark:border-[#4CA683]/40 bg-[#1E5B45]/10 dark:bg-[#4CA683]/15 text-[#1E5B45] dark:text-[#4CA683]" : "bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] hover:bg-[#164635] dark:hover:bg-[#5BB894]"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["+1 ", unitCapitalized] })]
+							children: [isCelebrating ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-4 h-4 shrink-0 animate-daymark-check-pop stroke-[2.75]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["+1 ", unitCapitalized] })]
 						}),
 						snapshot.targetType === "duration" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
@@ -16721,7 +19179,7 @@ var TodayScreen = ({ goals, logs, dailyNote, activeTimer, lastStudyContext, nowM
 						})
 					]
 				})]
-			})
+			})]
 		}, goal.id);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -16822,6 +19280,37 @@ var TodayScreen = ({ goals, logs, dailyNote, activeTimer, lastStudyContext, nowM
 									})]
 								})]
 							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "mt-2.5 pt-2.5 border-t border-[#E7E3DC] dark:border-[#2E2C28]",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setShowQuickFocus(true),
+									"aria-label": "Open Quick Focus breathing timer",
+									className: "w-[calc(100%+1rem)] min-h-[44px] -my-2 -mx-2 px-2 rounded-xl flex items-center justify-between gap-2 text-left hover:bg-[#F2EFE9] dark:hover:bg-[#252320] transition-colors cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2 min-w-0",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wind, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] whitespace-nowrap shrink-0",
+												children: "Quick Focus"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												"aria-hidden": "true",
+												className: "text-xs text-[#6B655E] dark:text-[#A39D93]",
+												children: "·"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
+												children: "1–3 min breathing"
+											})
+										]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "inline-flex items-center gap-0.5 text-xs font-semibold text-[#1E5B45] dark:text-[#4CA683] whitespace-nowrap shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Breathe" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-3.5 h-3.5 shrink-0" })]
+									})]
+								})
+							}),
 							!isToday && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-2.5 pt-2.5 border-t border-[#E7E3DC] dark:border-[#2E2C28] flex items-center justify-between gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -16896,7 +19385,68 @@ var TodayScreen = ({ goals, logs, dailyNote, activeTimer, lastStudyContext, nowM
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "lg:col-span-8 space-y-5",
 				children: [
-					evaluations.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					(() => {
+						const vDone = countVoiceChecks(voiceMastery.dailyChecks[selectedDate]);
+						const vComplete = vDone === 3;
+						const vStats = computeVoiceMasteryStats(voiceMastery.dailyChecks, today);
+						const vTotalMin = voiceMastery.durations.warmupMin + voiceMastery.durations.speakingMin + voiceMastery.durations.readingMin;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+							className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0 flex-1",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+											className: `text-[16px] font-semibold leading-snug truncate ${vComplete ? "line-through text-[#6B655E] dark:text-[#A39D93]" : "text-[#1C1917] dark:text-[#F4F1EC]"}`,
+											children: "Voice & English Mastery"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#6B655E] dark:text-[#A39D93]",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-mono tabular-nums",
+												children: [
+													vDone,
+													"/3 drills · ",
+													vTotalMin,
+													"m"
+												]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												"aria-hidden": "true",
+												children: "·"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "inline-flex items-center gap-1 font-mono tabular-nums text-[#B45309] dark:text-[#F59E0B] font-medium",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flame, { className: "w-3.5 h-3.5 shrink-0" }),
+													vStats.currentStreak,
+													"d streak (",
+													vStats.totalCompletedDays,
+													"/90)"
+												]
+											})
+										]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "mt-2 h-1.5 w-full rounded-full bg-[#F2EFE9] dark:bg-[#252320] overflow-hidden",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "h-full rounded-full bg-[#1E5B45] dark:bg-[#4CA683] transition-all duration-200",
+											style: { width: `${Math.round(vDone / 3 * 100)}%` }
+										})
+									})
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: onOpenVoiceScreen,
+								className: `w-full sm:w-auto min-h-[48px] px-4 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${vComplete ? "border border-[#1E5B45]/30 dark:border-[#4CA683]/40 bg-[#1E5B45]/10 dark:bg-[#4CA683]/15 text-[#1E5B45] dark:text-[#4CA683]" : "bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] hover:bg-[#164635] dark:hover:bg-[#5BB894]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: vComplete ? "Done · Review" : "Open Practice" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-4 h-4 shrink-0" })]
+							})]
+						});
+					})(),
+					timedTasks.length === 0 && unscheduledTasks.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-6 sm:p-8 text-center",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
@@ -16985,9 +19535,9 @@ var TodayScreen = ({ goals, logs, dailyNote, activeTimer, lastStudyContext, nowM
 				role: "dialog",
 				"aria-modal": "true",
 				"aria-labelledby": "inspect-task-title",
-				className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs sm:p-4",
+				className: "fixed inset-0 z-50 pt-safe-top flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs sm:p-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "w-full sm:max-w-md max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 pb-safe-sheet shadow-xl",
+					className: "w-full sm:max-w-md max-h-full sm:max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 pb-safe-sheet shadow-xl",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-10 h-1.5 rounded-full bg-[#E7E3DC] dark:bg-[#2E2C28] mx-auto mb-3 sm:hidden" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -17225,70 +19775,2354 @@ var TodayScreen = ({ goals, logs, dailyNote, activeTimer, lastStudyContext, nowM
 						})
 					]
 				})
+			}),
+			showQuickFocus && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuickFocusBreathingOverlay, { onClose: () => setShowQuickFocus(false) })
+		]
+	});
+};
+// src/components/VoiceConsistencyChart.tsx
+var VoiceConsistencyChart = ({ dailyChecks, selectedDate }) => {
+	const today = todayKey();
+	const currentWeekStart = (0, import_react.useMemo)(() => getStartOfWeekMonday(today), [today]);
+	const [weekStart, setWeekStart] = (0, import_react.useState)(() => getStartOfWeekMonday(selectedDate <= today ? selectedDate : today));
+	const [inspectedDateKey, setInspectedDateKey] = (0, import_react.useState)(null);
+	const [inspected90DateKey, setInspected90DateKey] = (0, import_react.useState)(null);
+	const weekDates = (0, import_react.useMemo)(() => getWeekDates(weekStart), [weekStart]);
+	const weekly = (0, import_react.useMemo)(() => computeVoiceWeeklySummary(dailyChecks, weekDates, today), [
+		dailyChecks,
+		weekDates,
+		today
+	]);
+	const timeline90 = (0, import_react.useMemo)(() => buildVoice90DayTimeline(dailyChecks, today), [dailyChecks, today]);
+	const isCurrentWeek = weekStart >= currentWeekStart;
+	const inspectedDay = weekly.days.find((d) => d.dateKey === inspectedDateKey);
+	const inspected90Cell = inspected90DateKey ? timeline90.find((c) => c.dateKey === inspected90DateKey) : null;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		"aria-label": "Weekly voice consistency chart",
+		className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 sm:p-5 space-y-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartColumn, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC]",
+								children: "Weekly Consistency Chart"
+							}),
+							weekly.consistencyPct !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "font-mono tabular-nums text-xs font-bold px-2 py-0.5 rounded-lg bg-[#1E5B45]/10 dark:bg-[#4CA683]/15 text-[#1E5B45] dark:text-[#4CA683]",
+								children: [weekly.consistencyPct, "%"]
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "mt-0.5 text-xs text-[#6B655E] dark:text-[#A39D93]",
+						children: "Vocal warm-ups, speaking drills, and loud reading tracked day by day"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "inline-flex items-center justify-between sm:justify-end gap-1 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-1 self-start sm:self-auto",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setInspectedDateKey(null);
+								setWeekStart((prev) => addDays(prev, -7));
+							},
+							"aria-label": "Previous week",
+							className: "min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { className: "w-4 h-4" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "px-2 font-mono tabular-nums text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] whitespace-nowrap",
+							children: formatWeekRange(weekStart)
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								if (isCurrentWeek) return;
+								setInspectedDateKey(null);
+								setWeekStart((prev) => addDays(prev, 7));
+							},
+							disabled: isCurrentWeek,
+							"aria-label": "Next week",
+							className: "min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-4 h-4" })
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-3 gap-2",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-xl bg-[#FAF8F5] dark:bg-[#121110] border border-[#E7E3DC] dark:border-[#2E2C28] px-2.5 py-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2.5 h-2.5 rounded-xs bg-[#1E5B45] dark:bg-[#4CA683] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-medium text-[#6B655E] dark:text-[#A39D93] truncate",
+								children: "Warm-up"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "mt-1 font-mono tabular-nums text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC]",
+							children: [
+								weekly.warmupDoneDays,
+								"/",
+								Math.max(1, weekly.elapsedDays),
+								"d"
+							]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-xl bg-[#FAF8F5] dark:bg-[#121110] border border-[#E7E3DC] dark:border-[#2E2C28] px-2.5 py-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2.5 h-2.5 rounded-xs bg-[#B45309] dark:bg-[#F59E0B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-medium text-[#6B655E] dark:text-[#A39D93] truncate",
+								children: "Speaking"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "mt-1 font-mono tabular-nums text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC]",
+							children: [
+								weekly.speakingDoneDays,
+								"/",
+								Math.max(1, weekly.elapsedDays),
+								"d"
+							]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-xl bg-[#FAF8F5] dark:bg-[#121110] border border-[#E7E3DC] dark:border-[#2E2C28] px-2.5 py-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2.5 h-2.5 rounded-xs bg-[#0F766E] dark:bg-[#2DD4BF] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-medium text-[#6B655E] dark:text-[#A39D93] truncate",
+								children: "Reading"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "mt-1 font-mono tabular-nums text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC]",
+							children: [
+								weekly.readingDoneDays,
+								"/",
+								Math.max(1, weekly.elapsedDays),
+								"d"
+							]
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "grid grid-cols-7 gap-2 sm:gap-3 pt-2",
+				role: "list",
+				"aria-label": "Daily vocal and speaking drills for selected week",
+				children: weekly.days.map((day) => {
+					const dt = parseDateKey(day.dateKey);
+					const weekdayLabel = WEEKDAY_SHORT[dt.getDay()];
+					const isSelected = inspectedDateKey === day.dateKey;
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						role: "listitem",
+						onClick: () => setInspectedDateKey((prev) => prev === day.dateKey ? null : day.dateKey),
+						"aria-label": `${formatReadableDate(day.dateKey)}: ${day.isFuture ? "Upcoming day" : `${day.completedCount} of 3 drills completed`}`,
+						className: `group flex flex-col items-center gap-1.5 rounded-xl py-1.5 px-0.5 transition-colors cursor-pointer ${isSelected ? "bg-[#F2EFE9] dark:bg-[#252320] ring-1 ring-[#1E5B45] dark:ring-[#4CA683]" : "hover:bg-[#FAF8F5] dark:hover:bg-[#252320]/60"}`,
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: `font-mono tabular-nums text-[10px] font-semibold ${day.isFuture ? "text-[#6B655E]/40 dark:text-[#A39D93]/40" : day.completedCount === 3 ? "text-[#1E5B45] dark:text-[#4CA683]" : "text-[#6B655E] dark:text-[#A39D93]"}`,
+								children: day.isFuture ? "·" : `${day.completedCount}/3`
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "w-full max-w-[36px] h-28 flex flex-col justify-end gap-1 px-0.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: `w-full h-8 rounded-t-md rounded-b-xs transition-all duration-200 ${day.isFuture ? "border border-dashed border-[#E7E3DC] dark:border-[#2E2C28] bg-transparent" : day.reading ? "bg-[#0F766E] dark:bg-[#2DD4BF]" : "bg-[#F2EFE9] dark:bg-[#252320]"}`,
+										title: "Loud Reading"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: `w-full h-8 rounded-xs transition-all duration-200 ${day.isFuture ? "border border-dashed border-[#E7E3DC] dark:border-[#2E2C28] bg-transparent" : day.speaking ? "bg-[#B45309] dark:bg-[#F59E0B]" : "bg-[#F2EFE9] dark:bg-[#252320]"}`,
+										title: "Audio Speaking Practice"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: `w-full h-8 rounded-b-md rounded-t-xs transition-all duration-200 ${day.isFuture ? "border border-dashed border-[#E7E3DC] dark:border-[#2E2C28] bg-transparent" : day.warmup ? "bg-[#1E5B45] dark:bg-[#4CA683]" : "bg-[#F2EFE9] dark:bg-[#252320]"}`,
+										title: "Vocal Warm-up"
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-center leading-tight",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: `block text-[11px] font-medium ${day.isToday ? "text-[#1E5B45] dark:text-[#4CA683] font-bold" : "text-[#6B655E] dark:text-[#A39D93]"}`,
+									children: weekdayLabel
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "block font-mono tabular-nums text-[10px] text-[#6B655E] dark:text-[#A39D93]",
+									children: dt.getDate()
+								})]
+							})
+						]
+					}, day.dateKey);
+				})
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "mt-3 rounded-xl bg-[#FAF8F5] dark:bg-[#121110] border border-[#E7E3DC] dark:border-[#2E2C28] px-3 py-2.5 text-xs",
+				children: inspectedDay ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center justify-between gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+						children: formatReadableDate(inspectedDay.dateKey)
+					}), inspectedDay.isFuture ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-[#6B655E] dark:text-[#A39D93]",
+						children: "Upcoming day (excluded from score)"
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex flex-wrap items-center gap-3",
+						children: [
+							{
+								label: "Warm-up",
+								done: inspectedDay.warmup
+							},
+							{
+								label: "Speaking",
+								done: inspectedDay.speaking
+							},
+							{
+								label: "Reading",
+								done: inspectedDay.reading
+							}
+						].map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: `inline-flex items-center gap-1 font-medium ${item.done ? "text-[#1E5B45] dark:text-[#4CA683]" : "text-[#6B655E] dark:text-[#A39D93]"}`,
+							children: [item.done ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 stroke-[2.5]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { className: "w-3 h-3 opacity-60" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
+						}, item.label))
+					})]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-[#6B655E] dark:text-[#A39D93]",
+					children: "Tap any day bar above to inspect completed warm-ups, speaking drills, and reading."
+				})
+			})] }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "pt-3 border-t border-[#E7E3DC] dark:border-[#2E2C28] space-y-2",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-2 text-xs",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+							children: "90-Day Consistency Map"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2.5 h-2.5 rounded-[3px] bg-[#F2EFE9] dark:bg-[#252320] border border-[#E7E3DC] dark:border-[#2E2C28]" }), "0"]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2.5 h-2.5 rounded-[3px] bg-[#1E5B45]/35 dark:bg-[#4CA683]/40" }), "1–2"]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2.5 h-2.5 rounded-[3px] bg-[#1E5B45] dark:bg-[#4CA683]" }), "3/3"]
+								})
+							]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-15 sm:grid-cols-18 gap-1",
+						role: "grid",
+						"aria-label": "90-day voice mastery consistency grid",
+						children: timeline90.map((cell) => {
+							const colorClass = cell.completedCount === 3 ? "bg-[#1E5B45] dark:bg-[#4CA683]" : cell.completedCount > 0 ? "bg-[#1E5B45]/35 dark:bg-[#4CA683]/40" : "bg-[#F2EFE9] dark:bg-[#252320]";
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setInspected90DateKey((prev) => prev === cell.dateKey ? null : cell.dateKey),
+								title: `${formatReadableDate(cell.dateKey)}: ${cell.completedCount}/3 drills`,
+								"aria-label": `${formatReadableDate(cell.dateKey)}: ${cell.completedCount} of 3 drills`,
+								className: `aspect-square w-full rounded-[3px] transition-transform hover:scale-110 cursor-pointer ${colorClass} ${cell.isToday ? "ring-1.5 ring-[#B45309] dark:ring-[#F59E0B] ring-offset-1 ring-offset-[#FFFFFF] dark:ring-offset-[#1C1B19]" : ""}`
+							}, cell.dateKey);
+						})
+					}),
+					inspected90Cell && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "text-[11px] font-mono tabular-nums text-[#6B655E] dark:text-[#A39D93]",
+						children: [
+							formatReadableDate(inspected90Cell.dateKey),
+							" ·",
+							" ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", {
+								className: "text-[#1C1917] dark:text-[#F4F1EC]",
+								children: [inspected90Cell.completedCount, "/3 drills completed"]
+							})
+						]
+					})
+				]
+			})
+		]
+	});
+};
+// src/components/VoiceFeedbackCards.tsx
+function renderInlineFormatting(text, keyPrefix) {
+	return text.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g).map((part, idx) => {
+		if (part.startsWith("**") && part.endsWith("**") && part.length > 4) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+			className: "font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+			children: part.slice(2, -2)
+		}, `${keyPrefix}-${idx}`);
+		if (part.startsWith("*") && part.endsWith("*") && part.length > 2) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("em", {
+			className: "italic font-medium text-[#1E5B45] dark:text-[#4CA683]",
+			children: part.slice(1, -1)
+		}, `${keyPrefix}-${idx}`);
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.Fragment, { children: part }, `${keyPrefix}-${idx}`);
+	});
+}
+function renderParagraphs(text, keyPrefix) {
+	const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "space-y-1.5 text-sm leading-relaxed text-[#3F3A34] dark:text-[#D5CFC6]",
+		children: lines.map((line, i) => {
+			const isBullet = /^[-*•]\s+/.test(line);
+			const clean = isBullet ? line.replace(/^[-*•]\s+/, "") : line;
+			if (isBullet) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-start gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					"aria-hidden": "true",
+					className: "mt-2 w-1.5 h-1.5 rounded-full bg-[#1E5B45] dark:bg-[#4CA683] shrink-0"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "flex-1 min-w-0 break-words",
+					children: renderInlineFormatting(clean, `${keyPrefix}-b-${i}`)
+				})]
+			}, `${keyPrefix}-${i}`);
+			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "break-words",
+				children: renderInlineFormatting(clean, `${keyPrefix}-p-${i}`)
+			}, `${keyPrefix}-${i}`);
+		})
+	});
+}
+var VoiceFeedbackCards = ({ feedback }) => {
+	const report = (0, import_react.useMemo)(() => parseStructuredCoachReport(feedback.rawFeedback), [feedback.rawFeedback]);
+	const [isSpeakingDrill, setIsSpeakingDrill] = (0, import_react.useState)(false);
+	const stopDrillSpeech = () => {
+		if (typeof window !== "undefined" && "speechSynthesis" in window) try {
+			window.speechSynthesis.cancel();
+		} catch {}
+		setIsSpeakingDrill(false);
+	};
+	(0, import_react.useEffect)(() => {
+		return () => stopDrillSpeech();
+	}, []);
+	const handleSpeakDrill = (textToSpeak) => {
+		if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+		if (isSpeakingDrill) {
+			stopDrillSpeech();
+			return;
+		}
+		const cleanSpeech = textToSpeak.replace(/[*_`]/g, "").trim();
+		if (!cleanSpeech) return;
+		window.speechSynthesis.cancel();
+		const utterance = new SpeechSynthesisUtterance(cleanSpeech);
+		utterance.rate = .85;
+		utterance.pitch = .8;
+		utterance.lang = "en-US";
+		const voices = window.speechSynthesis.getVoices();
+		const preferredVoice = voices.find((v) => v.lang.toLowerCase().startsWith("en") && /david|daniel|mark|alex|google uk english male|male/i.test(v.name)) ?? voices.find((v) => v.lang.toLowerCase().startsWith("en"));
+		if (preferredVoice) utterance.voice = preferredVoice;
+		utterance.onend = () => setIsSpeakingDrill(false);
+		utterance.onerror = () => setIsSpeakingDrill(false);
+		setIsSpeakingDrill(true);
+		window.speechSynthesis.speak(utterance);
+	};
+	if (!report.isStructured && report.fallbackBody) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "pt-2 space-y-2.5",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "flex items-center justify-between gap-2",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+				className: "text-xs font-bold uppercase tracking-wide text-[#1E5B45] dark:text-[#4CA683] inline-flex items-center gap-1.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+					"AI Coach Report (",
+					feedback.mode === "audio" ? "Voice" : "Text",
+					")"
+				] })]
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("article", {
+			className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-4",
+			children: renderParagraphs(report.fallbackBody, "fallback")
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		"aria-label": "Structured AI Coach Feedback",
+		className: "pt-3 space-y-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex flex-wrap items-center justify-between gap-2",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+				className: "text-xs font-bold uppercase tracking-wider text-[#1E5B45] dark:text-[#4CA683] inline-flex items-center gap-1.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "AI Coach Report" })]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: "text-[11px] font-medium px-2 py-0.5 rounded-lg bg-[#F2EFE9] dark:bg-[#252320] text-[#6B655E] dark:text-[#A39D93]",
+				children: feedback.mode === "audio" ? "Voice Analysis" : "Text Analysis"
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "space-y-3",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+					className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] border-l-4 border-l-[#B45309] dark:border-l-[#F59E0B] bg-[#FAF8F5] dark:bg-[#121110] p-4 space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2 min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "w-7 h-7 rounded-lg bg-[#B45309]/12 dark:bg-[#F59E0B]/20 text-[#B45309] dark:text-[#F59E0B] flex items-center justify-center shrink-0",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wind, { className: "w-4 h-4" })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+										className: "text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC] leading-tight",
+										children: "Physical Delivery Tip"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+										children: "Voice Clarity, Pacing & Chest Resonance"
+									})]
+								})]
+							})
+						}),
+						report.delivery.summary && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-sm leading-relaxed text-[#3F3A34] dark:text-[#D5CFC6]",
+							children: renderParagraphs(report.delivery.summary, "del-sum")
+						}),
+						report.delivery.physicalTip && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-xl border border-[#B45309]/25 dark:border-[#F59E0B]/30 bg-[#FFFFFF] dark:bg-[#1C1B19] p-3 space-y-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11px] font-bold uppercase tracking-wide text-[#B45309] dark:text-[#F59E0B]",
+								children: "Actionable Cue"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-medium leading-relaxed text-[#1C1917] dark:text-[#F4F1EC]",
+								children: renderParagraphs(report.delivery.physicalTip, "del-tip")
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+					className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] border-l-4 border-l-[#1E5B45] dark:border-l-[#4CA683] bg-[#FAF8F5] dark:bg-[#121110] p-4 space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "w-7 h-7 rounded-lg bg-[#1E5B45]/12 dark:bg-[#4CA683]/20 text-[#1E5B45] dark:text-[#4CA683] flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+									className: "text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC] leading-tight",
+									children: "Grammar Correction"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+									children: "Natural & Corporate Professional Upgrades"
+								})]
+							})]
+						}),
+						report.grammar.correctionNote && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: renderParagraphs(report.grammar.correctionNote, "gram-note") }),
+						(report.grammar.naturalClear || report.grammar.corporateReady) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-1 gap-2.5",
+							children: [report.grammar.naturalClear && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-3 space-y-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#6B655E] dark:text-[#A39D93]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquareText, { className: "w-3.5 h-3.5 text-[#1E5B45] dark:text-[#4CA683]" }), "Natural & Clear"]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-sm leading-relaxed text-[#1C1917] dark:text-[#F4F1EC]",
+									children: renderInlineFormatting(report.grammar.naturalClear, "gram-nat")
+								})]
+							}), report.grammar.corporateReady && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl border border-[#1E5B45]/25 dark:border-[#4CA683]/35 bg-[#FFFFFF] dark:bg-[#1C1B19] p-3 space-y-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#1E5B45] dark:text-[#4CA683]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Briefcase, { className: "w-3.5 h-3.5" }), "Corporate / Interview Ready"]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-sm font-medium leading-relaxed text-[#1C1917] dark:text-[#F4F1EC]",
+									children: renderInlineFormatting(report.grammar.corporateReady, "gram-corp")
+								})]
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+					className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] border-l-4 border-l-[#0F766E] dark:border-l-[#2DD4BF] bg-[#FAF8F5] dark:bg-[#121110] p-4 space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2 min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "w-7 h-7 rounded-lg bg-[#0F766E]/12 dark:bg-[#2DD4BF]/20 text-[#0F766E] dark:text-[#2DD4BF] flex items-center justify-center shrink-0",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4" })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+										className: "text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC] leading-tight",
+										children: "Shadowing Drill"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+										children: "Today's 2-Minute Deep Chest Voice Practice"
+									})]
+								})]
+							}), report.drill.practiceText && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => handleSpeakDrill(report.drill.practiceText),
+								className: `min-h-[38px] px-3 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isSpeakingDrill ? "border-[#B45309] dark:border-[#F59E0B] bg-[#B45309]/10 dark:bg-[#F59E0B]/15 text-[#B45309] dark:text-[#F59E0B]" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#0F766E] dark:text-[#2DD4BF] hover:bg-[#F2EFE9] dark:hover:bg-[#252320]"}`,
+								children: isSpeakingDrill ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, { className: "w-3 h-3 fill-current shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Stop" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Listen Slow (0.85×)" })] })
+							})]
+						}),
+						report.drill.instruction && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: renderParagraphs(report.drill.instruction, "drill-inst") }),
+						report.drill.practiceText && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-xl border border-[#0F766E]/25 dark:border-[#2DD4BF]/30 bg-[#FFFFFF] dark:bg-[#1C1B19] p-3.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11px] font-bold uppercase tracking-wide text-[#0F766E] dark:text-[#2DD4BF] mb-1.5",
+								children: "Read Aloud Slowly"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm sm:text-[15px] font-medium leading-relaxed text-[#1C1917] dark:text-[#F4F1EC]",
+								children: renderParagraphs(report.drill.practiceText, "drill-text")
+							})]
+						})
+					]
+				})
+			]
+		})]
+	});
+};
+// src/components/VoiceHistoryCalendar.tsx
+var MONDAY_FIRST_HEADERS = [
+	"Mon",
+	"Tue",
+	"Wed",
+	"Thu",
+	"Fri",
+	"Sat",
+	"Sun"
+];
+var VoiceHistoryCalendar = ({ dailyChecks, feedbackHistory, selectedDate, onSelectDate }) => {
+	const today = todayKey();
+	const todayDt = (0, import_react.useMemo)(() => parseDateKey(today), [today]);
+	const [monthCursor, setMonthCursor] = (0, import_react.useState)(() => {
+		const initialDt = parseDateKey(selectedDate <= today ? selectedDate : today);
+		return {
+			year: initialDt.getFullYear(),
+			month: initialDt.getMonth()
+		};
+	});
+	const [inspectedDateKey, setInspectedDateKey] = (0, import_react.useState)(selectedDate <= today ? selectedDate : today);
+	const monthDates = (0, import_react.useMemo)(() => getMonthDates(monthCursor.year, monthCursor.month), [monthCursor.month, monthCursor.year]);
+	const leadingBlanks = (0, import_react.useMemo)(() => {
+		if (monthDates.length === 0) return 0;
+		const firstDayOfWeek = parseDateKey(monthDates[0]).getDay();
+		return firstDayOfWeek === 0 ? 6 : firstDayOfWeek - 1;
+	}, [monthDates]);
+	const isCurrentMonth = monthCursor.year > todayDt.getFullYear() || monthCursor.year === todayDt.getFullYear() && monthCursor.month >= todayDt.getMonth();
+	const monthStats = (0, import_react.useMemo)(() => {
+		let speakingSessions = 0;
+		let fullMasteryDays = 0;
+		let aiFeedbackSessions = 0;
+		for (const dKey of monthDates) {
+			if (dKey > today) continue;
+			const check = dailyChecks[dKey];
+			const hasFeedback = Boolean(feedbackHistory[dKey]);
+			if (Boolean(check?.speaking || hasFeedback)) speakingSessions += 1;
+			if (countVoiceChecks(check) === 3) fullMasteryDays += 1;
+			if (hasFeedback) aiFeedbackSessions += 1;
+		}
+		return {
+			speakingSessions,
+			fullMasteryDays,
+			aiFeedbackSessions
+		};
+	}, [
+		dailyChecks,
+		feedbackHistory,
+		monthDates,
+		today
+	]);
+	const handlePrevMonth = () => {
+		setMonthCursor((prev) => prev.month === 0 ? {
+			year: prev.year - 1,
+			month: 11
+		} : {
+			year: prev.year,
+			month: prev.month - 1
+		});
+	};
+	const handleNextMonth = () => {
+		if (isCurrentMonth) return;
+		setMonthCursor((prev) => prev.month === 11 ? {
+			year: prev.year + 1,
+			month: 0
+		} : {
+			year: prev.year,
+			month: prev.month + 1
+		});
+	};
+	const inspectedCheck = dailyChecks[inspectedDateKey];
+	const inspectedFeedback = feedbackHistory[inspectedDateKey];
+	const inspectedHasSpeaking = Boolean(inspectedCheck?.speaking || inspectedFeedback);
+	const inspectedCount = countVoiceChecks(inspectedCheck);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		"aria-label": "Speaking practice history calendar",
+		className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 sm:p-5 space-y-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC]",
+							children: "Speaking History Calendar"
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "mt-0.5 text-xs text-[#6B655E] dark:text-[#A39D93]",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-mono tabular-nums font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+								children: monthStats.speakingSessions
+							}),
+							" ",
+							"speaking ",
+							monthStats.speakingSessions === 1 ? "session" : "sessions",
+							" ·",
+							" ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-mono tabular-nums font-semibold text-[#1E5B45] dark:text-[#4CA683]",
+								children: monthStats.fullMasteryDays
+							}),
+							" ",
+							"full 3/3 ",
+							monthStats.fullMasteryDays === 1 ? "day" : "days",
+							" this month"
+						]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "inline-flex items-center justify-between sm:justify-end gap-1 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-1 self-start sm:self-auto",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: handlePrevMonth,
+							"aria-label": "Previous month",
+							className: "min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { className: "w-4 h-4" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "px-2 font-mono tabular-nums text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] whitespace-nowrap",
+							children: formatMonthLabel(monthCursor.year, monthCursor.month)
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: handleNextMonth,
+							disabled: isCurrentMonth,
+							"aria-label": "Next month",
+							className: "min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-4 h-4" })
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "grid grid-cols-7 gap-1 mb-1.5",
+				children: MONDAY_FIRST_HEADERS.map((wd) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-center text-[11px] font-medium text-[#6B655E] dark:text-[#A39D93] py-0.5",
+					children: wd
+				}, wd))
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-7 gap-1",
+				role: "grid",
+				"aria-label": `Speaking practice calendar for ${formatMonthLabel(monthCursor.year, monthCursor.month)}`,
+				children: [Array.from({ length: leadingBlanks }).map((_, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					"aria-hidden": "true",
+					className: "aspect-square"
+				}, `blank-${idx}`)), monthDates.map((dKey) => {
+					const dt = parseDateKey(dKey);
+					const isFuture = dKey > today;
+					const isToday = dKey === today;
+					const isInspected = dKey === inspectedDateKey;
+					const check = dailyChecks[dKey];
+					const feedback = feedbackHistory[dKey];
+					const doneCount = countVoiceChecks(check);
+					const speakingDone = Boolean(check?.speaking || feedback);
+					const isFullDay = doneCount === 3;
+					let tileStyle = "bg-[#FAF8F5] dark:bg-[#121110] text-[#1C1917] dark:text-[#F4F1EC] border-transparent hover:bg-[#F2EFE9] dark:hover:bg-[#252320]";
+					if (isFuture) tileStyle = "bg-transparent text-[#6B655E]/40 dark:text-[#A39D93]/35 border-transparent cursor-default";
+					else if (isFullDay) tileStyle = "bg-[#1E5B45] dark:bg-[#4CA683] text-white dark:text-[#0E1A15] border-[#1E5B45] dark:border-[#4CA683] font-bold";
+					else if (speakingDone) tileStyle = "bg-[#B45309]/14 dark:bg-[#F59E0B]/20 text-[#92400E] dark:text-[#FBBF24] border-[#B45309]/35 dark:border-[#F59E0B]/40 font-semibold";
+					else if (doneCount > 0) tileStyle = "bg-[#1E5B45]/12 dark:bg-[#4CA683]/18 text-[#1E5B45] dark:text-[#4CA683] border-[#1E5B45]/25 dark:border-[#4CA683]/30 font-semibold";
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						disabled: isFuture,
+						onClick: () => setInspectedDateKey(dKey),
+						"aria-pressed": isInspected,
+						"aria-label": `${formatReadableDate(dKey)}: ${isFuture ? "Future date" : isFullDay ? "All 3 drills completed including speaking practice" : speakingDone ? "Speaking practice session completed" : doneCount > 0 ? `${doneCount} of 3 drills completed` : "No practice logged"}`,
+						className: `relative aspect-square rounded-xl border flex flex-col items-center justify-center transition-all text-xs font-mono tabular-nums ${tileStyle} ${!isFuture ? "cursor-pointer" : ""} ${isInspected ? "ring-2 ring-[#1C1917] dark:ring-[#F4F1EC] ring-offset-1 ring-offset-[#FFFFFF] dark:ring-offset-[#1C1B19]" : isToday ? "ring-1.5 ring-[#B45309] dark:ring-[#F59E0B]" : ""}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "leading-none",
+							children: dt.getDate()
+						}), !isFuture && (speakingDone || doneCount > 0) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "mt-1 flex items-center gap-0.5",
+							children: [speakingDone && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: `w-2.5 h-2.5 ${isFullDay ? "text-white/95 dark:text-[#0E1A15]" : "text-[#B45309] dark:text-[#F59E0B]"}` }), feedback && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: `w-1.5 h-1.5 rounded-full ${isFullDay ? "bg-[#FDE68A] dark:bg-[#0E1A15]" : "bg-[#1E5B45] dark:bg-[#4CA683]"}`,
+								title: "AI Coach feedback saved"
+							})]
+						})]
+					}, dKey);
+				})]
+			})] }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "inline-flex items-center gap-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-3 rounded-sm bg-[#1E5B45] dark:bg-[#4CA683]" }), "Full Day (3/3)"]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "inline-flex items-center gap-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-3 rounded-sm bg-[#B45309]/18 dark:bg-[#F59E0B]/25 border border-[#B45309]/40 dark:border-[#F59E0B]/45" }), "Speaking Done"]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "inline-flex items-center gap-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-3 rounded-sm bg-[#1E5B45]/14 dark:bg-[#4CA683]/20 border border-[#1E5B45]/25" }), "Warm-up / Reading"]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3 space-y-2.5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs font-bold text-[#1C1917] dark:text-[#F4F1EC]",
+								children: formatReadableDate(inspectedDateKey)
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+								children: inspectedCount === 3 ? "Full daily mastery completed (3/3 drills)" : inspectedHasSpeaking ? "Speaking practice session completed" : inspectedCount > 0 ? `${inspectedCount}/3 drills logged` : "No voice practice logged on this day"
+							})]
+						}), onSelectDate && inspectedDateKey !== selectedDate && inspectedDateKey <= today && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => onSelectDate(inspectedDateKey),
+							className: "min-h-[34px] px-3 rounded-lg border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-xs font-semibold text-[#1E5B45] dark:text-[#4CA683] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] whitespace-nowrap cursor-pointer",
+							children: "Open Day"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex flex-wrap items-center gap-2 text-xs",
+						children: [
+							{
+								label: "Warm-up",
+								done: Boolean(inspectedCheck?.warmup)
+							},
+							{
+								label: "Speaking Practice",
+								done: inspectedHasSpeaking
+							},
+							{
+								label: "Loud Reading",
+								done: Boolean(inspectedCheck?.reading)
+							}
+						].map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: `inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-medium ${item.done ? "bg-[#1E5B45]/12 dark:bg-[#4CA683]/20 text-[#1E5B45] dark:text-[#4CA683]" : "bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#6B655E] dark:text-[#A39D93] border border-[#E7E3DC] dark:border-[#2E2C28]"}`,
+							children: [item.done ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3 h-3 stroke-[2.5]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { className: "w-3 h-3 opacity-60" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
+						}, item.label))
+					}),
+					inspectedFeedback && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "pt-2 border-t border-[#E7E3DC] dark:border-[#2E2C28] space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1.5 text-[11px] font-semibold text-[#1E5B45] dark:text-[#4CA683]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								"AI Coach Session Saved (",
+								inspectedFeedback.mode === "audio" ? "Voice Recording" : "Text",
+								")"
+							] })]
+						}), inspectedFeedback.prompt && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "text-xs text-[#3F3A34] dark:text-[#D5CFC6] line-clamp-2",
+							children: [
+								"Prompt: “",
+								inspectedFeedback.prompt,
+								"”"
+							]
+						})]
+					})
+				]
+			})
+		]
+	});
+};
+// src/components/VoiceMasteryCard.tsx
+var RECORDING_LIMIT_OPTIONS = [
+	30,
+	45,
+	60,
+	90,
+	120
+];
+function pickSupportedRecorderMime() {
+	if (typeof window === "undefined" || typeof MediaRecorder === "undefined") return "";
+	for (const mime of [
+		"audio/webm;codecs=opus",
+		"audio/webm",
+		"audio/mp4",
+		"audio/ogg;codecs=opus",
+		"audio/ogg"
+	]) try {
+		if (MediaRecorder.isTypeSupported(mime)) return mime;
+	} catch {}
+	return "";
+}
+function blobToBase64(blob) {
+	return new Promise((resolve, reject) => {
+		const reader = new FileReader();
+		reader.onloadend = () => {
+			const result = typeof reader.result === "string" ? reader.result : "";
+			const commaIdx = result.indexOf(",");
+			resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+		};
+		reader.onerror = () => reject(/* @__PURE__ */ new Error("Could not read recorded audio."));
+		reader.readAsDataURL(blob);
+	});
+}
+var VoiceMasteryCard = ({ selectedDate, onSelectDate, voiceMastery, onToggleCheck, onSetCheck, onUpdateDurations, onSaveScript, onSaveFeedback }) => {
+	const { durations, dailyChecks, dailyScripts, feedbackHistory } = voiceMastery;
+	const checks = dailyChecks[selectedDate] ?? {
+		warmup: false,
+		speaking: false,
+		reading: false
+	};
+	const checkedCount = countVoiceChecks(checks);
+	const totalDailyMinutes = durations.warmupMin + durations.speakingMin + durations.readingMin;
+	const stats = (0, import_react.useMemo)(() => computeVoiceMasteryStats(dailyChecks, todayKey()), [dailyChecks]);
+	const [activeStepIdx, setActiveStepIdx] = (0, import_react.useState)(0);
+	const [stepCompleted, setStepCompleted] = (0, import_react.useState)([
+		false,
+		false,
+		false
+	]);
+	const [stepRemainingSec, setStepRemainingSec] = (0, import_react.useState)(durations.guidedStepSec);
+	const [stepRunning, setStepRunning] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		if (!stepRunning) setStepRemainingSec(durations.guidedStepSec);
+	}, [
+		durations.guidedStepSec,
+		activeStepIdx,
+		stepRunning
+	]);
+	(0, import_react.useEffect)(() => {
+		if (!stepRunning) return;
+		const id = window.setInterval(() => {
+			setStepRemainingSec((prev) => {
+				if (prev <= 1) {
+					window.clearInterval(id);
+					return 0;
+				}
+				return prev - 1;
+			});
+		}, 1e3);
+		return () => window.clearInterval(id);
+	}, [stepRunning]);
+	(0, import_react.useEffect)(() => {
+		if (stepRunning && stepRemainingSec === 0) {
+			setStepRunning(false);
+			audioEngine.playToneOnce("soft-pulse", false);
+			setStepCompleted((prev) => {
+				const next = [...prev];
+				next[activeStepIdx] = true;
+				if (next[0] && next[1] && next[2]) onSetCheck(selectedDate, "warmup", true);
+				return next;
+			});
+			if (activeStepIdx < GUIDED_WARMUP_STEPS.length - 1) setActiveStepIdx((idx) => idx + 1);
+			else onSetCheck(selectedDate, "warmup", true);
+		}
+	}, [
+		activeStepIdx,
+		onSetCheck,
+		selectedDate,
+		stepRemainingSec,
+		stepRunning
+	]);
+	const activeGuidedStep = GUIDED_WARMUP_STEPS[activeStepIdx];
+	const stepElapsedSec = Math.max(0, durations.guidedStepSec - stepRemainingSec);
+	const breathingPhase = activeStepIdx === 0 ? getBreathingPhase(stepElapsedSec) : null;
+	const [readingTimerOpen, setReadingTimerOpen] = (0, import_react.useState)(false);
+	const [readingRunning, setReadingRunning] = (0, import_react.useState)(false);
+	const [readingRemainingSec, setReadingRemainingSec] = (0, import_react.useState)(durations.readingMin * 60);
+	(0, import_react.useEffect)(() => {
+		if (!readingRunning) setReadingRemainingSec(durations.readingMin * 60);
+	}, [durations.readingMin, readingRunning]);
+	(0, import_react.useEffect)(() => {
+		if (!readingRunning) return;
+		const id = window.setInterval(() => {
+			setReadingRemainingSec((prev) => {
+				if (prev <= 1) {
+					window.clearInterval(id);
+					return 0;
+				}
+				return prev - 1;
+			});
+		}, 1e3);
+		return () => window.clearInterval(id);
+	}, [readingRunning]);
+	(0, import_react.useEffect)(() => {
+		if (readingRunning && readingRemainingSec === 0) {
+			setReadingRunning(false);
+			audioEngine.playToneOnce("chime", false);
+			onSetCheck(selectedDate, "reading", true);
+		}
+	}, [
+		onSetCheck,
+		readingRemainingSec,
+		readingRunning,
+		selectedDate
+	]);
+	const todayScript = dailyScripts[selectedDate] ?? null;
+	const [scriptLoading, setScriptLoading] = (0, import_react.useState)(false);
+	const [scriptError, setScriptError] = (0, import_react.useState)(null);
+	const [isSpeakingRef, setIsSpeakingRef] = (0, import_react.useState)(false);
+	const [practiceUsingScript, setPracticeUsingScript] = (0, import_react.useState)(false);
+	const stopSpeechReference = () => {
+		if (typeof window !== "undefined" && "speechSynthesis" in window) try {
+			window.speechSynthesis.cancel();
+		} catch {}
+		setIsSpeakingRef(false);
+	};
+	(0, import_react.useEffect)(() => {
+		return () => {
+			stopSpeechReference();
+		};
+	}, []);
+	const handleGenerateScript = async () => {
+		setScriptLoading(true);
+		setScriptError(null);
+		stopSpeechReference();
+		try {
+			const avoidSentences = todayScript ? [todayScript.spokenText] : [];
+			const res = await fetch("/api/voice-script", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					dateKey: selectedDate,
+					avoidSentences
+				})
+			});
+			const data = await res.json();
+			if (!res.ok || !data.script) throw new Error(data.error || "Could not generate practice script right now.");
+			onSaveScript(selectedDate, data.script);
+		} catch (err) {
+			setScriptError(err instanceof Error ? err.message : "Could not reach AI Coach. Check your internet connection and try again.");
+		} finally {
+			setScriptLoading(false);
+		}
+	};
+	const handleListenReference = () => {
+		if (!todayScript) return;
+		if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+			setScriptError("Speech playback is not supported in this browser.");
+			return;
+		}
+		if (isSpeakingRef) {
+			stopSpeechReference();
+			return;
+		}
+		setScriptError(null);
+		window.speechSynthesis.cancel();
+		const utterance = new SpeechSynthesisUtterance(todayScript.spokenText);
+		utterance.rate = .85;
+		utterance.pitch = .8;
+		utterance.lang = "en-US";
+		const voices = window.speechSynthesis.getVoices();
+		const preferredVoice = voices.find((v) => v.lang.toLowerCase().startsWith("en") && /david|daniel|mark|alex|google uk english male|male/i.test(v.name)) ?? voices.find((v) => v.lang.toLowerCase().startsWith("en"));
+		if (preferredVoice) utterance.voice = preferredVoice;
+		utterance.onend = () => setIsSpeakingRef(false);
+		utterance.onerror = () => setIsSpeakingRef(false);
+		setIsSpeakingRef(true);
+		window.speechSynthesis.speak(utterance);
+	};
+	const parsedScriptTokens = (0, import_react.useMemo)(() => todayScript ? parseMarkedScriptTokens(todayScript.markedSentence) : [], [todayScript]);
+	const [promptOffset, setPromptOffset] = (0, import_react.useState)(0);
+	const dailyPrompt = (0, import_react.useMemo)(() => getDailyVoicePrompt(selectedDate, promptOffset), [selectedDate, promptOffset]);
+	const activePracticePrompt = practiceUsingScript && todayScript ? `Read aloud with deep resonance & pauses: "${todayScript.spokenText}"` : dailyPrompt;
+	const [inputMode, setInputMode] = (0, import_react.useState)("audio");
+	const [textDraft, setTextDraft] = (0, import_react.useState)("");
+	const [isRecording, setIsRecording] = (0, import_react.useState)(false);
+	const [recordingSec, setRecordingSec] = (0, import_react.useState)(0);
+	const [recordedBlob, setRecordedBlob] = (0, import_react.useState)(null);
+	const [recordedMime, setRecordedMime] = (0, import_react.useState)("audio/webm");
+	const [recordedUrl, setRecordedUrl] = (0, import_react.useState)(null);
+	const [coachLoading, setCoachLoading] = (0, import_react.useState)(false);
+	const [coachError, setCoachError] = (0, import_react.useState)(null);
+	const mediaRecorderRef = (0, import_react.useRef)(null);
+	const mediaStreamRef = (0, import_react.useRef)(null);
+	const chunksRef = (0, import_react.useRef)([]);
+	const recordIntervalRef = (0, import_react.useRef)(null);
+	const cleanupRecordingHandles = () => {
+		if (recordIntervalRef.current !== null) {
+			window.clearInterval(recordIntervalRef.current);
+			recordIntervalRef.current = null;
+		}
+		if (mediaStreamRef.current) {
+			mediaStreamRef.current.getTracks().forEach((t) => t.stop());
+			mediaStreamRef.current = null;
+		}
+		mediaRecorderRef.current = null;
+	};
+	(0, import_react.useEffect)(() => {
+		return () => {
+			cleanupRecordingHandles();
+			if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+		};
+	}, [recordedUrl]);
+	const stopRecording = () => {
+		const rec = mediaRecorderRef.current;
+		if (rec && rec.state !== "inactive") try {
+			rec.stop();
+		} catch {}
+		if (recordIntervalRef.current !== null) {
+			window.clearInterval(recordIntervalRef.current);
+			recordIntervalRef.current = null;
+		}
+		setIsRecording(false);
+	};
+	const startRecording = async () => {
+		setCoachError(null);
+		stopSpeechReference();
+		if (typeof navigator === "undefined" || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+			setCoachError("Microphone recording is not available in this browser. Switch to Type Response to get AI feedback.");
+			return;
+		}
+		try {
+			const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+			mediaStreamRef.current = stream;
+			const chosenMime = pickSupportedRecorderMime();
+			const recorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime }) : new MediaRecorder(stream);
+			chunksRef.current = [];
+			mediaRecorderRef.current = recorder;
+			recorder.ondataavailable = (ev) => {
+				if (ev.data && ev.data.size > 0) chunksRef.current.push(ev.data);
+			};
+			recorder.onstop = () => {
+				const mimeType = recorder.mimeType || chosenMime || "audio/webm";
+				const blob = new Blob(chunksRef.current, { type: mimeType });
+				if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+				const nextUrl = URL.createObjectURL(blob);
+				setRecordedBlob(blob);
+				setRecordedMime(mimeType);
+				setRecordedUrl(nextUrl);
+				cleanupRecordingHandles();
+				setIsRecording(false);
+			};
+			recorder.onerror = () => {
+				cleanupRecordingHandles();
+				setIsRecording(false);
+				setCoachError("Recording stopped unexpectedly. Please try again.");
+			};
+			if (recordedUrl) {
+				URL.revokeObjectURL(recordedUrl);
+				setRecordedUrl(null);
+			}
+			setRecordedBlob(null);
+			setRecordingSec(0);
+			setIsRecording(true);
+			recorder.start(250);
+			const maxSec = durations.recordingMaxSec;
+			const startedAt = Date.now();
+			recordIntervalRef.current = window.setInterval(() => {
+				const elapsed = Math.floor((Date.now() - startedAt) / 1e3);
+				setRecordingSec(elapsed);
+				if (elapsed >= maxSec) stopRecording();
+			}, 250);
+		} catch (err) {
+			cleanupRecordingHandles();
+			setIsRecording(false);
+			const msg = err instanceof Error ? err.message : "";
+			if (/denied|permission|notallowed/i.test(msg)) setCoachError("Microphone permission was denied. Allow mic access in your browser or switch to Type Response.");
+			else setCoachError("Could not access microphone. Please check your device mic or use Type Response.");
+		}
+	};
+	const clearRecording = () => {
+		if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+		setRecordedBlob(null);
+		setRecordedUrl(null);
+		setRecordingSec(0);
+	};
+	const handleRequestFeedback = async () => {
+		setCoachError(null);
+		if (inputMode === "audio" && !recordedBlob) {
+			setCoachError("Record your voice first, or switch to Type Response.");
+			return;
+		}
+		if (inputMode === "text" && textDraft.trim().length < 5) {
+			setCoachError("Please enter at least one sentence for AI coaching feedback.");
+			return;
+		}
+		setCoachLoading(true);
+		try {
+			let payload;
+			if (inputMode === "audio" && recordedBlob) {
+				const audioBase64 = await blobToBase64(recordedBlob);
+				payload = {
+					prompt: activePracticePrompt,
+					audioBase64,
+					mimeType: recordedMime
+				};
+			} else payload = {
+				prompt: activePracticePrompt,
+				text: textDraft.trim()
+			};
+			const res = await fetch("/api/voice-coach", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(payload)
+			});
+			const data = await res.json();
+			if (!res.ok || !data.feedback) throw new Error(data.error || "AI Coach could not analyze your response.");
+			onSaveFeedback(selectedDate, {
+				prompt: activePracticePrompt,
+				mode: inputMode,
+				userText: inputMode === "text" ? textDraft.trim() : void 0,
+				rawFeedback: data.feedback,
+				createdAt: (/* @__PURE__ */ new Date()).toISOString()
+			});
+		} catch (err) {
+			setCoachError(err instanceof Error ? err.message : "Could not reach AI Coach. Please check your connection and try again.");
+		} finally {
+			setCoachLoading(false);
+		}
+	};
+	const savedFeedback = feedbackHistory[selectedDate] ?? null;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		"aria-label": "Voice & English Mastery",
+		className: "space-y-5",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col sm:flex-row sm:items-end justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+						className: "text-2xl font-bold font-display text-[#1C1917] dark:text-[#F4F1EC]",
+						children: "Voice & English Mastery"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "font-mono tabular-nums text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-[#1E5B45]/10 dark:bg-[#4CA683]/15 text-[#1E5B45] dark:text-[#4CA683] whitespace-nowrap",
+						children: [totalDailyMinutes, " min/day"]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "mt-1 text-sm text-[#6B655E] dark:text-[#A39D93]",
+					children: "Deep chest resonance, clear articulation, and 90-day daily speaking fluency."
+				})] }), onSelectDate && selectedDate !== todayKey() && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "inline-flex items-center gap-2 rounded-xl border border-[#B45309]/30 dark:border-[#F59E0B]/35 bg-[#B45309]/8 dark:bg-[#F59E0B]/12 px-3 py-1.5 text-xs self-start sm:self-auto",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "font-medium text-[#B45309] dark:text-[#F59E0B]",
+						children: ["Viewing ", formatReadableDate(selectedDate)]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => onSelectDate(todayKey()),
+						className: "font-bold text-[#1E5B45] dark:text-[#4CA683] hover:underline whitespace-nowrap cursor-pointer",
+						children: "Back to Today"
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "inline-flex items-center gap-1.5 font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flame, { className: "w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "font-mono tabular-nums",
+								children: [
+									stats.currentStreak,
+									" ",
+									stats.currentStreak === 1 ? "day" : "days",
+									" streak"
+								]
+							}),
+							stats.bestStreak > stats.currentStreak && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "font-normal text-[#6B655E] dark:text-[#A39D93]",
+								children: [
+									"· Best ",
+									stats.bestStreak,
+									"d"
+								]
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 font-mono tabular-nums text-xs text-[#6B655E] dark:text-[#A39D93]",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+									className: "text-[#1C1917] dark:text-[#F4F1EC]",
+									children: stats.totalCompletedDays
+								}),
+								"/",
+								stats.goalDays,
+								" days"
+							] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								children: "·"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-[#1E5B45] dark:text-[#4CA683] font-semibold",
+								children: [checkedCount, "/3 today"]
+							})
+						]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "mt-2.5 h-2 w-full rounded-full bg-[#F2EFE9] dark:bg-[#252320] overflow-hidden",
+					role: "progressbar",
+					"aria-valuenow": stats.totalCompletedDays,
+					"aria-valuemin": 0,
+					"aria-valuemax": stats.goalDays,
+					"aria-label": "90-day Voice and English consistency progress",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-full rounded-full bg-[#1E5B45] dark:bg-[#4CA683] transition-all duration-300",
+						style: { width: `${Math.max(stats.progressPercent, stats.totalCompletedDays > 0 ? 3 : 0)}%` }
+					})
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-1 lg:grid-cols-12 gap-5 items-start",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "lg:col-span-6",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VoiceConsistencyChart, {
+						dailyChecks,
+						selectedDate
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "lg:col-span-6",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VoiceHistoryCalendar, {
+						dailyChecks,
+						feedbackHistory,
+						selectedDate,
+						onSelectDate
+					})
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-1 lg:grid-cols-12 gap-5 items-start",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "lg:col-span-6 space-y-5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 sm:p-5 space-y-3.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wind, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+										className: "text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC] truncate",
+										children: "Today's Guided Lesson"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11px] font-medium text-[#6B655E] dark:text-[#A39D93] whitespace-nowrap",
+									children: "Warm-up + Listen & Repeat"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3.5 sm:p-4 space-y-3",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-wrap items-center justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+											children: "Interactive Warm-up Guide"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "inline-flex items-center gap-1 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] px-1 py-0.5",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => {
+														setStepRunning(false);
+														onUpdateDurations({ guidedStepSec: durations.guidedStepSec - 15 });
+													},
+													disabled: durations.guidedStepSec <= 15,
+													"aria-label": "Decrease warm-up step seconds",
+													className: "min-h-[34px] min-w-[34px] rounded-lg flex items-center justify-center text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] disabled:opacity-40 cursor-pointer",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { className: "w-3.5 h-3.5" })
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "px-1.5 font-mono tabular-nums text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] whitespace-nowrap",
+													children: [durations.guidedStepSec, "s / step"]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => {
+														setStepRunning(false);
+														onUpdateDurations({ guidedStepSec: durations.guidedStepSec + 15 });
+													},
+													disabled: durations.guidedStepSec >= 180,
+													"aria-label": "Increase warm-up step seconds",
+													className: "min-h-[34px] min-w-[34px] rounded-lg flex items-center justify-center text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] disabled:opacity-40 cursor-pointer",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5" })
+												})
+											]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "grid grid-cols-3 gap-1.5",
+										children: GUIDED_WARMUP_STEPS.map((step, idx) => {
+											const isActive = idx === activeStepIdx;
+											const isDone = stepCompleted[idx];
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => {
+													setStepRunning(false);
+													setActiveStepIdx(idx);
+													setStepRemainingSec(durations.guidedStepSec);
+												},
+												className: `min-h-[44px] px-2 py-1.5 rounded-xl border text-left transition-colors cursor-pointer flex flex-col justify-center ${isActive ? "border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45]/10 dark:bg-[#4CA683]/15 text-[#1E5B45] dark:text-[#4CA683]" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#6B655E] dark:text-[#A39D93] hover:bg-[#F2EFE9] dark:hover:bg-[#252320]"}`,
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-1",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "font-mono text-[10px] font-bold",
+														children: ["Step ", step.stepNumber]
+													}), isDone && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-[#1E5B45] dark:text-[#4CA683] shrink-0" })]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-xs font-semibold truncate text-[#1C1917] dark:text-[#F4F1EC]",
+													children: step.shortTitle
+												})]
+											}, step.id);
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-3.5",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-start justify-between gap-3",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "min-w-0 flex-1",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+															className: "text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC]",
+															children: [
+																"Step ",
+																activeGuidedStep.stepNumber,
+																": ",
+																activeGuidedStep.title
+															]
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+															className: "mt-1 text-xs leading-relaxed text-[#3F3A34] dark:text-[#D5CFC6]",
+															children: activeGuidedStep.instruction
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+															className: "mt-1 text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+															children: activeGuidedStep.cue
+														})
+													]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "text-right shrink-0",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+														className: "font-mono tabular-nums text-2xl font-extrabold text-[#1E5B45] dark:text-[#4CA683] leading-none",
+														children: formatSecondsClock(stepRemainingSec)
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "mt-1 block text-[10px] text-[#6B655E] dark:text-[#A39D93]",
+														children: ["of ", formatSecondsClock(durations.guidedStepSec)]
+													})]
+												})]
+											}),
+											breathingPhase && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: `mt-3 px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 ${stepRunning ? breathingPhase.accent === "inhale" ? "bg-[#1E5B45]/12 dark:bg-[#4CA683]/20 text-[#1E5B45] dark:text-[#4CA683]" : breathingPhase.accent === "hold" ? "bg-[#B45309]/12 dark:bg-[#F59E0B]/20 text-[#B45309] dark:text-[#F59E0B]" : "bg-[#F2EFE9] dark:bg-[#252320] text-[#1C1917] dark:text-[#F4F1EC]" : "bg-[#FAF8F5] dark:bg-[#121110] text-[#6B655E] dark:text-[#A39D93]"}`,
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: stepRunning ? breathingPhase.label : "4s Inhale · 2s Hold · 6s Slow Exhale" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "font-mono tabular-nums",
+													children: stepRunning ? `${breathingPhase.secondsRemaining}s` : "Ready"
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "mt-3 flex flex-wrap items-center gap-2",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => {
+															audioEngine.unlock();
+															if (stepRemainingSec === 0) setStepRemainingSec(durations.guidedStepSec);
+															setStepRunning((r) => !r);
+														},
+														className: "flex-1 min-w-[130px] min-h-[44px] px-4 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-[#164635] dark:hover:bg-[#5BB894] transition-colors cursor-pointer",
+														children: stepRunning ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Pause Step" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4 fill-current shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: stepRemainingSec < durations.guidedStepSec && stepRemainingSec > 0 ? "Resume Step" : `Start Step ${activeGuidedStep.stepNumber}` })] })
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => {
+															setStepRunning(false);
+															setStepRemainingSec(durations.guidedStepSec);
+														},
+														"aria-label": "Reset warm-up step timer",
+														className: "min-h-[44px] min-w-[44px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-medium text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center justify-center cursor-pointer",
+														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" })
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => {
+															setStepRunning(false);
+															setStepCompleted((prev) => {
+																const next = [...prev];
+																next[activeStepIdx] = true;
+																if (next[0] && next[1] && next[2]) onSetCheck(selectedDate, "warmup", true);
+																return next;
+															});
+															if (activeStepIdx < GUIDED_WARMUP_STEPS.length - 1) {
+																setActiveStepIdx(activeStepIdx + 1);
+																setStepRemainingSec(durations.guidedStepSec);
+															} else onSetCheck(selectedDate, "warmup", true);
+														},
+														className: "min-h-[44px] px-3.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#1E5B45] dark:text-[#4CA683] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] whitespace-nowrap cursor-pointer",
+														children: activeStepIdx < 2 ? "Next Step" : "Finish Warm-up"
+													})
+												]
+											})
+										]
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3.5 sm:p-4 space-y-3",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "flex flex-wrap items-center justify-between gap-2",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+												children: "AI Pronunciation & Tone Coach · Listen & Repeat"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+												children: "Hear slow, deep reference pacing (0.85× speed, lower pitch) then shadow aloud"
+											})]
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-wrap items-center gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: handleGenerateScript,
+											disabled: scriptLoading,
+											className: "flex-1 min-w-[200px] min-h-[46px] px-4 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#164635] dark:hover:bg-[#5BB894] disabled:opacity-60 transition-colors cursor-pointer",
+											children: scriptLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Generating Script..." })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: todayScript ? "Generate New Practice Script" : "Generate Today's Practice Script" })] })
+										}), todayScript && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: handleListenReference,
+											className: `min-h-[46px] px-4 rounded-xl border text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${isSpeakingRef ? "border-[#B45309] dark:border-[#F59E0B] bg-[#B45309]/10 dark:bg-[#F59E0B]/15 text-[#B45309] dark:text-[#F59E0B]" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320]"}`,
+											children: isSpeakingRef ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, { className: "w-3.5 h-3.5 fill-current shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Stop Reference" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Listen to Reference" })] })
+										})]
+									}),
+									scriptError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										role: "alert",
+										className: "text-xs text-[#B91C1C] dark:text-[#F87171] bg-[#FEE2E2]/70 dark:bg-[#7F1D1D]/25 px-3 py-2 rounded-xl",
+										children: scriptError
+									}),
+									todayScript && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-3.5 space-y-2.5",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex flex-wrap items-center justify-between gap-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-[11px] font-semibold uppercase tracking-wide text-[#1E5B45] dark:text-[#4CA683]",
+													children: todayScript.contextLabel
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center gap-2 text-[10px] font-medium",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "px-1.5 py-0.5 rounded bg-[#B45309]/12 dark:bg-[#F59E0B]/20 text-[#B45309] dark:text-[#F59E0B]",
+														children: "PAUSE"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "px-1.5 py-0.5 rounded bg-[#1E5B45]/12 dark:bg-[#4CA683]/20 text-[#1E5B45] dark:text-[#4CA683]",
+														children: "DEEP TONE"
+													})]
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-sm sm:text-[15px] leading-relaxed text-[#1C1917] dark:text-[#F4F1EC]",
+												children: parsedScriptTokens.map((tok, i) => {
+													if (tok.type === "pause") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "inline-flex items-center mx-1 px-1.5 py-0.5 rounded-md bg-[#B45309]/12 dark:bg-[#F59E0B]/20 text-[#B45309] dark:text-[#F59E0B] font-mono text-[10px] font-bold align-middle",
+														children: "PAUSE"
+													}, i);
+													if (tok.type === "stress") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "inline-block mx-0.5 px-1.5 py-0.5 rounded-md bg-[#1E5B45]/12 dark:bg-[#4CA683]/20 text-[#1E5B45] dark:text-[#4CA683] font-bold",
+														children: tok.value
+													}, i);
+													return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.Fragment, { children: tok.value }, i);
+												})
+											}),
+											todayScript.deliveryTip && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+												className: "text-xs text-[#6B655E] dark:text-[#A39D93] border-t border-[#E7E3DC] dark:border-[#2E2C28] pt-2",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+														className: "text-[#1C1917] dark:text-[#F4F1EC]",
+														children: "Tip:"
+													}),
+													" ",
+													todayScript.deliveryTip
+												]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "pt-1 flex items-center justify-end",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => {
+														setPracticeUsingScript(true);
+														setInputMode("audio");
+													},
+													className: "text-xs font-semibold text-[#1E5B45] dark:text-[#4CA683] hover:underline cursor-pointer",
+													children: "Use this sentence in Voice Practice below →"
+												})
+											})
+										]
+									})
+								]
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 sm:p-5 space-y-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC]",
+								children: "Daily Practice Checklist"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+								children: "Adjust minutes anytime with − / +"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-2",
+							children: [[
+								{
+									field: "warmup",
+									durKey: "warmupMin",
+									minutes: durations.warmupMin,
+									minLimit: 1,
+									maxLimit: 30,
+									title: `${durations.warmupMin}-Min Vocal Warm-up`,
+									subtitle: "Humming + Deep Diaphragmatic Breathing"
+								},
+								{
+									field: "speaking",
+									durKey: "speakingMin",
+									minutes: durations.speakingMin,
+									minLimit: 1,
+									maxLimit: 30,
+									title: `${durations.speakingMin}-Min Audio Speaking Practice`,
+									subtitle: "Record & Get AI Feedback"
+								},
+								{
+									field: "reading",
+									durKey: "readingMin",
+									minutes: durations.readingMin,
+									minLimit: 1,
+									maxLimit: 60,
+									title: `${durations.readingMin}-Min Loud Reading`,
+									subtitle: "Slow pace, deep chest voice"
+								}
+							].map((item) => {
+								const isDone = checks[item.field];
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: `rounded-xl border transition-colors p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 ${isDone ? "border-[#1E5B45]/35 dark:border-[#4CA683]/40 bg-[#1E5B45]/6 dark:bg-[#4CA683]/10" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110]"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										role: "checkbox",
+										"aria-checked": isDone,
+										onClick: () => onToggleCheck(selectedDate, item.field),
+										className: "flex items-start gap-3 text-left min-w-0 flex-1 min-h-[44px] py-0.5 cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: `mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-colors ${isDone ? "border-[#1E5B45] bg-[#1E5B45] dark:border-[#4CA683] dark:bg-[#4CA683] text-white dark:text-[#0E1A15]" : "border-[#C8C1B6] dark:border-[#4A4640] bg-[#FFFFFF] dark:bg-[#1C1B19]"}`,
+											children: isDone && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 stroke-[3]" })
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "min-w-0 flex-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: `block text-sm font-semibold leading-snug ${isDone ? "line-through text-[#6B655E] dark:text-[#A39D93]" : "text-[#1C1917] dark:text-[#F4F1EC]"}`,
+												children: item.title
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "block text-xs text-[#6B655E] dark:text-[#A39D93]",
+												children: item.subtitle
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between sm:justify-end gap-2 pl-9 sm:pl-0 shrink-0",
+										children: [item.field === "reading" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => setReadingTimerOpen((v) => !v),
+											className: "min-h-[36px] px-2.5 rounded-lg border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[11px] font-semibold text-[#1E5B45] dark:text-[#4CA683] inline-flex items-center gap-1 hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: readingRunning ? formatSecondsClock(readingRemainingSec) : "Timer" })]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "inline-flex items-center gap-0.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] px-0.5 py-0.5",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => onUpdateDurations({ [item.durKey]: item.minutes - 1 }),
+													disabled: item.minutes <= item.minLimit,
+													"aria-label": `Decrease ${item.field} minutes`,
+													className: "min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] disabled:opacity-35 cursor-pointer",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { className: "w-3.5 h-3.5" })
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "min-w-[40px] text-center font-mono tabular-nums text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+													children: [item.minutes, "m"]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => onUpdateDurations({ [item.durKey]: item.minutes + 1 }),
+													disabled: item.minutes >= item.maxLimit,
+													"aria-label": `Increase ${item.field} minutes`,
+													className: "min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] disabled:opacity-35 cursor-pointer",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5" })
+												})
+											]
+										})]
+									})]
+								}, item.field);
+							}), readingTimerOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl border border-[#1E5B45]/30 dark:border-[#4CA683]/35 bg-[#FFFFFF] dark:bg-[#1C1B19] p-3 flex flex-wrap items-center justify-between gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+									children: [
+										"Loud Reading Timer (",
+										durations.readingMin,
+										" min)"
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+									children: "Read aloud slowly from your chest — auto-checks when done."
+								})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-mono tabular-nums text-lg font-bold text-[#1E5B45] dark:text-[#4CA683]",
+											children: formatSecondsClock(readingRemainingSec)
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => {
+												audioEngine.unlock();
+												if (readingRemainingSec === 0) setReadingRemainingSec(durations.readingMin * 60);
+												setReadingRunning((r) => !r);
+											},
+											className: "min-h-[40px] px-3.5 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer",
+											children: [readingRunning ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3.5 h-3.5 fill-current" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: readingRunning ? "Pause" : "Start" })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => {
+												setReadingRunning(false);
+												setReadingRemainingSec(durations.readingMin * 60);
+											},
+											"aria-label": "Reset reading timer",
+											className: "min-h-[40px] min-w-[40px] rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] flex items-center justify-center text-[#1C1917] dark:text-[#F4F1EC] cursor-pointer",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" })
+										})
+									]
+								})]
+							})]
+						})]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "lg:col-span-6",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 sm:p-5 space-y-3.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+										className: "text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC]",
+										children: "Audio Practice & AI Feedback"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									role: "tablist",
+									"aria-label": "Speaking practice input mode",
+									className: "inline-flex rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-0.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										role: "tab",
+										"aria-selected": inputMode === "audio",
+										onClick: () => setInputMode("audio"),
+										className: `min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${inputMode === "audio" ? "bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15]" : "text-[#6B655E] dark:text-[#A39D93]"}`,
+										children: "Record Voice"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										role: "tab",
+										"aria-selected": inputMode === "text",
+										onClick: () => {
+											if (isRecording) stopRecording();
+											setInputMode("text");
+										},
+										className: `min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${inputMode === "text" ? "bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15]" : "text-[#6B655E] dark:text-[#A39D93]"}`,
+										children: "Type Response"
+									})]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[11px] font-semibold uppercase tracking-wide text-[#6B655E] dark:text-[#A39D93]",
+										children: practiceUsingScript && todayScript ? "Practicing Guided Script" : "Today's Speaking Prompt"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => {
+											setPracticeUsingScript(false);
+											setPromptOffset((o) => o + 1);
+										},
+										className: "min-h-[34px] px-2 -my-1 -mr-1 rounded-lg text-xs font-semibold text-[#1E5B45] dark:text-[#4CA683] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center gap-1 cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "New Prompt" })]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1.5 text-sm font-medium text-[#1C1917] dark:text-[#F4F1EC] leading-snug",
+									children: activePracticePrompt
+								})]
+							}),
+							inputMode === "audio" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-3",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-wrap items-center justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-xs text-[#6B655E] dark:text-[#A39D93]",
+											children: "Recording limit:"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "flex flex-wrap items-center gap-1",
+											children: RECORDING_LIMIT_OPTIONS.map((sec) => {
+												const active = durations.recordingMaxSec === sec;
+												return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+													type: "button",
+													disabled: isRecording,
+													onClick: () => onUpdateDurations({ recordingMaxSec: sec }),
+													className: `min-h-[34px] px-2.5 rounded-lg font-mono tabular-nums text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${active ? "border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45]/10 dark:bg-[#4CA683]/15 text-[#1E5B45] dark:text-[#4CA683]" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#6B655E] dark:text-[#A39D93]"}`,
+													children: [sec, "s"]
+												}, sec);
+											})
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "flex flex-wrap items-center gap-2.5",
+										children: !isRecording ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: startRecording,
+											disabled: coachLoading,
+											className: "flex-1 min-w-[180px] min-h-[48px] px-4 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#164635] dark:hover:bg-[#5BB894] disabled:opacity-60 transition-colors cursor-pointer",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: recordedBlob ? "Record Again" : `Record Voice (up to ${durations.recordingMaxSec}s)` })]
+										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: stopRecording,
+											className: "flex-1 min-w-[180px] min-h-[48px] px-4 rounded-xl bg-[#B91C1C] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#991B1B] transition-colors cursor-pointer",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, { className: "w-4 h-4 fill-current shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-mono tabular-nums",
+												children: [
+													"Stop Recording · ",
+													formatSecondsClock(recordingSec),
+													" /",
+													" ",
+													formatSecondsClock(durations.recordingMaxSec)
+												]
+											})]
+										})
+									}),
+									recordedUrl && !isRecording && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-3 space-y-2.5",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center justify-between gap-2 text-xs text-[#6B655E] dark:text-[#A39D93]",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "font-medium text-[#1C1917] dark:text-[#F4F1EC]",
+													children: [
+														"Recorded clip (",
+														formatSecondsClock(Math.max(1, recordingSec)),
+														")"
+													]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: clearRecording,
+													className: "text-xs font-medium text-[#6B655E] hover:text-[#1C1917] dark:hover:text-[#F4F1EC] cursor-pointer",
+													children: "Discard"
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("audio", {
+												controls: true,
+												src: recordedUrl,
+												className: "w-full h-10"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: handleRequestFeedback,
+												disabled: coachLoading,
+												className: "w-full min-h-[48px] px-4 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#164635] dark:hover:bg-[#5BB894] disabled:opacity-60 transition-colors cursor-pointer",
+												children: coachLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Analyzing Voice & English..." })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Get AI Coach Feedback" })] })
+											})
+										]
+									})
+								]
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+									rows: 4,
+									value: textDraft,
+									onChange: (e) => setTextDraft(e.target.value),
+									maxLength: 4e3,
+									placeholder: "Type or dictate what you would say for today's speaking prompt...",
+									className: "w-full min-h-[96px] rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] px-3.5 py-2.5 text-base sm:text-sm leading-relaxed text-[#1C1917] dark:text-[#F4F1EC] placeholder:text-[#6B655E]/70 dark:placeholder:text-[#A39D93]/60 focus:outline-none focus:border-[#1E5B45] dark:focus:border-[#4CA683] resize-y"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: handleRequestFeedback,
+									disabled: coachLoading || textDraft.trim().length < 5,
+									className: "w-full min-h-[48px] px-4 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#164635] dark:hover:bg-[#5BB894] disabled:opacity-55 transition-colors cursor-pointer",
+									children: coachLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Getting AI Coach Feedback..." })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Get AI Coach Feedback" })] })
+								})]
+							}),
+							coachError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								role: "alert",
+								className: "text-xs text-[#B91C1C] dark:text-[#F87171] bg-[#FEE2E2]/70 dark:bg-[#7F1D1D]/25 px-3 py-2 rounded-xl",
+								children: coachError
+							}),
+							savedFeedback && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VoiceFeedbackCards, { feedback: savedFeedback })
+						]
+					})
+				})]
 			})
 		]
 	});
 };
 // src/components/WakeUpAlarmOverlay.tsx
-var WakeUpAlarmOverlay = ({ alarm, onDismiss, onSnooze }) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+function getSpeechRecognitionCtor() {
+	if (typeof window === "undefined") return null;
+	const win = window;
+	return win.SpeechRecognition ?? win.webkitSpeechRecognition ?? null;
+}
+function extractSpeechCandidates(event) {
+	const resultCount = event.results.length;
+	if (resultCount === 0) return [];
+	const maxAlt = Math.max(1, Math.min(3, Array.from({ length: resultCount }, (_, idx) => event.results[idx]?.length ?? 1).reduce((acc, len) => Math.max(acc, len), 1)));
+	const candidates = /* @__PURE__ */ new Set();
+	for (let altIdx = 0; altIdx < maxAlt; altIdx++) {
+		let combined = "";
+		for (let i = 0; i < resultCount; i++) {
+			const res = event.results[i];
+			const piece = (res?.[altIdx] ?? res?.[0])?.transcript ?? "";
+			if (piece) combined += (combined ? " " : "") + piece;
+		}
+		const cleaned = combined.trim();
+		if (cleaned) candidates.add(cleaned);
+	}
+	const latest = event.results[resultCount - 1];
+	if (latest) {
+		const latestLen = latest.length ?? 1;
+		for (let altIdx = 0; altIdx < Math.min(3, latestLen); altIdx++) {
+			const piece = latest[altIdx]?.transcript?.trim();
+			if (piece) candidates.add(piece);
+		}
+	}
+	return Array.from(candidates);
+}
+var MATH_TOTAL_STEPS = 3;
+var TAP_TOTAL_ROUNDS = 2;
+var WakeUpAlarmOverlay = ({ alarm, challengeMode, mantraText, onTempMute, onResumeAudio, onDismiss, onSnooze }) => {
+	const effectiveMode = alarm.isWakeUpAlarm ? challengeMode : "none";
+	const targetMantra = mantraText.trim() || "I am awake, focused, and ready to win today";
+	const speechSupported = (0, import_react.useMemo)(() => getSpeechRecognitionCtor() !== null, []);
+	const isLongManifestation = (0, import_react.useMemo)(() => targetMantra.split(/\s+/).filter(Boolean).length, [targetMantra]) > 12;
+	const [isListening, setIsListening] = (0, import_react.useState)(false);
+	const [heardText, setHeardText] = (0, import_react.useState)("");
+	const [showTypingFallback, setShowTypingFallback] = (0, import_react.useState)(() => !speechSupported);
+	const [typedMantra, setTypedMantra] = (0, import_react.useState)("");
+	const [challengeError, setChallengeError] = (0, import_react.useState)(null);
+	const [speechLang, setSpeechLang] = (0, import_react.useState)(() => detectMantraSpeechLang(targetMantra));
+	const recognitionRef = (0, import_react.useRef)(null);
+	const solvedRef = (0, import_react.useRef)(false);
+	const committedSpokenRef = (0, import_react.useRef)("");
+	const teleprompterRef = (0, import_react.useRef)(null);
+	const wordRefs = (0, import_react.useRef)([]);
+	const [mathStep, setMathStep] = (0, import_react.useState)(0);
+	const [mathQuestion, setMathQuestion] = (0, import_react.useState)(() => generateMathQuestion(0));
+	const [mathInput, setMathInput] = (0, import_react.useState)("");
+	const [tapRound, setTapRound] = (0, import_react.useState)(1);
+	const [tapGrid, setTapGrid] = (0, import_react.useState)(() => generateShuffledGrid(6));
+	const [nextExpected, setNextExpected] = (0, import_react.useState)(1);
+	const completeChallenge = () => {
+		if (solvedRef.current) return;
+		solvedRef.current = true;
+		try {
+			recognitionRef.current?.abort();
+		} catch {}
+		recognitionRef.current = null;
+		setIsListening(false);
+		onDismiss(Boolean(alarm.goalId && !alarm.isTest));
+	};
+	(0, import_react.useEffect)(() => {
+		return () => {
+			try {
+				recognitionRef.current?.abort();
+			} catch {}
+			recognitionRef.current = null;
+		};
+	}, []);
+	const isTypingActive = showTypingFallback && typedMantra.trim().length > 0 && !isListening;
+	const activeMantraInput = isTypingActive ? typedMantra : heardText;
+	const mantraEval = (0, import_react.useMemo)(() => evaluateMantraMatch(targetMantra, activeMantraInput, isTypingActive), [
+		activeMantraInput,
+		isTypingActive,
+		targetMantra
+	]);
+	(0, import_react.useEffect)(() => {
+		if (effectiveMode !== "mantra") return;
+		const container = teleprompterRef.current;
+		const activeEl = wordRefs.current[mantraEval.activeWordIndex];
+		if (!container || !activeEl) return;
+		if (container.scrollHeight <= container.clientHeight + 4) return;
+		const targetTop = Math.max(0, activeEl.offsetTop - container.clientHeight * .36);
+		if (typeof container.scrollTo === "function") container.scrollTo({
+			top: targetTop,
+			behavior: "smooth"
+		});
+		else container.scrollTop = targetTop;
+	}, [
+		effectiveMode,
+		mantraEval.activeWordIndex,
+		mantraEval.matchedCount
+	]);
+	const handleResetSpokenProgress = () => {
+		committedSpokenRef.current = "";
+		setHeardText("");
+		setChallengeError(null);
+		if (teleprompterRef.current) teleprompterRef.current.scrollTo({
+			top: 0,
+			behavior: "smooth"
+		});
+	};
+	const startVoiceMantra = () => {
+		const Ctor = getSpeechRecognitionCtor();
+		if (!Ctor) {
+			setShowTypingFallback(true);
+			setChallengeError("Web Speech API is unavailable in this browser. Type your mantra below to stop the alarm.");
+			return;
+		}
+		if (isListening) {
+			try {
+				recognitionRef.current?.stop();
+			} catch {}
+			return;
+		}
+		setChallengeError(null);
+		if (!isLongManifestation) {
+			committedSpokenRef.current = "";
+			setHeardText("");
+		}
+		const muteDurationMs = computeMuteDurationMs(targetMantra);
+		onTempMute(muteDurationMs);
+		try {
+			const rec = new Ctor();
+			recognitionRef.current = rec;
+			rec.lang = speechLang;
+			rec.continuous = isLongManifestation;
+			rec.interimResults = true;
+			rec.maxAlternatives = 3;
+			let latestSessionTranscript = "";
+			rec.onresult = (event) => {
+				const rawCandidates = extractSpeechCandidates(event);
+				if (rawCandidates.length === 0) return;
+				const prefix = committedSpokenRef.current;
+				const mergedCandidates = prefix ? rawCandidates.map((c) => `${prefix} ${c}`.trim()) : rawCandidates;
+				const best = evaluateBestMantraCandidate(targetMantra, mergedCandidates);
+				latestSessionTranscript = best.transcript;
+				setHeardText(best.transcript);
+				if (isLongManifestation && !best.evaluation.matched) onTempMute(muteDurationMs);
+				if (best.evaluation.matched) completeChallenge();
+			};
+			rec.onerror = (evt) => {
+				setIsListening(false);
+				if (isLongManifestation && latestSessionTranscript) committedSpokenRef.current = latestSessionTranscript;
+				if (!solvedRef.current) {
+					onResumeAudio();
+					const code = evt?.error ?? "";
+					if (code === "not-allowed" || code === "service-not-allowed") {
+						setShowTypingFallback(true);
+						setChallengeError("Microphone permission blocked. Allow mic access or type your mantra below.");
+					} else if (code === "no-speech") setChallengeError("No speech detected — alarm resumed! Tap Speak and read clearly.");
+					else if (code === "network") {
+						setShowTypingFallback(true);
+						setChallengeError("Speech service needs connectivity. Try again or type your mantra below.");
+					} else {
+						setShowTypingFallback(true);
+						setChallengeError("Voice recognition paused — alarm resumed! Tap Speak to continue or type below.");
+					}
+				}
+			};
+			rec.onend = () => {
+				setIsListening(false);
+				recognitionRef.current = null;
+				if (isLongManifestation && latestSessionTranscript) committedSpokenRef.current = latestSessionTranscript;
+				if (!solvedRef.current) {
+					onResumeAudio();
+					setChallengeError((prev) => prev ?? (isLongManifestation ? "Paused before finishing — alarm resumed! Tap Speak to continue from where you left off." : "Spoken mantra did not closely match — alarm resumed! Speak clearly and try again."));
+				}
+			};
+			setIsListening(true);
+			rec.start();
+		} catch {
+			setIsListening(false);
+			onResumeAudio();
+			setShowTypingFallback(true);
+			setChallengeError("Could not start microphone. Type your mantra below to stop the alarm.");
+		}
+	};
+	const handleVerifyTypedMantra = (e) => {
+		e.preventDefault();
+		const res = evaluateMantraMatch(targetMantra, typedMantra, true);
+		if (res.matched) completeChallenge();
+		else setChallengeError(`Matched ${res.matchedCount} of ${res.totalCount} words. Type the complete mantra accurately.`);
+	};
+	const handleSubmitMath = (e) => {
+		e.preventDefault();
+		const parsed = Number.parseInt(mathInput.trim(), 10);
+		if (Number.isNaN(parsed) || parsed !== mathQuestion.answer) {
+			setChallengeError("Wrong answer — alarm keeps ringing! Try again.");
+			setMathInput("");
+			return;
+		}
+		setChallengeError(null);
+		const nextStep = mathStep + 1;
+		if (nextStep >= MATH_TOTAL_STEPS) {
+			completeChallenge();
+			return;
+		}
+		setMathStep(nextStep);
+		setMathQuestion(generateMathQuestion(nextStep));
+		setMathInput("");
+	};
+	const handleTapTile = (num) => {
+		if (num === nextExpected) {
+			setChallengeError(null);
+			if (num === 6) {
+				if (tapRound >= TAP_TOTAL_ROUNDS) {
+					completeChallenge();
+					return;
+				}
+				setTapRound((r) => r + 1);
+				setTapGrid(generateShuffledGrid(6));
+				setNextExpected(1);
+			} else setNextExpected(num + 1);
+		} else {
+			setChallengeError(`Expected ${nextExpected} — round reset! Stay sharp.`);
+			setNextExpected(1);
+		}
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		role: "alertdialog",
 		"aria-modal": "true",
 		"aria-labelledby": "alarm-dialog-title",
-		className: "fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#121110] text-[#F4F1EC] px-6 pt-[max(3rem,calc(var(--safe-top)+1.5rem))] pb-[max(3rem,calc(var(--safe-bottom)+1.5rem))]",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "text-center mt-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-sm font-medium text-[#A39D93]",
-					children: alarm.subtitle
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-3 font-mono tabular-nums text-6xl sm:text-7xl font-semibold tracking-tight text-[#F4F1EC]",
-					children: formatTime12h(alarm.timeHHMM)
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex flex-col items-center text-center max-w-sm",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "w-20 h-20 rounded-full border border-[#4CA683]/40 bg-[#4CA683]/15 flex items-center justify-center mb-6",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlarmClock, { className: "w-10 h-10 text-[#4CA683]" })
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						id: "alarm-dialog-title",
-						className: "text-2xl sm:text-3xl font-bold font-display text-[#F4F1EC]",
-						children: alarm.title
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-2 text-sm text-[#A39D93]",
-						children: alarm.isTest ? "Sound and vibration test active. Tap Dismiss to stop." : "Alarm is ringing. Dismiss when you are awake or snooze for 5 minutes."
-					})
-				]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "w-full max-w-sm flex flex-col gap-3",
-				children: [
-					alarm.goalId && !alarm.isTest ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => onDismiss(true),
-						className: "w-full min-h-[52px] rounded-2xl bg-[#4CA683] text-[#0E1A15] font-semibold text-base flex items-center justify-center gap-2 hover:bg-[#5BB894] transition-colors cursor-pointer",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-5 h-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Dismiss & Mark Done" })]
-					}) : null,
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: () => onDismiss(false),
-						className: `w-full min-h-[52px] rounded-2xl font-semibold text-base flex items-center justify-center gap-2 transition-colors cursor-pointer ${alarm.goalId && !alarm.isTest ? "border border-[#2E2C28] bg-[#1C1B19] text-[#F4F1EC] hover:bg-[#252320]" : "bg-[#4CA683] text-[#0E1A15] hover:bg-[#5BB894]"}`,
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Dismiss Alarm" })
-					}),
-					!alarm.isTest && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => onSnooze(5),
-						className: "w-full min-h-[48px] rounded-2xl border border-[#2E2C28] bg-transparent text-[#A39D93] font-medium text-sm flex items-center justify-center gap-2 hover:text-[#F4F1EC] hover:bg-[#1C1B19] transition-colors cursor-pointer",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Snooze 5 minutes" })]
-					})
-				]
-			})
-		]
+		className: "fixed inset-0 z-50 pt-safe-top pb-safe-nav bg-[#121110] text-[#F4F1EC] flex flex-col overflow-y-auto",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex-1 flex flex-col items-center justify-between gap-4 px-5 py-5 max-w-md w-full mx-auto",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "text-center mt-1 shrink-0",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4CA683]/15 border border-[#4CA683]/35 text-[#4CA683] text-xs font-semibold",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlarmClock, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: alarm.subtitle })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: `mt-2 font-mono tabular-nums font-semibold tracking-tight text-[#F4F1EC] ${isLongManifestation ? "text-4xl sm:text-5xl" : "text-5xl sm:text-6xl"}`,
+							children: formatTime12h(alarm.timeHHMM)
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							id: "alarm-dialog-title",
+							className: "mt-1.5 text-lg sm:text-xl font-bold font-display text-[#F4F1EC]",
+							children: alarm.title
+						})
+					]
+				}),
+				effectiveMode === "mantra" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "w-full rounded-3xl border border-[#2E2C28] bg-[#1C1B19] p-4 sm:p-5 space-y-3.5 shadow-2xl",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#4CA683]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isLongManifestation ? "Read Manifestation Aloud" : "Speak Mantra to Stop" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								"data-testid": "mantra-match-score",
+								className: "text-xs font-mono text-[#A39D93]",
+								children: [
+									mantraEval.similarityPercent,
+									"% (",
+									mantraEval.matchedCount,
+									"/",
+									mantraEval.totalCount,
+									")"
+								]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "h-1.5 w-full rounded-full bg-[#2E2C28] overflow-hidden",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-full rounded-full bg-[#4CA683] transition-all duration-200",
+								style: { width: `${mantraEval.similarityPercent}%` }
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "relative rounded-2xl border border-[#2E2C28] bg-[#121110] overflow-hidden",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								ref: teleprompterRef,
+								"data-testid": "mantra-teleprompter",
+								className: `relative px-4 py-4 overflow-y-auto overscroll-contain scroll-smooth ${isLongManifestation ? "max-h-[210px] sm:max-h-[240px] text-left" : "max-h-[180px] text-center"}`,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: `font-display font-bold leading-relaxed ${isLongManifestation ? "text-base sm:text-lg" : "text-lg sm:text-xl"}`,
+									children: mantraEval.wordStates.map((item, idx) => {
+										const isCurrent = idx === mantraEval.activeWordIndex && !mantraEval.matched;
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_react.Fragment, { children: [item.isNewParagraph && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "block h-3",
+											"aria-hidden": "true"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											ref: (el) => {
+												wordRefs.current[idx] = el;
+											},
+											"data-active-word": isCurrent ? "true" : void 0,
+											className: `inline-block mr-1.5 mb-1 transition-colors duration-150 ${item.matched ? "text-[#4CA683]" : isCurrent ? "bg-[#4CA683]/20 text-[#F4F1EC] px-1.5 py-0.5 -mx-1 rounded-lg ring-1 ring-[#4CA683]/60" : "text-[#F4F1EC]/90"}`,
+											children: item.display
+										})] }, `${item.display}-${idx}`);
+									})
+								})
+							}), isLongManifestation && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pointer-events-none absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-[#121110] to-transparent" })]
+						}),
+						speechSupported && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2 text-[11px] text-[#A39D93]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Voice" }), isLongManifestation && heardText && !isListening && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: handleResetSpokenProgress,
+									className: "inline-flex items-center gap-1 text-[#A39D93] hover:text-[#F4F1EC] cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restart" })]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "inline-flex rounded-lg bg-[#121110] p-0.5 border border-[#2E2C28]",
+								children: [
+									{
+										code: "en-IN",
+										label: "EN (IN)"
+									},
+									{
+										code: "en-US",
+										label: "EN (US)"
+									},
+									{
+										code: "hi-IN",
+										label: "Hindi"
+									}
+								].map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									disabled: isListening,
+									onClick: () => setSpeechLang(opt.code),
+									className: `px-2 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${speechLang === opt.code ? "bg-[#4CA683] text-[#0E1A15]" : "text-[#A39D93] hover:text-[#F4F1EC]"}`,
+									children: opt.label
+								}, opt.code))
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: startVoiceMantra,
+							className: `w-full min-h-[54px] rounded-2xl font-semibold text-base flex items-center justify-center gap-2.5 transition-colors cursor-pointer ${isListening ? "bg-[#D97706] text-[#121110] animate-pulse" : "bg-[#4CA683] text-[#0E1A15] hover:bg-[#5BB894]"}`,
+							children: isListening ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MicOff, { className: "w-5 h-5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Listening… Keep Reading" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "w-5 h-5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isLongManifestation && heardText ? "Continue Speaking Manifestation" : "Tap & Speak Mantra Out Loud" })] })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-[11px] text-center text-[#A39D93] leading-relaxed",
+							children: isLongManifestation ? "Scrolls down automatically as you read. Alarm stays paused while you speak and resumes if you stop early." : "Alarm pauses while listening. If your spoken words don’t closely match, it rings again automatically."
+						}),
+						heardText && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							"data-testid": "mantra-heard-transcript",
+							className: "rounded-xl bg-[#252320] px-3.5 py-2 text-xs text-[#F4F1EC] line-clamp-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[#A39D93]",
+								children: "Heard: "
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								"“",
+								heardText,
+								"”"
+							] })]
+						}),
+						challengeError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							role: "alert",
+							className: "rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-300 flex items-start gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldAlert, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: challengeError })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "pt-2 border-t border-[#2E2C28]",
+							children: !showTypingFallback ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setShowTypingFallback(true),
+								className: "w-full min-h-[42px] rounded-xl text-xs font-medium text-[#A39D93] hover:text-[#F4F1EC] inline-flex items-center justify-center gap-1.5 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Keyboard, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Mic unavailable? Type mantra instead" })]
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+								onSubmit: handleVerifyTypedMantra,
+								className: "space-y-2.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										htmlFor: "wakeup-type-mantra",
+										className: "block text-xs font-medium text-[#A39D93]",
+										children: "Type the full text (paste disabled)"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										id: "wakeup-type-mantra",
+										type: "text",
+										value: typedMantra,
+										onChange: (e) => {
+											setTypedMantra(e.target.value);
+											setChallengeError(null);
+										},
+										onPaste: (e) => e.preventDefault(),
+										autoComplete: "off",
+										autoCorrect: "off",
+										spellCheck: false,
+										placeholder: "Type the words above...",
+										className: "w-full min-h-[48px] px-3.5 rounded-xl border border-[#2E2C28] bg-[#121110] text-sm text-[#F4F1EC] placeholder:text-[#6B655E] focus:outline-none focus:border-[#4CA683]"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "submit",
+										className: "w-full min-h-[46px] rounded-xl border border-[#4CA683]/60 bg-[#4CA683]/15 text-[#4CA683] font-semibold text-sm hover:bg-[#4CA683]/25 transition-colors cursor-pointer",
+										children: "Verify & Stop Alarm"
+									})
+								]
+							})
+						})
+					]
+				}),
+				effectiveMode === "math" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+					onSubmit: handleSubmitMath,
+					className: "w-full rounded-3xl border border-[#2E2C28] bg-[#1C1B19] p-5 space-y-4 shadow-2xl",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#4CA683]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calculator, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Math Wake-Up Challenge" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-xs font-mono font-semibold text-[#F4F1EC]",
+								children: [
+									"Solved ",
+									mathStep,
+									" / ",
+									MATH_TOTAL_STEPS
+								]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl border border-[#2E2C28] bg-[#121110] py-6 px-4 text-center",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-[#A39D93] mb-2",
+								children: "Solve to stop the alarm"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								"data-testid": "math-question-prompt",
+								className: "font-mono text-4xl font-bold tracking-tight text-[#F4F1EC]",
+								children: [mathQuestion.prompt, " = ?"]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "number",
+							inputMode: "numeric",
+							value: mathInput,
+							onChange: (e) => {
+								setMathInput(e.target.value);
+								setChallengeError(null);
+							},
+							placeholder: "Enter answer",
+							autoFocus: true,
+							className: "w-full min-h-[52px] px-4 rounded-xl border border-[#2E2C28] bg-[#121110] text-center font-mono text-2xl font-bold text-[#F4F1EC] placeholder:text-[#6B655E] focus:outline-none focus:border-[#4CA683]"
+						}),
+						challengeError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							role: "alert",
+							className: "rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-300 flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldAlert, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: challengeError })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "submit",
+							className: "w-full min-h-[52px] rounded-2xl bg-[#4CA683] text-[#0E1A15] font-semibold text-base hover:bg-[#5BB894] transition-colors cursor-pointer",
+							children: [
+								"Check Answer (",
+								mathStep + 1,
+								"/",
+								MATH_TOTAL_STEPS,
+								")"
+							]
+						})
+					]
+				}),
+				effectiveMode === "tap-game" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "w-full rounded-3xl border border-[#2E2C28] bg-[#1C1B19] p-5 space-y-4 shadow-2xl",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#4CA683]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Grid3x3, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tap 1 → 6 in Order" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-xs font-mono font-semibold text-[#F4F1EC]",
+								children: [
+									"Round ",
+									tapRound,
+									" / ",
+									TAP_TOTAL_ROUNDS
+								]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "text-xs text-[#A39D93]",
+							children: [
+								"Tap ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+									className: "text-[#4CA683] font-mono text-sm",
+									children: nextExpected
+								}),
+								" next. A wrong tap resets the round."
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "grid grid-cols-3 gap-3",
+							children: tapGrid.map((num) => {
+								const cleared = num < nextExpected;
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									disabled: cleared,
+									onClick: () => handleTapTile(num),
+									className: `min-h-[68px] rounded-2xl font-mono text-2xl font-bold transition-all cursor-pointer ${cleared ? "bg-[#4CA683] text-[#0E1A15] opacity-75 cursor-default" : "border border-[#2E2C28] bg-[#121110] text-[#F4F1EC] hover:border-[#4CA683] active:scale-95"}`,
+									children: cleared ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-6 h-6 mx-auto" }) : num
+								}, `${tapRound}-${num}`);
+							})
+						}),
+						challengeError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							role: "alert",
+							className: "rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-300 flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldAlert, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: challengeError })]
+						})
+					]
+				}),
+				effectiveMode === "none" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "w-full flex flex-col gap-3",
+					children: [
+						alarm.goalId && !alarm.isTest ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onDismiss(true),
+							className: "w-full min-h-[52px] rounded-2xl bg-[#4CA683] text-[#0E1A15] font-semibold text-base flex items-center justify-center gap-2 hover:bg-[#5BB894] transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-5 h-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Dismiss & Mark Done" })]
+						}) : null,
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => onDismiss(false),
+							className: `w-full min-h-[52px] rounded-2xl font-semibold text-base flex items-center justify-center gap-2 transition-colors cursor-pointer ${alarm.goalId && !alarm.isTest ? "border border-[#2E2C28] bg-[#1C1B19] text-[#F4F1EC] hover:bg-[#252320]" : "bg-[#4CA683] text-[#0E1A15] hover:bg-[#5BB894]"}`,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Dismiss Alarm" })
+						}),
+						!alarm.isTest && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onSnooze(5),
+							className: "w-full min-h-[48px] rounded-2xl border border-[#2E2C28] bg-transparent text-[#A39D93] font-medium text-sm flex items-center justify-center gap-2 hover:text-[#F4F1EC] hover:bg-[#1C1B19] transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Snooze 5 minutes" })]
+						})
+					]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-xs text-center text-[#A39D93] pb-1 shrink-0",
+					children: "No snooze or quick-dismiss — complete the challenge to silence the alarm."
+				})
+			]
+		})
 	});
 };
 // src/App.tsx
@@ -17348,7 +22182,7 @@ function App() {
 		store.updatePreferences({ theme: state.preferences.theme === "dark" ? "light" : "dark" });
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "min-h-screen bg-[#FAF8F5] dark:bg-[#121110] text-[#1C1917] dark:text-[#F4F1EC] transition-colors",
+		className: "min-h-[100dvh] flex flex-col bg-[#FAF8F5] dark:bg-[#121110] text-[#1C1917] dark:text-[#F4F1EC] transition-colors",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OfflineIndicator, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
@@ -17373,6 +22207,10 @@ function App() {
 								{
 									id: "goals",
 									label: "Goals"
+								},
+								{
+									id: "voice",
+									label: "Voice"
 								},
 								{
 									id: "progress",
@@ -17425,7 +22263,7 @@ function App() {
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-				className: `max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3 sm:pt-4 lg:pt-6 ${state.activeTimer ? screen === "today" ? "pb-[calc(232px+var(--safe-bottom))] lg:pb-24" : "pb-[calc(172px+var(--safe-bottom))] lg:pb-24" : screen === "today" ? "pb-[calc(156px+var(--safe-bottom))] lg:pb-14" : "pb-[calc(96px+var(--safe-bottom))] lg:pb-14"}`,
+				className: `w-full flex-1 max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3 sm:pt-4 lg:pt-6 ${state.activeTimer ? screen === "today" ? "pb-[calc(232px+var(--safe-bottom))] lg:pb-24" : "pb-[calc(172px+var(--safe-bottom))] lg:pb-24" : screen === "today" ? "pb-[calc(156px+var(--safe-bottom))] lg:pb-14" : "pb-[calc(96px+var(--safe-bottom))] lg:pb-14"}`,
 				children: [
 					screen === "today" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TodayScreen, {
 						goals: state.goals,
@@ -17447,7 +22285,9 @@ function App() {
 						onOpenNewGoal: openNewGoal,
 						onOpenSettings: () => setShowSettings(true),
 						settingsOpen: showSettings,
-						onEditGoal: openEditGoal
+						onEditGoal: openEditGoal,
+						voiceMastery: state.voiceMastery,
+						onOpenVoiceScreen: () => setScreen("voice")
 					}),
 					screen === "goals" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GoalsScreen, {
 						goals: state.goals,
@@ -17456,6 +22296,16 @@ function App() {
 						onSetStatus: store.setGoalStatus,
 						onToggleReminder: store.toggleGoalReminder,
 						onToggleTopic: store.toggleStudyTopic
+					}),
+					screen === "voice" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VoiceMasteryCard, {
+						selectedDate,
+						onSelectDate: setSelectedDate,
+						voiceMastery: state.voiceMastery,
+						onToggleCheck: store.toggleVoiceCheck,
+						onSetCheck: store.setVoiceCheck,
+						onUpdateDurations: store.updateVoiceDurations,
+						onSaveScript: store.saveVoiceScript,
+						onSaveFeedback: store.saveVoiceFeedback
 					}),
 					screen === "progress" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProgressScreen, {
 						goals: state.goals,
@@ -17486,7 +22336,7 @@ function App() {
 				"aria-label": "Mobile navigation",
 				className: "lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF]/95 dark:bg-[#1C1B19]/95 backdrop-blur-md pb-safe-nav",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "grid grid-cols-3 h-[60px]",
+					className: "grid grid-cols-4 h-[60px]",
 					children: [
 						{
 							id: "today",
@@ -17497,6 +22347,11 @@ function App() {
 							id: "goals",
 							label: "Goals",
 							Icon: Target
+						},
+						{
+							id: "voice",
+							label: "Voice",
+							Icon: Mic
 						},
 						{
 							id: "progress",
@@ -17523,6 +22378,7 @@ function App() {
 			showGoalEditor && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GoalEditorSheet, {
 				existingGoal: editingGoal,
 				defaultToneId: state.preferences.defaultToneId,
+				customToneName: state.preferences.customToneName,
 				onSave: handleSaveGoal,
 				onClose: () => {
 					setShowGoalEditor(false);
@@ -17547,7 +22403,7 @@ function App() {
 			timerConflict && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				role: "dialog",
 				"aria-modal": "true",
-				className: "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4",
+				className: "fixed inset-0 z-50 pt-safe-top pb-safe-nav flex items-center justify-center bg-black/50 backdrop-blur-xs p-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "w-full max-w-sm rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-6 shadow-xl",
 					children: [
@@ -17608,6 +22464,10 @@ function App() {
 			showSettings && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SettingsDrawer, {
 				preferences: state.preferences,
 				onUpdatePreferences: store.updatePreferences,
+				onPickCustomSound: store.pickCustomAlarmSound,
+				onRemoveCustomSound: store.removeCustomAlarmSound,
+				onPreviewCustomSound: store.previewCustomAlarmSound,
+				onStopCustomPreview: store.stopCustomPreview,
 				onTestAlarm: store.triggerTestAlarm,
 				onExportBackup: store.exportBackupJson,
 				onImportBackup: store.importBackupJson,
@@ -17615,6 +22475,10 @@ function App() {
 			}),
 			activeAlarm && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WakeUpAlarmOverlay, {
 				alarm: activeAlarm,
+				challengeMode: state.preferences.wakeUpChallengeMode,
+				mantraText: state.preferences.wakeUpMantra,
+				onTempMute: store.temporarilyMuteActiveAlarm,
+				onResumeAudio: store.resumeActiveAlarmImmediately,
 				onDismiss: store.dismissActiveAlarm,
 				onSnooze: store.snoozeActiveAlarm
 			}),

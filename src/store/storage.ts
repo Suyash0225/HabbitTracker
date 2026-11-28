@@ -1,5 +1,21 @@
-import { Goal, PersistedState } from '../types';
+import {
+  Goal,
+  PersistedState,
+  VoiceCoachFeedback,
+  VoiceDailyChecklist,
+  VoiceMasteryDurations,
+  VoiceMasteryState,
+  VoicePracticeScript,
+  WakeUpChallengeMode,
+} from '../types';
 import { todayKey } from '../utils/date';
+import {
+  createDefaultVoiceMasteryState,
+  createVoiceMasteryGoal,
+  DEFAULT_VOICE_DURATIONS,
+  VOICE_MASTERY_GOAL_ID,
+} from '../utils/voiceMastery';
+import { DEFAULT_WAKEUP_MANTRA } from '../utils/wakeupChallenge';
 
 const STORAGE_KEY = 'daymark.offline.state.v1';
 
@@ -126,7 +142,97 @@ export function createStarterGoals(createdDate: string = todayKey()): Goal[] {
     ],
   };
 
-  return [wakeUp, water, playwright, exercise];
+  const voiceMasteryGoal = createVoiceMasteryGoal(createdDate);
+
+  return [wakeUp, voiceMasteryGoal, water, playwright, exercise];
+}
+
+function ensureVoiceMasteryGoal(goals: Goal[]): Goal[] {
+  if (goals.some((g) => g.id === VOICE_MASTERY_GOAL_ID)) {
+    return goals;
+  }
+  return [...goals, createVoiceMasteryGoal(todayKey())];
+}
+
+function clampInt(raw: unknown, fallback: number, min: number, max: number): number {
+  const num = Number(raw);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.max(min, Math.min(max, Math.round(num)));
+}
+
+function sanitizeVoiceMastery(raw: unknown): VoiceMasteryState {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return createDefaultVoiceMasteryState();
+  }
+  const obj = raw as Record<string, unknown>;
+  const rawDur = (obj.durations && typeof obj.durations === 'object'
+    ? obj.durations
+    : {}) as Record<string, unknown>;
+
+  const durations: VoiceMasteryDurations = {
+    warmupMin: clampInt(rawDur.warmupMin, DEFAULT_VOICE_DURATIONS.warmupMin, 1, 30),
+    speakingMin: clampInt(rawDur.speakingMin, DEFAULT_VOICE_DURATIONS.speakingMin, 1, 30),
+    readingMin: clampInt(rawDur.readingMin, DEFAULT_VOICE_DURATIONS.readingMin, 1, 60),
+    recordingMaxSec: clampInt(rawDur.recordingMaxSec, DEFAULT_VOICE_DURATIONS.recordingMaxSec, 15, 180),
+    guidedStepSec: clampInt(rawDur.guidedStepSec, DEFAULT_VOICE_DURATIONS.guidedStepSec, 15, 180),
+  };
+
+  const dailyChecks: Record<string, VoiceDailyChecklist> = {};
+  if (obj.dailyChecks && typeof obj.dailyChecks === 'object' && !Array.isArray(obj.dailyChecks)) {
+    for (const [k, v] of Object.entries(obj.dailyChecks as Record<string, unknown>)) {
+      if (v && typeof v === 'object' && !Array.isArray(v)) {
+        const entry = v as Record<string, unknown>;
+        dailyChecks[k] = {
+          warmup: Boolean(entry.warmup),
+          speaking: Boolean(entry.speaking),
+          reading: Boolean(entry.reading),
+        };
+      }
+    }
+  }
+
+  const dailyScripts: Record<string, VoicePracticeScript> = {};
+  if (obj.dailyScripts && typeof obj.dailyScripts === 'object' && !Array.isArray(obj.dailyScripts)) {
+    for (const [k, v] of Object.entries(obj.dailyScripts as Record<string, unknown>)) {
+      if (v && typeof v === 'object' && !Array.isArray(v)) {
+        const entry = v as Record<string, unknown>;
+        if (typeof entry.markedSentence === 'string' && typeof entry.spokenText === 'string') {
+          dailyScripts[k] = {
+            markedSentence: entry.markedSentence.slice(0, 1000),
+            spokenText: entry.spokenText.slice(0, 1000),
+            contextLabel: typeof entry.contextLabel === 'string' ? entry.contextLabel.slice(0, 80) : 'Interview Authority',
+            deliveryTip: typeof entry.deliveryTip === 'string' ? entry.deliveryTip.slice(0, 300) : '',
+            generatedAt: typeof entry.generatedAt === 'string' ? entry.generatedAt : new Date().toISOString(),
+          };
+        }
+      }
+    }
+  }
+
+  const feedbackHistory: Record<string, VoiceCoachFeedback> = {};
+  if (obj.feedbackHistory && typeof obj.feedbackHistory === 'object' && !Array.isArray(obj.feedbackHistory)) {
+    for (const [k, v] of Object.entries(obj.feedbackHistory as Record<string, unknown>)) {
+      if (v && typeof v === 'object' && !Array.isArray(v)) {
+        const entry = v as Record<string, unknown>;
+        if (typeof entry.rawFeedback === 'string' && entry.rawFeedback.trim().length > 0) {
+          feedbackHistory[k] = {
+            prompt: typeof entry.prompt === 'string' ? entry.prompt.slice(0, 500) : '',
+            mode: entry.mode === 'audio' ? 'audio' : 'text',
+            userText: typeof entry.userText === 'string' ? entry.userText.slice(0, 4000) : undefined,
+            rawFeedback: entry.rawFeedback.slice(0, 10000),
+            createdAt: typeof entry.createdAt === 'string' ? entry.createdAt : new Date().toISOString(),
+          };
+        }
+      }
+    }
+  }
+
+  return {
+    durations,
+    dailyChecks,
+    dailyScripts,
+    feedbackHistory,
+  };
 }
 
 function sanitizeDailyNotes(raw: unknown): Record<string, string> {
@@ -138,6 +244,20 @@ function sanitizeDailyNotes(raw: unknown): Record<string, string> {
     }
   }
   return result;
+}
+
+function sanitizeChallengeMode(raw: unknown): WakeUpChallengeMode {
+  if (raw === 'mantra' || raw === 'math' || raw === 'tap-game' || raw === 'none') {
+    return raw;
+  }
+  return 'mantra';
+}
+
+function sanitizeMantra(raw: unknown): string {
+  if (typeof raw === 'string' && raw.trim().length > 0) {
+    return raw.trim().slice(0, 4000);
+  }
+  return DEFAULT_WAKEUP_MANTRA;
 }
 
 export function createInitialState(): PersistedState {
@@ -152,7 +272,10 @@ export function createInitialState(): PersistedState {
       theme: 'light',
       defaultToneId: 'sunrise',
       vibrationEnabled: true,
+      wakeUpChallengeMode: 'mantra',
+      wakeUpMantra: DEFAULT_WAKEUP_MANTRA,
     },
+    voiceMastery: createDefaultVoiceMasteryState(),
   };
 }
 
@@ -175,7 +298,7 @@ export function loadPersistedState(): PersistedState {
     }
     return {
       version: parsed.version ?? 1,
-      goals: parsed.goals,
+      goals: ensureVoiceMasteryGoal(parsed.goals),
       logs: parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {},
       dailyNotes: sanitizeDailyNotes(parsed.dailyNotes),
       activeTimer: parsed.activeTimer ?? null,
@@ -183,8 +306,16 @@ export function loadPersistedState(): PersistedState {
       preferences: {
         theme: parsed.preferences?.theme === 'dark' ? 'dark' : 'light',
         defaultToneId: parsed.preferences?.defaultToneId ?? 'sunrise',
+        customToneName:
+          typeof parsed.preferences?.customToneName === 'string' &&
+          parsed.preferences.customToneName.trim().length > 0
+            ? parsed.preferences.customToneName.trim().slice(0, 120)
+            : undefined,
         vibrationEnabled: parsed.preferences?.vibrationEnabled ?? true,
+        wakeUpChallengeMode: sanitizeChallengeMode(parsed.preferences?.wakeUpChallengeMode),
+        wakeUpMantra: sanitizeMantra(parsed.preferences?.wakeUpMantra),
       },
+      voiceMastery: sanitizeVoiceMastery(parsed.voiceMastery),
     };
   } catch {
     return createInitialState();
@@ -208,7 +339,7 @@ export function validateImportedState(jsonText: string): PersistedState | null {
     }
     return {
       version: 1,
-      goals: parsed.goals,
+      goals: ensureVoiceMasteryGoal(parsed.goals),
       logs: parsed.logs ?? {},
       dailyNotes: sanitizeDailyNotes(parsed.dailyNotes),
       activeTimer: null,
@@ -216,8 +347,16 @@ export function validateImportedState(jsonText: string): PersistedState | null {
       preferences: {
         theme: parsed.preferences?.theme === 'dark' ? 'dark' : 'light',
         defaultToneId: parsed.preferences?.defaultToneId ?? 'sunrise',
+        customToneName:
+          typeof parsed.preferences?.customToneName === 'string' &&
+          parsed.preferences.customToneName.trim().length > 0
+            ? parsed.preferences.customToneName.trim().slice(0, 120)
+            : undefined,
         vibrationEnabled: parsed.preferences?.vibrationEnabled ?? true,
+        wakeUpChallengeMode: sanitizeChallengeMode(parsed.preferences?.wakeUpChallengeMode),
+        wakeUpMantra: sanitizeMantra(parsed.preferences?.wakeUpMantra),
       },
+      voiceMastery: sanitizeVoiceMastery(parsed.voiceMastery),
     };
   } catch {
     return null;

@@ -4,23 +4,37 @@ import {
   AlertTriangle,
   BatteryCharging,
   Bell,
+  Calculator,
   Check,
   CheckCircle2,
   Clock,
   Download,
+  Grid3X3,
+  Mic,
   Moon,
+  Music,
+  Play,
+  ShieldCheck,
+  Sparkles,
+  Square,
   Sun,
+  Trash2,
   Upload,
   Volume2,
   X,
 } from 'lucide-react';
 import { androidAlarms, AndroidAlarmPermissionStatus } from '../native/androidAlarms';
-import { AppPreferences, ToneId } from '../types';
+import { AppPreferences, ToneId, WakeUpChallengeMode } from '../types';
 import { audioEngine, TONE_OPTIONS } from '../utils/audio';
+import { DEFAULT_WAKEUP_MANTRA } from '../utils/wakeupChallenge';
 
 interface SettingsDrawerProps {
   preferences: AppPreferences;
   onUpdatePreferences: (patch: Partial<AppPreferences>) => void;
+  onPickCustomSound: (file?: File) => Promise<boolean>;
+  onRemoveCustomSound: () => Promise<void>;
+  onPreviewCustomSound: () => Promise<boolean>;
+  onStopCustomPreview: () => void;
   onTestAlarm: (toneId: ToneId, isWakeUpAlarm: boolean) => void;
   onExportBackup: () => string;
   onImportBackup: (raw: string) => boolean;
@@ -30,6 +44,10 @@ interface SettingsDrawerProps {
 export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   preferences,
   onUpdatePreferences,
+  onPickCustomSound,
+  onRemoveCustomSound,
+  onPreviewCustomSound,
+  onStopCustomPreview,
   onTestAlarm,
   onExportBackup,
   onImportBackup,
@@ -38,11 +56,17 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   const [permStatus, setPermStatus] = useState<AndroidAlarmPermissionStatus>({
     platform: androidAlarms.isNativeAndroid() ? 'android' : 'web',
     notifications: 'prompt',
+    microphone: 'prompt',
     exactAlarms: false,
     batteryOptimizationIgnored: false,
   });
   const [importError, setImportError] = useState<string | null>(null);
+  const [customAudioError, setCustomAudioError] = useState<string | null>(null);
+  const [isPickingAudio, setIsPickingAudio] = useState(false);
+  const [isPreviewingCustom, setIsPreviewingCustom] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const customAudioInputRef = useRef<HTMLInputElement | null>(null);
+  const previewTimerRef = useRef<number | null>(null);
 
   const refreshPermissions = async () => {
     const status = await androidAlarms.checkPermissions();
@@ -55,8 +79,12 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prevOverflow;
+      if (previewTimerRef.current !== null) {
+        window.clearTimeout(previewTimerRef.current);
+      }
+      onStopCustomPreview();
     };
-  }, []);
+  }, [onStopCustomPreview]);
 
   useEffect(() => {
     void refreshPermissions();
@@ -70,10 +98,85 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
     await refreshPermissions();
   };
 
+  const handleRequestMicrophone = async () => {
+    await androidAlarms.requestMicrophonePermission();
+    await refreshPermissions();
+  };
+
+  const stopPreviewUi = () => {
+    if (previewTimerRef.current !== null) {
+      window.clearTimeout(previewTimerRef.current);
+      previewTimerRef.current = null;
+    }
+    onStopCustomPreview();
+    setIsPreviewingCustom(false);
+  };
+
   const handleSelectTone = (toneId: ToneId) => {
+    stopPreviewUi();
     onUpdatePreferences({ defaultToneId: toneId });
     audioEngine.unlock();
-    audioEngine.playToneOnce(toneId, false);
+    if (toneId === 'custom') {
+      void handleToggleCustomPreview();
+    } else {
+      audioEngine.playToneOnce(toneId, false);
+    }
+  };
+
+  const handleTriggerPickAudio = async () => {
+    setCustomAudioError(null);
+    stopPreviewUi();
+    if (androidAlarms.isNativeAndroid()) {
+      setIsPickingAudio(true);
+      try {
+        await onPickCustomSound();
+      } finally {
+        setIsPickingAudio(false);
+      }
+    } else {
+      customAudioInputRef.current?.click();
+    }
+  };
+
+  const handleWebAudioFilePicked = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > 30 * 1024 * 1024) {
+      setCustomAudioError('Please choose an audio file smaller than 30 MB.');
+      return;
+    }
+    setCustomAudioError(null);
+    setIsPickingAudio(true);
+    try {
+      await onPickCustomSound(file);
+    } finally {
+      setIsPickingAudio(false);
+    }
+  };
+
+  const handleToggleCustomPreview = async () => {
+    if (isPreviewingCustom) {
+      stopPreviewUi();
+      return;
+    }
+    const ok = await onPreviewCustomSound();
+    if (!ok) {
+      setCustomAudioError('Could not play this audio file. Try picking another MP3/WAV file.');
+      return;
+    }
+    setCustomAudioError(null);
+    setIsPreviewingCustom(true);
+    previewTimerRef.current = window.setTimeout(() => {
+      previewTimerRef.current = null;
+      setIsPreviewingCustom(false);
+    }, 5000);
+  };
+
+  const handleRemoveCustom = async () => {
+    stopPreviewUi();
+    setCustomAudioError(null);
+    await onRemoveCustomSound();
   };
 
   const handleDownloadBackup = () => {
@@ -273,16 +376,301 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               </div>
             )}
 
-            {/* Default Alert Tone — Tactile In-Sheet List (no overflowing native select popup) */}
-            <div className="space-y-2">
+            {/* Anti-Sleep Wake-Up Challenge Selector */}
+            <div className="space-y-3 pt-1">
+              <div className="space-y-0.5">
+                <p className="text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC]">
+                  Wake-up Challenge (Anti-Sleep)
+                </p>
+                <p className="text-[11px] leading-relaxed text-[#6B655E] dark:text-[#A39D93]">
+                  Alarm keeps ringing with no snooze until you complete your chosen challenge.
+                </p>
+              </div>
+
+              <div className="space-y-2" role="radiogroup" aria-label="Wake-up alarm challenge mode">
+                {(
+                  [
+                    {
+                      id: 'mantra' as WakeUpChallengeMode,
+                      title: 'Speak Mantra / Manifestation',
+                      desc: 'Say your affirmation out loud until your words match',
+                      Icon: Sparkles,
+                    },
+                    {
+                      id: 'math' as WakeUpChallengeMode,
+                      title: 'Math Puzzle (3 Questions)',
+                      desc: 'Solve 3 quick arithmetic sums to silence the alarm',
+                      Icon: Calculator,
+                    },
+                    {
+                      id: 'tap-game' as WakeUpChallengeMode,
+                      title: '1–6 Tap Sequence Game',
+                      desc: 'Tap shuffled numbers 1 to 6 in order for 2 rounds',
+                      Icon: Grid3X3,
+                    },
+                    {
+                      id: 'none' as WakeUpChallengeMode,
+                      title: 'Standard 1-Tap Dismiss',
+                      desc: 'Regular dismiss & 5-minute snooze buttons',
+                      Icon: ShieldCheck,
+                    },
+                  ] as const
+                ).map(({ id, title, desc, Icon }) => {
+                  const selected = preferences.wakeUpChallengeMode === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => onUpdatePreferences({ wakeUpChallengeMode: id })}
+                      className={`w-full min-h-[54px] px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                        selected
+                          ? 'border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45]/8 dark:bg-[#4CA683]/15'
+                          : 'border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] hover:bg-[#F2EFE9] dark:hover:bg-[#252320]'
+                      }`}
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <Icon
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${
+                            selected
+                              ? 'text-[#1E5B45] dark:text-[#4CA683]'
+                              : 'text-[#6B655E] dark:text-[#A39D93]'
+                          }`}
+                        />
+                        <div className="min-w-0">
+                          <p
+                            className={`text-sm font-semibold leading-snug ${
+                              selected
+                                ? 'text-[#1E5B45] dark:text-[#4CA683]'
+                                : 'text-[#1C1917] dark:text-[#F4F1EC]'
+                            }`}
+                          >
+                            {title}
+                          </p>
+                          <p className="text-xs text-[#6B655E] dark:text-[#A39D93] leading-snug">
+                            {desc}
+                          </p>
+                        </div>
+                      </div>
+                      <span
+                        className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 border ${
+                          selected
+                            ? 'border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45] dark:bg-[#4CA683] text-white dark:text-[#0E1A15]'
+                            : 'border-[#E7E3DC] dark:border-[#2E2C28] bg-transparent'
+                        }`}
+                      >
+                        {selected && <Check className="w-3.5 h-3.5" strokeWidth={2.5} />}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Mantra / Manifestation Editor */}
+              {preferences.wakeUpChallengeMode === 'mantra' && (
+                <div className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3.5 space-y-3">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="settings-wakeup-mantra"
+                        className="block text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC]"
+                      >
+                        Your Morning Mantra / Manifestation
+                      </label>
+                      <span className="text-[11px] font-mono text-[#6B655E] dark:text-[#A39D93]">
+                        {preferences.wakeUpMantra.trim()
+                          ? preferences.wakeUpMantra.trim().split(/\s+/).length
+                          : 0}{' '}
+                        words
+                      </span>
+                    </div>
+                    <textarea
+                      id="settings-wakeup-mantra"
+                      rows={4}
+                      maxLength={4000}
+                      value={preferences.wakeUpMantra}
+                      onChange={(e) => onUpdatePreferences({ wakeUpMantra: e.target.value })}
+                      onBlur={() => {
+                        if (!preferences.wakeUpMantra.trim()) {
+                          onUpdatePreferences({ wakeUpMantra: DEFAULT_WAKEUP_MANTRA });
+                        }
+                      }}
+                      placeholder="Write a short mantra or a long multi-line manifestation (English, Hinglish, or Hindi) — it auto-scrolls like a teleprompter as you speak..."
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-sm leading-relaxed text-[#1C1917] dark:text-[#F4F1EC] placeholder:text-[#6B655E] focus:outline-none focus:border-[#1E5B45] dark:focus:border-[#4CA683] resize-y max-h-56 overflow-y-auto"
+                    />
+                    <p className="text-[11px] text-[#6B655E] dark:text-[#A39D93]">
+                      Supports long manifestations — auto-scrolls down smoothly while you read aloud.
+                    </p>
+                  </div>
+
+                  {isNative && (
+                    <div className="pt-2 border-t border-[#E7E3DC] dark:border-[#2E2C28] flex items-center justify-between gap-3">
+                      <div className="flex items-start gap-2 min-w-0 text-xs">
+                        {permStatus.microphone === 'granted' ? (
+                          <CheckCircle2 className="w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0 mt-0.5" />
+                        ) : (
+                          <Mic className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" />
+                        )}
+                        <div className="min-w-0">
+                          <p className="font-semibold text-[#1C1917] dark:text-[#F4F1EC]">
+                            Microphone ({permStatus.microphone === 'granted' ? 'Allowed' : 'Needed'})
+                          </p>
+                          <p className="text-[11px] text-[#6B655E] dark:text-[#A39D93]">
+                            Required so the lock-screen alarm can hear your spoken mantra.
+                          </p>
+                        </div>
+                      </div>
+                      {permStatus.microphone !== 'granted' && (
+                        <button
+                          type="button"
+                          onClick={() => void handleRequestMicrophone()}
+                          className="min-h-[44px] px-3 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                        >
+                          Allow Mic
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Default Alert Tone — Custom Phone Tune + Built-in Tactile List */}
+            <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
-                  Default alert tone
+                  Alarm sound &amp; phone tune
                 </p>
                 <span className="text-[11px] text-[#6B655E] dark:text-[#A39D93]">
                   Tap to preview
                 </span>
               </div>
+
+              {/* Hidden audio file picker for Web / PWA */}
+              <input
+                ref={customAudioInputRef}
+                type="file"
+                accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac"
+                onChange={(e) => void handleWebAudioFilePicked(e)}
+                className="sr-only"
+                aria-label="Pick custom alarm audio file"
+              />
+
+              {/* Custom Phone Tune Card */}
+              <div
+                className={`rounded-2xl border p-3.5 space-y-3 transition-colors ${
+                  preferences.defaultToneId === 'custom' && preferences.customToneName
+                    ? 'border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45]/8 dark:bg-[#4CA683]/15'
+                    : 'border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (preferences.customToneName) {
+                        handleSelectTone('custom');
+                      } else {
+                        void handleTriggerPickAudio();
+                      }
+                    }}
+                    className="flex-1 min-w-0 flex items-start gap-2.5 text-left cursor-pointer"
+                  >
+                    <Music
+                      className={`w-4 h-4 shrink-0 mt-0.5 ${
+                        preferences.defaultToneId === 'custom' && preferences.customToneName
+                          ? 'text-[#1E5B45] dark:text-[#4CA683]'
+                          : 'text-[#6B655E] dark:text-[#A39D93]'
+                      }`}
+                    />
+                    <div className="min-w-0">
+                      <p
+                        className={`text-sm font-semibold leading-snug ${
+                          preferences.defaultToneId === 'custom' && preferences.customToneName
+                            ? 'text-[#1E5B45] dark:text-[#4CA683]'
+                            : 'text-[#1C1917] dark:text-[#F4F1EC]'
+                        }`}
+                      >
+                        My Phone Tune
+                      </p>
+                      <p className="text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
+                        {preferences.customToneName
+                          ? preferences.customToneName
+                          : 'Pick any song, bhajan, or ringtone from your phone'}
+                      </p>
+                    </div>
+                  </button>
+
+                  {preferences.customToneName ? (
+                    <span
+                      className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 border ${
+                        preferences.defaultToneId === 'custom'
+                          ? 'border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45] dark:bg-[#4CA683] text-white dark:text-[#0E1A15]'
+                          : 'border-[#E7E3DC] dark:border-[#2E2C28] bg-transparent'
+                      }`}
+                    >
+                      {preferences.defaultToneId === 'custom' && (
+                        <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+                      )}
+                    </span>
+                  ) : null}
+                </div>
+
+                {customAudioError && (
+                  <p className="text-xs text-red-700 dark:text-red-400">{customAudioError}</p>
+                )}
+
+                {preferences.customToneName ? (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void handleToggleCustomPreview()}
+                      className="flex-1 min-h-[42px] px-2.5 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      {isPreviewingCustom ? (
+                        <>
+                          <Square className="w-3.5 h-3.5 shrink-0" />
+                          <span>Stop</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play className="w-3.5 h-3.5 shrink-0" />
+                          <span>Preview</span>
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isPickingAudio}
+                      onClick={() => void handleTriggerPickAudio()}
+                      className="flex-1 min-h-[42px] px-2.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer"
+                    >
+                      {isPickingAudio ? 'Opening...' : 'Change Tune'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleRemoveCustom()}
+                      className="min-h-[42px] min-w-[42px] rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#6B655E] dark:text-[#A39D93] hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center cursor-pointer"
+                      aria-label="Remove custom tune"
+                      title="Remove custom tune"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={isPickingAudio}
+                    onClick={() => void handleTriggerPickAudio()}
+                    className="w-full min-h-[44px] px-3 rounded-xl border border-[#1E5B45]/40 dark:border-[#4CA683]/50 bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1E5B45] dark:text-[#4CA683] text-xs font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#1E5B45]/8 dark:hover:bg-[#4CA683]/15 transition-colors cursor-pointer"
+                  >
+                    <Music className="w-4 h-4 shrink-0" />
+                    <span>{isPickingAudio ? 'Opening phone files...' : 'Pick Tune from Phone'}</span>
+                  </button>
+                )}
+              </div>
+
               <div className="space-y-2" role="radiogroup" aria-label="Default alert tone">
                 {TONE_OPTIONS.map((tone) => {
                   const selected = preferences.defaultToneId === tone.id;

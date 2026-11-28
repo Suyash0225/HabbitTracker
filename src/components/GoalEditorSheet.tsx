@@ -14,6 +14,7 @@ import { todayKey, WEEKDAY_SHORT } from '../utils/date';
 interface GoalEditorSheetProps {
   existingGoal?: Goal | null;
   defaultToneId: ToneId;
+  customToneName?: string;
   onSave: (
     data: Omit<Goal, 'id' | 'createdDate' | 'scheduleHistory' | 'status'>,
     existingId?: string
@@ -26,6 +27,7 @@ const CATEGORIES: GoalCategory[] = ['Morning Routine', 'Study', 'Exercise', 'Cus
 export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
   existingGoal,
   defaultToneId,
+  customToneName,
   onSave,
   onClose,
 }) => {
@@ -641,6 +643,9 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
                       onChange={(e) => setToneId(e.target.value as ToneId)}
                       className="flex-1 min-w-0 min-h-[48px] rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] px-3 text-base text-[#1C1917] dark:text-[#F4F1EC]"
                     >
+                      {customToneName && (
+                        <option value="custom">My Phone Tune — {customToneName}</option>
+                      )}
                       {TONE_OPTIONS.map((t) => (
                         <option key={t.id} value={t.id}>
                           {t.name} — {t.description}
