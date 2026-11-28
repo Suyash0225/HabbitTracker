@@ -42,10 +42,11 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({ goals, logs }) =
   }, [monthCursor.month, monthCursor.year, viewMode, weekStart]);
 
   const currentWeekStart = useMemo(() => getStartOfWeekMonday(today), [today]);
-  const currentWeekDates = useMemo(() => getWeekDates(currentWeekStart), [currentWeekStart]);
-  const currentWeekAnalytics = useMemo(
-    () => computePeriodAnalytics(goals, logs, currentWeekDates, today),
-    [goals, logs, currentWeekDates, today]
+  const isCurrentSelectedWeek = weekStart >= currentWeekStart;
+  const selectedWeekDates = useMemo(() => getWeekDates(weekStart), [weekStart]);
+  const selectedWeekAnalytics = useMemo(
+    () => computePeriodAnalytics(goals, logs, selectedWeekDates, today),
+    [goals, logs, selectedWeekDates, today]
   );
 
   const analytics = useMemo(
@@ -54,6 +55,11 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({ goals, logs }) =
   );
 
   const streak = useMemo(() => computeCurrentStreak(goals, logs, today), [goals, logs, today]);
+  const selectedWeekStreak = useMemo(() => {
+    if (isCurrentSelectedWeek) return streak;
+    const weekEnd = addDays(weekStart, 6);
+    return computeCurrentStreak(goals, logs, weekEnd < today ? weekEnd : today);
+  }, [goals, isCurrentSelectedWeek, logs, streak, today, weekStart]);
 
   const periodLabel =
     viewMode === 'week'
@@ -62,7 +68,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({ goals, logs }) =
 
   const isCurrentPeriod =
     viewMode === 'week'
-      ? weekStart >= getStartOfWeekMonday(today)
+      ? weekStart >= currentWeekStart
       : monthCursor.year > todayDate.getFullYear() ||
         (monthCursor.year === todayDate.getFullYear() &&
           monthCursor.month >= todayDate.getMonth());
@@ -143,96 +149,6 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({ goals, logs }) =
         </div>
       </div>
 
-      {/* Current Week Summary Cards */}
-      <section aria-label="Current week summary" className="space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-0.5">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B655E] dark:text-[#A39D93]">
-            This week summary
-          </h2>
-          <span className="text-xs font-mono tabular-nums text-[#6B655E] dark:text-[#A39D93]">
-            {formatWeekRange(currentWeekStart)}
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-          {/* Card 1: Consistency Score */}
-          <article className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between min-w-0">
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
-                <CheckCircle2 className="w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" />
-                <span className="truncate">Consistency Score</span>
-              </div>
-              <p className="mt-1 sm:hidden text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
-                {currentWeekAnalytics.consistencyPct === null
-                  ? 'No tasks due yet'
-                  : `${currentWeekAnalytics.ratingOutOf10!.toFixed(1)}/10 · ${currentWeekAnalytics.completedTotal}/${currentWeekAnalytics.dueTotal} tasks`}
-              </p>
-            </div>
-            <div className="text-right sm:text-left shrink-0 sm:w-full">
-              <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#1E5B45] dark:text-[#4CA683] leading-none">
-                {currentWeekAnalytics.consistencyPct === null
-                  ? '—'
-                  : `${Math.round(currentWeekAnalytics.consistencyPct)}%`}
-              </p>
-              <p className="hidden sm:block mt-2 text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
-                {currentWeekAnalytics.consistencyPct === null
-                  ? 'No tasks due yet'
-                  : `${currentWeekAnalytics.ratingOutOf10!.toFixed(1)}/10 · ${currentWeekAnalytics.completedTotal}/${currentWeekAnalytics.dueTotal} tasks`}
-              </p>
-            </div>
-          </article>
-
-          {/* Card 2: Total Time Focused */}
-          <article className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between min-w-0">
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
-                <Clock className="w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" />
-                <span className="truncate">Total Time Focused</span>
-              </div>
-              <p className="mt-1 sm:hidden text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
-                {currentWeekAnalytics.studySeconds > 0 || currentWeekAnalytics.exerciseSeconds > 0
-                  ? `Study ${formatDurationShort(currentWeekAnalytics.studySeconds)} · Exercise ${formatDurationShort(currentWeekAnalytics.exerciseSeconds)}`
-                  : 'Logged focus this week'}
-              </p>
-            </div>
-            <div className="text-right sm:text-left shrink-0 sm:w-full">
-              <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F1EC] leading-none">
-                {formatDurationShort(currentWeekAnalytics.totalFocusedSeconds)}
-              </p>
-              <p className="hidden sm:block mt-2 text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
-                {currentWeekAnalytics.studySeconds > 0 || currentWeekAnalytics.exerciseSeconds > 0
-                  ? `Study ${formatDurationShort(currentWeekAnalytics.studySeconds)} · Exercise ${formatDurationShort(currentWeekAnalytics.exerciseSeconds)}`
-                  : 'Logged focus this week'}
-              </p>
-            </div>
-          </article>
-
-          {/* Card 3: Current Streak */}
-          <article className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between min-w-0">
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
-                <Flame className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0" />
-                <span className="truncate">Current Streak</span>
-              </div>
-              <p className="mt-1 sm:hidden text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
-                Consecutive scheduled days
-              </p>
-            </div>
-            <div className="text-right sm:text-left shrink-0 sm:w-full">
-              <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F1EC] leading-none inline-flex items-baseline gap-1.5">
-                <span>{streak}</span>
-                <span className="text-sm font-sans font-medium text-[#6B655E] dark:text-[#A39D93]">
-                  {streak === 1 ? 'day' : 'days'}
-                </span>
-              </p>
-              <p className="hidden sm:block mt-2 text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
-                Consecutive scheduled days
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
       {/* Period Navigator */}
       <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] px-2 py-1.5">
         <button
@@ -256,6 +172,100 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({ goals, logs }) =
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>
+
+      {/* Selected Week Summary Cards */}
+      <section aria-label="Selected week summary" className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-0.5">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B655E] dark:text-[#A39D93]">
+            {isCurrentSelectedWeek ? 'This week summary' : 'Selected week summary'}
+          </h2>
+          <span className="text-xs font-mono tabular-nums text-[#6B655E] dark:text-[#A39D93]">
+            {formatWeekRange(weekStart)}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          {/* Card 1: Consistency Score */}
+          <article className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between min-w-0">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
+                <CheckCircle2 className="w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" />
+                <span className="truncate">Consistency Score</span>
+              </div>
+              <p className="mt-1 sm:hidden text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
+                {selectedWeekAnalytics.consistencyPct === null
+                  ? 'No tasks due yet'
+                  : `${selectedWeekAnalytics.ratingOutOf10!.toFixed(1)}/10 · ${selectedWeekAnalytics.completedTotal}/${selectedWeekAnalytics.dueTotal} tasks`}
+              </p>
+            </div>
+            <div className="text-right sm:text-left shrink-0 sm:w-full">
+              <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#1E5B45] dark:text-[#4CA683] leading-none">
+                {selectedWeekAnalytics.consistencyPct === null
+                  ? '—'
+                  : `${Math.round(selectedWeekAnalytics.consistencyPct)}%`}
+              </p>
+              <p className="hidden sm:block mt-2 text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
+                {selectedWeekAnalytics.consistencyPct === null
+                  ? 'No tasks due yet'
+                  : `${selectedWeekAnalytics.ratingOutOf10!.toFixed(1)}/10 · ${selectedWeekAnalytics.completedTotal}/${selectedWeekAnalytics.dueTotal} tasks`}
+              </p>
+            </div>
+          </article>
+
+          {/* Card 2: Total Time Focused */}
+          <article className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between min-w-0">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
+                <Clock className="w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" />
+                <span className="truncate">Total Time Focused</span>
+              </div>
+              <p className="mt-1 sm:hidden text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
+                {selectedWeekAnalytics.studySeconds > 0 || selectedWeekAnalytics.exerciseSeconds > 0
+                  ? `Study ${formatDurationShort(selectedWeekAnalytics.studySeconds)} · Exercise ${formatDurationShort(selectedWeekAnalytics.exerciseSeconds)}`
+                  : isCurrentSelectedWeek
+                    ? 'Logged focus this week'
+                    : 'Logged focus that week'}
+              </p>
+            </div>
+            <div className="text-right sm:text-left shrink-0 sm:w-full">
+              <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F1EC] leading-none">
+                {formatDurationShort(selectedWeekAnalytics.totalFocusedSeconds)}
+              </p>
+              <p className="hidden sm:block mt-2 text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
+                {selectedWeekAnalytics.studySeconds > 0 || selectedWeekAnalytics.exerciseSeconds > 0
+                  ? `Study ${formatDurationShort(selectedWeekAnalytics.studySeconds)} · Exercise ${formatDurationShort(selectedWeekAnalytics.exerciseSeconds)}`
+                  : isCurrentSelectedWeek
+                    ? 'Logged focus this week'
+                    : 'Logged focus that week'}
+              </p>
+            </div>
+          </article>
+
+          {/* Card 3: Current Streak */}
+          <article className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between min-w-0">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
+                <Flame className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0" />
+                <span className="truncate">Current Streak</span>
+              </div>
+              <p className="mt-1 sm:hidden text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
+                {isCurrentSelectedWeek ? 'Consecutive scheduled days' : 'Streak at end of week'}
+              </p>
+            </div>
+            <div className="text-right sm:text-left shrink-0 sm:w-full">
+              <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F1EC] leading-none inline-flex items-baseline gap-1.5">
+                <span>{selectedWeekStreak}</span>
+                <span className="text-sm font-sans font-medium text-[#6B655E] dark:text-[#A39D93]">
+                  {selectedWeekStreak === 1 ? 'day' : 'days'}
+                </span>
+              </p>
+              <p className="hidden sm:block mt-2 text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
+                {isCurrentSelectedWeek ? 'Consecutive scheduled days' : 'Streak at end of week'}
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
 
       {/* Two-Column Analytics Grid on Desktop */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

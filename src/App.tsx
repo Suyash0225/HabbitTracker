@@ -119,9 +119,9 @@ export default function App() {
     <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#121110] text-[#1C1917] dark:text-[#F4F1EC] transition-colors">
       <OfflineIndicator />
 
-      {/* Top Navigation Bar — Desktop 3-Zone Contract / Mobile Compact 48px Bar */}
-      <header className="sticky top-0 z-30 h-12 lg:h-16 border-b border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5]/95 dark:bg-[#121110]/95 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8">
+      {/* Top Navigation Bar — Desktop 3-Zone Contract / Mobile Compact 48px Bar + Status Bar Safe Area */}
+      <header className="sticky top-0 z-30 pt-safe-top border-b border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5]/95 dark:bg-[#121110]/95 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto h-12 lg:h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Single-element Brand Wordmark */}
           <button
             type="button"
@@ -218,11 +218,11 @@ export default function App() {
         className={`max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3 sm:pt-4 lg:pt-6 ${
           state.activeTimer
             ? screen === 'today'
-              ? 'pb-[calc(232px+env(safe-area-inset-bottom,0px))] lg:pb-24'
-              : 'pb-[calc(172px+env(safe-area-inset-bottom,0px))] lg:pb-24'
+              ? 'pb-[calc(232px+var(--safe-bottom))] lg:pb-24'
+              : 'pb-[calc(172px+var(--safe-bottom))] lg:pb-24'
             : screen === 'today'
-              ? 'pb-[calc(156px+env(safe-area-inset-bottom,0px))] lg:pb-14'
-              : 'pb-[calc(96px+env(safe-area-inset-bottom,0px))] lg:pb-14'
+              ? 'pb-[calc(156px+var(--safe-bottom))] lg:pb-14'
+              : 'pb-[calc(96px+var(--safe-bottom))] lg:pb-14'
         }`}
       >
         {screen === 'today' && (
@@ -271,8 +271,8 @@ export default function App() {
           onClick={openNewGoal}
           style={{
             bottom: state.activeTimer
-              ? 'calc(146px + env(safe-area-inset-bottom, 0px))'
-              : 'calc(74px + env(safe-area-inset-bottom, 0px))',
+              ? 'calc(146px + var(--safe-bottom))'
+              : 'calc(74px + var(--safe-bottom))',
           }}
           className="fixed right-3.5 sm:right-4 z-30 lg:hidden min-h-[48px] px-4 rounded-2xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] shadow-lg shadow-black/20 inline-flex items-center justify-center gap-2 text-sm font-semibold active:scale-95 transition-transform whitespace-nowrap cursor-pointer"
           aria-label="Add Goal"
@@ -447,8 +447,8 @@ export default function App() {
           aria-live="polite"
           style={{
             bottom: state.activeTimer
-              ? 'calc(144px + env(safe-area-inset-bottom, 0px))'
-              : 'calc(76px + env(safe-area-inset-bottom, 0px))',
+              ? 'calc(144px + var(--safe-bottom))'
+              : 'calc(76px + var(--safe-bottom))',
           }}
           className="fixed left-1/2 -translate-x-1/2 lg:bottom-6 z-40 max-w-[92vw] rounded-2xl bg-[#1C1917] dark:bg-[#F4F1EC] text-[#FAF8F5] dark:text-[#121110] px-4 py-2 shadow-lg flex items-center gap-3 text-sm"
         >

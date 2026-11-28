@@ -94,7 +94,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
       aria-labelledby="settings-drawer-title"
       className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs"
     >
-      <div className="w-full max-w-md h-full overflow-y-auto bg-[#FFFFFF] dark:bg-[#1C1B19] border-l border-[#E7E3DC] dark:border-[#2E2C28] p-5 sm:p-6 pb-safe-sheet shadow-2xl space-y-6">
+      <div className="w-full max-w-md h-full overflow-y-auto bg-[#FFFFFF] dark:bg-[#1C1B19] border-l border-[#E7E3DC] dark:border-[#2E2C28] px-5 sm:px-6 pt-safe-sheet pb-safe-sheet shadow-2xl space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#E7E3DC] dark:border-[#2E2C28]">
           <h2

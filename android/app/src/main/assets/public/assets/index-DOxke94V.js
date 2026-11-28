@@ -12762,25 +12762,28 @@ var GoalEditorSheet = ({ existingGoal, defaultToneId, onSave, onClose }) => {
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "w-full h-full sm:h-auto sm:max-h-[90dvh] sm:max-w-lg flex flex-col bg-[#FFFFFF] dark:bg-[#1C1B19] sm:rounded-3xl sm:border sm:border-[#E7E3DC] sm:dark:border-[#2E2C28] sm:shadow-xl overflow-hidden",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "shrink-0 px-4 sm:px-6 min-h-[56px] py-2 border-b border-[#E7E3DC] dark:border-[#2E2C28] flex flex-col justify-center",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							id: "goal-editor-title",
-							className: "text-lg font-bold font-display text-[#1C1917] dark:text-[#F4F1EC] truncate",
-							children: existingGoal ? "Edit Goal" : "New Goal"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: onClose,
-							className: "min-h-[48px] min-w-[48px] -mr-2 flex items-center justify-center rounded-xl text-[#6B655E] dark:text-[#A39D93] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer shrink-0",
-							"aria-label": "Close goal editor",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-5 h-5" })
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "shrink-0 pt-safe-top sm:pt-0 border-b border-[#E7E3DC] dark:border-[#2E2C28]",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "px-4 sm:px-6 min-h-[56px] py-2 flex flex-col justify-center",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								id: "goal-editor-title",
+								className: "text-lg font-bold font-display text-[#1C1917] dark:text-[#F4F1EC] truncate",
+								children: existingGoal ? "Edit Goal" : "New Goal"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onClose,
+								className: "min-h-[48px] min-w-[48px] -mr-2 flex items-center justify-center rounded-xl text-[#6B655E] dark:text-[#A39D93] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer shrink-0",
+								"aria-label": "Close goal editor",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-5 h-5" })
+							})]
+						}), existingGoal && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-[#6B655E] dark:text-[#A39D93] pb-1",
+							children: "Changes apply from today forward. Past records stay intact."
 						})]
-					}), existingGoal && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-[#6B655E] dark:text-[#A39D93] pb-1",
-						children: "Changes apply from today forward. Past records stay intact."
-					})]
+					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 					ref: formScrollRef,
@@ -13497,7 +13500,7 @@ var OfflineIndicator = () => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		role: "status",
 		"aria-live": "polite",
-		className: "fixed top-14 left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-2 rounded-xl border border-[#B45309]/30 bg-[#FEF3C7] dark:bg-[#2C2113] px-3.5 py-2 text-xs font-medium text-[#92400E] dark:text-[#FCD34D] shadow-sm whitespace-nowrap",
+		className: "fixed top-[calc(3.5rem+var(--safe-top))] left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-2 rounded-xl border border-[#B45309]/30 bg-[#FEF3C7] dark:bg-[#2C2113] px-3.5 py-2 text-xs font-medium text-[#92400E] dark:text-[#FCD34D] shadow-sm whitespace-nowrap",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WifiOff, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Offline mode — all changes save on this device" })]
 	});
 };
@@ -13768,11 +13771,12 @@ var ProgressScreen = ({ goals, logs }) => {
 		weekStart
 	]);
 	const currentWeekStart = (0, import_react.useMemo)(() => getStartOfWeekMonday(today), [today]);
-	const currentWeekDates = (0, import_react.useMemo)(() => getWeekDates(currentWeekStart), [currentWeekStart]);
-	const currentWeekAnalytics = (0, import_react.useMemo)(() => computePeriodAnalytics(goals, logs, currentWeekDates, today), [
+	const isCurrentSelectedWeek = weekStart >= currentWeekStart;
+	const selectedWeekDates = (0, import_react.useMemo)(() => getWeekDates(weekStart), [weekStart]);
+	const selectedWeekAnalytics = (0, import_react.useMemo)(() => computePeriodAnalytics(goals, logs, selectedWeekDates, today), [
 		goals,
 		logs,
-		currentWeekDates,
+		selectedWeekDates,
 		today
 	]);
 	const analytics = (0, import_react.useMemo)(() => computePeriodAnalytics(goals, logs, dateKeys, today), [
@@ -13786,8 +13790,20 @@ var ProgressScreen = ({ goals, logs }) => {
 		logs,
 		today
 	]);
+	const selectedWeekStreak = (0, import_react.useMemo)(() => {
+		if (isCurrentSelectedWeek) return streak;
+		const weekEnd = addDays(weekStart, 6);
+		return computeCurrentStreak(goals, logs, weekEnd < today ? weekEnd : today);
+	}, [
+		goals,
+		isCurrentSelectedWeek,
+		logs,
+		streak,
+		today,
+		weekStart
+	]);
 	const periodLabel = viewMode === "week" ? formatWeekRange(weekStart) : formatMonthLabel(monthCursor.year, monthCursor.month);
-	const isCurrentPeriod = viewMode === "week" ? weekStart >= getStartOfWeekMonday(today) : monthCursor.year > todayDate.getFullYear() || monthCursor.year === todayDate.getFullYear() && monthCursor.month >= todayDate.getMonth();
+	const isCurrentPeriod = viewMode === "week" ? weekStart >= currentWeekStart : monthCursor.year > todayDate.getFullYear() || monthCursor.year === todayDate.getFullYear() && monthCursor.month >= todayDate.getMonth();
 	const handlePrevPeriod = () => {
 		setSelectedDayKey(null);
 		if (viewMode === "week") setWeekStart((prev) => addDays(prev, -7));
@@ -13844,102 +13860,6 @@ var ProgressScreen = ({ goals, logs }) => {
 					})]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				"aria-label": "Current week summary",
-				className: "space-y-2.5",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-0.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						className: "text-xs font-semibold uppercase tracking-wider text-[#6B655E] dark:text-[#A39D93]",
-						children: "This week summary"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-xs font-mono tabular-nums text-[#6B655E] dark:text-[#A39D93]",
-						children: formatWeekRange(currentWeekStart)
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
-							className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "truncate",
-										children: "Consistency Score"
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-1 sm:hidden text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
-									children: currentWeekAnalytics.consistencyPct === null ? "No tasks due yet" : `${currentWeekAnalytics.ratingOutOf10.toFixed(1)}/10 · ${currentWeekAnalytics.completedTotal}/${currentWeekAnalytics.dueTotal} tasks`
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-right sm:text-left shrink-0 sm:w-full",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#1E5B45] dark:text-[#4CA683] leading-none",
-									children: currentWeekAnalytics.consistencyPct === null ? "—" : `${Math.round(currentWeekAnalytics.consistencyPct)}%`
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "hidden sm:block mt-2 text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
-									children: currentWeekAnalytics.consistencyPct === null ? "No tasks due yet" : `${currentWeekAnalytics.ratingOutOf10.toFixed(1)}/10 · ${currentWeekAnalytics.completedTotal}/${currentWeekAnalytics.dueTotal} tasks`
-								})]
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
-							className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "truncate",
-										children: "Total Time Focused"
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-1 sm:hidden text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
-									children: currentWeekAnalytics.studySeconds > 0 || currentWeekAnalytics.exerciseSeconds > 0 ? `Study ${formatDurationShort(currentWeekAnalytics.studySeconds)} · Exercise ${formatDurationShort(currentWeekAnalytics.exerciseSeconds)}` : "Logged focus this week"
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-right sm:text-left shrink-0 sm:w-full",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F1EC] leading-none",
-									children: formatDurationShort(currentWeekAnalytics.totalFocusedSeconds)
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "hidden sm:block mt-2 text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
-									children: currentWeekAnalytics.studySeconds > 0 || currentWeekAnalytics.exerciseSeconds > 0 ? `Study ${formatDurationShort(currentWeekAnalytics.studySeconds)} · Exercise ${formatDurationShort(currentWeekAnalytics.exerciseSeconds)}` : "Logged focus this week"
-								})]
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
-							className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flame, { className: "w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "truncate",
-										children: "Current Streak"
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-1 sm:hidden text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
-									children: "Consecutive scheduled days"
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-right sm:text-left shrink-0 sm:w-full",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F1EC] leading-none inline-flex items-baseline gap-1.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: streak }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-sm font-sans font-medium text-[#6B655E] dark:text-[#A39D93]",
-										children: streak === 1 ? "day" : "days"
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "hidden sm:block mt-2 text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
-									children: "Consecutive scheduled days"
-								})]
-							})]
-						})
-					]
-				})]
-			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center justify-between gap-2 rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] px-2 py-1.5",
 				children: [
@@ -13963,6 +13883,102 @@ var ProgressScreen = ({ goals, logs }) => {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-5 h-5" })
 					})
 				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				"aria-label": "Selected week summary",
+				className: "space-y-2.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-0.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						className: "text-xs font-semibold uppercase tracking-wider text-[#6B655E] dark:text-[#A39D93]",
+						children: isCurrentSelectedWeek ? "This week summary" : "Selected week summary"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-xs font-mono tabular-nums text-[#6B655E] dark:text-[#A39D93]",
+						children: formatWeekRange(weekStart)
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+							className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "truncate",
+										children: "Consistency Score"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1 sm:hidden text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
+									children: selectedWeekAnalytics.consistencyPct === null ? "No tasks due yet" : `${selectedWeekAnalytics.ratingOutOf10.toFixed(1)}/10 · ${selectedWeekAnalytics.completedTotal}/${selectedWeekAnalytics.dueTotal} tasks`
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-right sm:text-left shrink-0 sm:w-full",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#1E5B45] dark:text-[#4CA683] leading-none",
+									children: selectedWeekAnalytics.consistencyPct === null ? "—" : `${Math.round(selectedWeekAnalytics.consistencyPct)}%`
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "hidden sm:block mt-2 text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
+									children: selectedWeekAnalytics.consistencyPct === null ? "No tasks due yet" : `${selectedWeekAnalytics.ratingOutOf10.toFixed(1)}/10 · ${selectedWeekAnalytics.completedTotal}/${selectedWeekAnalytics.dueTotal} tasks`
+								})]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+							className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "truncate",
+										children: "Total Time Focused"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1 sm:hidden text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
+									children: selectedWeekAnalytics.studySeconds > 0 || selectedWeekAnalytics.exerciseSeconds > 0 ? `Study ${formatDurationShort(selectedWeekAnalytics.studySeconds)} · Exercise ${formatDurationShort(selectedWeekAnalytics.exerciseSeconds)}` : isCurrentSelectedWeek ? "Logged focus this week" : "Logged focus that week"
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-right sm:text-left shrink-0 sm:w-full",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F1EC] leading-none",
+									children: formatDurationShort(selectedWeekAnalytics.totalFocusedSeconds)
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "hidden sm:block mt-2 text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
+									children: selectedWeekAnalytics.studySeconds > 0 || selectedWeekAnalytics.exerciseSeconds > 0 ? `Study ${formatDurationShort(selectedWeekAnalytics.studySeconds)} · Exercise ${formatDurationShort(selectedWeekAnalytics.exerciseSeconds)}` : isCurrentSelectedWeek ? "Logged focus this week" : "Logged focus that week"
+								})]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+							className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flame, { className: "w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "truncate",
+										children: "Current Streak"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1 sm:hidden text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
+									children: isCurrentSelectedWeek ? "Consecutive scheduled days" : "Streak at end of week"
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-right sm:text-left shrink-0 sm:w-full",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F1EC] leading-none inline-flex items-baseline gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: selectedWeekStreak }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-sm font-sans font-medium text-[#6B655E] dark:text-[#A39D93]",
+										children: selectedWeekStreak === 1 ? "day" : "days"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "hidden sm:block mt-2 text-xs text-[#6B655E] dark:text-[#A39D93] truncate",
+									children: isCurrentSelectedWeek ? "Consecutive scheduled days" : "Streak at end of week"
+								})]
+							})]
+						})
+					]
+				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
@@ -15000,7 +15016,7 @@ var SettingsDrawer = ({ preferences, onUpdatePreferences, onTestAlarm, onExportB
 		"aria-labelledby": "settings-drawer-title",
 		className: "fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-md h-full overflow-y-auto bg-[#FFFFFF] dark:bg-[#1C1B19] border-l border-[#E7E3DC] dark:border-[#2E2C28] p-5 sm:p-6 pb-safe-sheet shadow-2xl space-y-6",
+			className: "w-full max-w-md h-full overflow-y-auto bg-[#FFFFFF] dark:bg-[#1C1B19] border-l border-[#E7E3DC] dark:border-[#2E2C28] px-5 sm:px-6 pt-safe-sheet pb-safe-sheet shadow-2xl space-y-6",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between gap-4 pb-4 border-b border-[#E7E3DC] dark:border-[#2E2C28]",
@@ -15574,9 +15590,11 @@ function useAppStore() {
 		savePersistedState(state);
 	}, [state]);
 	(0, import_react.useEffect)(() => {
+		const isDark = state.preferences.theme === "dark";
 		const root = document.documentElement;
-		if (state.preferences.theme === "dark") root.classList.add("dark");
+		if (isDark) root.classList.add("dark");
 		else root.classList.remove("dark");
+		if (Capacitor.isNativePlatform()) Capacitor.Plugins?.SystemBars?.setStyle?.({ style: isDark ? "DARK" : "LIGHT" }).catch(() => {});
 	}, [state.preferences.theme]);
 	(0, import_react.useEffect)(() => {
 		androidAlarms.syncGoalReminders(state.goals);
@@ -16355,7 +16373,7 @@ var ActiveTimerBar = ({ timer, goal, nowMs, onOpen, onTogglePause, onFinish }) =
 	const displaySec = timer.mode === "countdown" ? Math.max(0, timer.targetSeconds - elapsed) : elapsed;
 	const topic = goal.topics.find((t) => t.id === timer.topicId);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		style: { bottom: "calc(68px + env(safe-area-inset-bottom, 0px))" },
+		style: { bottom: "calc(68px + var(--safe-bottom))" },
 		className: "fixed lg:bottom-5 left-3 right-3 lg:left-auto lg:right-6 lg:w-[400px] z-30 rounded-2xl border border-[#1E5B45]/30 dark:border-[#4CA683]/35 bg-[#FFFFFF]/95 dark:bg-[#1C1B19]/95 backdrop-blur-md shadow-lg px-3 py-2 flex items-center justify-between gap-2",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 			type: "button",
@@ -17234,7 +17252,7 @@ var WakeUpAlarmOverlay = ({ alarm, onDismiss, onSnooze }) => {
 		role: "alertdialog",
 		"aria-modal": "true",
 		"aria-labelledby": "alarm-dialog-title",
-		className: "fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#121110] text-[#F4F1EC] px-6 py-12",
+		className: "fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#121110] text-[#F4F1EC] px-6 pt-[max(3rem,calc(var(--safe-top)+1.5rem))] pb-[max(3rem,calc(var(--safe-bottom)+1.5rem))]",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "text-center mt-4",
@@ -17351,9 +17369,9 @@ function App() {
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OfflineIndicator, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
-				className: "sticky top-0 z-30 h-12 lg:h-16 border-b border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5]/95 dark:bg-[#121110]/95 backdrop-blur-md",
+				className: "sticky top-0 z-30 pt-safe-top border-b border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5]/95 dark:bg-[#121110]/95 backdrop-blur-md",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8",
+					className: "max-w-6xl mx-auto h-12 lg:h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
@@ -17424,7 +17442,7 @@ function App() {
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-				className: `max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3 sm:pt-4 lg:pt-6 ${state.activeTimer ? screen === "today" ? "pb-[calc(232px+env(safe-area-inset-bottom,0px))] lg:pb-24" : "pb-[calc(172px+env(safe-area-inset-bottom,0px))] lg:pb-24" : screen === "today" ? "pb-[calc(156px+env(safe-area-inset-bottom,0px))] lg:pb-14" : "pb-[calc(96px+env(safe-area-inset-bottom,0px))] lg:pb-14"}`,
+				className: `max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3 sm:pt-4 lg:pt-6 ${state.activeTimer ? screen === "today" ? "pb-[calc(232px+var(--safe-bottom))] lg:pb-24" : "pb-[calc(172px+var(--safe-bottom))] lg:pb-24" : screen === "today" ? "pb-[calc(156px+var(--safe-bottom))] lg:pb-14" : "pb-[calc(96px+var(--safe-bottom))] lg:pb-14"}`,
 				children: [
 					screen === "today" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TodayScreen, {
 						goals: state.goals,
@@ -17465,7 +17483,7 @@ function App() {
 			screen === "today" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: openNewGoal,
-				style: { bottom: state.activeTimer ? "calc(146px + env(safe-area-inset-bottom, 0px))" : "calc(74px + env(safe-area-inset-bottom, 0px))" },
+				style: { bottom: state.activeTimer ? "calc(146px + var(--safe-bottom))" : "calc(74px + var(--safe-bottom))" },
 				className: "fixed right-3.5 sm:right-4 z-30 lg:hidden min-h-[48px] px-4 rounded-2xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] shadow-lg shadow-black/20 inline-flex items-center justify-center gap-2 text-sm font-semibold active:scale-95 transition-transform whitespace-nowrap cursor-pointer",
 				"aria-label": "Add Goal",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-5 h-5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Add Goal" })]
@@ -17620,7 +17638,7 @@ function App() {
 			toast && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				role: "status",
 				"aria-live": "polite",
-				style: { bottom: state.activeTimer ? "calc(144px + env(safe-area-inset-bottom, 0px))" : "calc(76px + env(safe-area-inset-bottom, 0px))" },
+				style: { bottom: state.activeTimer ? "calc(144px + var(--safe-bottom))" : "calc(76px + var(--safe-bottom))" },
 				className: "fixed left-1/2 -translate-x-1/2 lg:bottom-6 z-40 max-w-[92vw] rounded-2xl bg-[#1C1917] dark:bg-[#F4F1EC] text-[#FAF8F5] dark:text-[#121110] px-4 py-2 shadow-lg flex items-center gap-3 text-sm",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {

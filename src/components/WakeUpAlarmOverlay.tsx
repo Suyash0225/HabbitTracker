@@ -19,7 +19,7 @@ export const WakeUpAlarmOverlay: React.FC<WakeUpAlarmOverlayProps> = ({
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="alarm-dialog-title"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#121110] text-[#F4F1EC] px-6 py-12"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#121110] text-[#F4F1EC] px-6 pt-[max(3rem,calc(var(--safe-top)+1.5rem))] pb-[max(3rem,calc(var(--safe-bottom)+1.5rem))]"
     >
       <div className="text-center mt-4">
         <p className="text-sm font-medium text-[#A39D93]">{alarm.subtitle}</p>

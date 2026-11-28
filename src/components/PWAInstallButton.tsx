@@ -90,7 +90,7 @@ export const OfflineIndicator: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className="fixed top-14 left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-2 rounded-xl border border-[#B45309]/30 bg-[#FEF3C7] dark:bg-[#2C2113] px-3.5 py-2 text-xs font-medium text-[#92400E] dark:text-[#FCD34D] shadow-sm whitespace-nowrap"
+      className="fixed top-[calc(3.5rem+var(--safe-top))] left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-2 rounded-xl border border-[#B45309]/30 bg-[#FEF3C7] dark:bg-[#2C2113] px-3.5 py-2 text-xs font-medium text-[#92400E] dark:text-[#FCD34D] shadow-sm whitespace-nowrap"
     >
       <WifiOff className="w-3.5 h-3.5 shrink-0" />
       <span>Offline mode — all changes save on this device</span>

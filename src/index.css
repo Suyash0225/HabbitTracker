@@ -9,6 +9,8 @@
 
 :root {
   color-scheme: light;
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
   --surface-canvas: #FAF8F5;
   --surface-card: #FFFFFF;
   --surface-subtle: #F2EFE9;
@@ -56,16 +58,24 @@ h1, h2, h3, .font-display {
   font-variant-numeric: tabular-nums;
 }
 
+.pt-safe-top {
+  padding-top: var(--safe-top);
+}
+
+.pt-safe-sheet {
+  padding-top: max(1.25rem, calc(var(--safe-top) + 0.75rem));
+}
+
 .pb-safe {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  padding-bottom: max(0.5rem, var(--safe-bottom));
 }
 
 .pb-safe-nav {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: var(--safe-bottom);
 }
 
 .pb-safe-sheet {
-  padding-bottom: max(0.875rem, env(safe-area-inset-bottom, 0px));
+  padding-bottom: max(0.875rem, var(--safe-bottom));
 }
 
 .no-scrollbar::-webkit-scrollbar {

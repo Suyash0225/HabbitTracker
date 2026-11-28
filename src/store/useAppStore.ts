@@ -14,6 +14,7 @@ import {
 import { isLogComplete, makeLogKey, matchesSchedule } from '../utils/analytics';
 import { audioEngine } from '../utils/audio';
 import { formatDurationShort, todayKey } from '../utils/date';
+import { Capacitor } from '@capacitor/core';
 import { androidAlarms } from '../native/androidAlarms';
 import { loadPersistedState, savePersistedState, validateImportedState } from './storage';
 
@@ -113,13 +114,24 @@ export function useAppStore() {
     savePersistedState(state);
   }, [state]);
 
-  // Sync dark mode class on <html>
+  // Sync dark mode class on <html> and Android status/navigation bar icon style
   useEffect(() => {
+    const isDark = state.preferences.theme === 'dark';
     const root = document.documentElement;
-    if (state.preferences.theme === 'dark') {
+    if (isDark) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
+    }
+    if (Capacitor.isNativePlatform()) {
+      const plugins = (
+        Capacitor as unknown as {
+          Plugins?: {
+            SystemBars?: { setStyle?: (opts: { style: 'LIGHT' | 'DARK' }) => Promise<void> };
+          };
+        }
+      ).Plugins;
+      void plugins?.SystemBars?.setStyle?.({ style: isDark ? 'DARK' : 'LIGHT' }).catch(() => {});
     }
   }, [state.preferences.theme]);
 

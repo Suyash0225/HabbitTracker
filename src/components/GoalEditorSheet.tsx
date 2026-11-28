@@ -277,8 +277,9 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
     >
       <div className="w-full h-full sm:h-auto sm:max-h-[90dvh] sm:max-w-lg flex flex-col bg-[#FFFFFF] dark:bg-[#1C1B19] sm:rounded-3xl sm:border sm:border-[#E7E3DC] sm:dark:border-[#2E2C28] sm:shadow-xl overflow-hidden">
         {/* Fixed Header */}
-        <div className="shrink-0 px-4 sm:px-6 min-h-[56px] py-2 border-b border-[#E7E3DC] dark:border-[#2E2C28] flex flex-col justify-center">
-          <div className="flex items-center justify-between gap-3">
+        <div className="shrink-0 pt-safe-top sm:pt-0 border-b border-[#E7E3DC] dark:border-[#2E2C28]">
+          <div className="px-4 sm:px-6 min-h-[56px] py-2 flex flex-col justify-center">
+            <div className="flex items-center justify-between gap-3">
             <h2
               id="goal-editor-title"
               className="text-lg font-bold font-display text-[#1C1917] dark:text-[#F4F1EC] truncate"
@@ -294,11 +295,12 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
               <X className="w-5 h-5" />
             </button>
           </div>
-          {existingGoal && (
-            <p className="text-xs text-[#6B655E] dark:text-[#A39D93] pb-1">
-              Changes apply from today forward. Past records stay intact.
-            </p>
-          )}
+            {existingGoal && (
+              <p className="text-xs text-[#6B655E] dark:text-[#A39D93] pb-1">
+                Changes apply from today forward. Past records stay intact.
+              </p>
+            )}
+          </div>
         </div>
 
         {/* One Vertically Scrolling Form Area */}

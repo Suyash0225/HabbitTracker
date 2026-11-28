@@ -332,7 +332,7 @@ export const ActiveTimerBar: React.FC<ActiveTimerBarProps> = ({
   return (
     <div
       style={{
-        bottom: 'calc(68px + env(safe-area-inset-bottom, 0px))',
+        bottom: 'calc(68px + var(--safe-bottom))',
       }}
       className="fixed lg:bottom-5 left-3 right-3 lg:left-auto lg:right-6 lg:w-[400px] z-30 rounded-2xl border border-[#1E5B45]/30 dark:border-[#4CA683]/35 bg-[#FFFFFF]/95 dark:bg-[#1C1B19]/95 backdrop-blur-md shadow-lg px-3 py-2 flex items-center justify-between gap-2"
     >
