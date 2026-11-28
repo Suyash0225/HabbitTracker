@@ -14973,12 +14973,18 @@ var SettingsDrawer = ({ preferences, onUpdatePreferences, onTestAlarm, onExportB
 		batteryOptimizationIgnored: false
 	});
 	const [importError, setImportError] = (0, import_react.useState)(null);
-	const [showApkGuide, setShowApkGuide] = (0, import_react.useState)(false);
 	const fileInputRef = (0, import_react.useRef)(null);
 	const refreshPermissions = async () => {
 		const status = await androidAlarms.checkPermissions();
 		setPermStatus(status);
 	};
+	(0, import_react.useEffect)(() => {
+		const prevOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		return () => {
+			document.body.style.overflow = prevOverflow;
+		};
+	}, []);
 	(0, import_react.useEffect)(() => {
 		refreshPermissions();
 		const onFocus = () => void refreshPermissions();
@@ -14988,6 +14994,11 @@ var SettingsDrawer = ({ preferences, onUpdatePreferences, onTestAlarm, onExportB
 	const handleRequestNotifications = async () => {
 		await androidAlarms.requestNotificationPermission();
 		await refreshPermissions();
+	};
+	const handleSelectTone = (toneId) => {
+		onUpdatePreferences({ defaultToneId: toneId });
+		audioEngine.unlock();
+		audioEngine.playToneOnce(toneId, false);
 	};
 	const handleDownloadBackup = () => {
 		const json = onExportBackup();
@@ -15015,15 +15026,19 @@ var SettingsDrawer = ({ preferences, onUpdatePreferences, onTestAlarm, onExportB
 		"aria-modal": "true",
 		"aria-labelledby": "settings-drawer-title",
 		className: "fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs",
+		onClick: (e) => {
+			if (e.target === e.currentTarget) onClose();
+		},
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-md h-full overflow-y-auto bg-[#FFFFFF] dark:bg-[#1C1B19] border-l border-[#E7E3DC] dark:border-[#2E2C28] px-5 sm:px-6 pt-safe-sheet pb-safe-sheet shadow-2xl space-y-6",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between gap-4 pb-4 border-b border-[#E7E3DC] dark:border-[#2E2C28]",
+			className: "w-full max-w-md h-full flex flex-col bg-[#FFFFFF] dark:bg-[#1C1B19] sm:border-l border-[#E7E3DC] dark:border-[#2E2C28] shadow-2xl overflow-hidden",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "shrink-0 pt-safe-top border-b border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19]",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "px-4 sm:px-6 min-h-[56px] flex items-center justify-between gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						id: "settings-drawer-title",
 						className: "text-lg font-bold font-display text-[#1C1917] dark:text-[#F4F1EC]",
-						children: "Alarms, Display & Android"
+						children: "Settings"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onClose,
@@ -15031,264 +15046,232 @@ var SettingsDrawer = ({ preferences, onUpdatePreferences, onTestAlarm, onExportB
 						"aria-label": "Close settings",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-5 h-5" })
 					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "space-y-2.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-						className: "text-sm font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
-						children: "Appearance"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F2EFE9] dark:bg-[#252320]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => onUpdatePreferences({ theme: "light" }),
-							className: `min-h-[48px] rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${preferences.theme === "light" ? "bg-[#FFFFFF] text-[#1C1917] shadow-xs" : "text-[#6B655E] dark:text-[#A39D93]"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Warm Daylight" })]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => onUpdatePreferences({ theme: "dark" }),
-							className: `min-h-[48px] rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${preferences.theme === "dark" ? "bg-[#1C1B19] text-[#F4F1EC] shadow-xs" : "text-[#6B655E] dark:text-[#A39D93]"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Dark Mode" })]
-						})]
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "pt-5 border-t border-[#E7E3DC] dark:border-[#2E2C28] space-y-3.5",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "text-sm font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
-							children: "Android Alarm & Notification Permissions"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-4 space-y-2.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-start gap-2.5",
-								children: [permStatus.notifications === "granted" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0 mt-0.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "text-xs leading-relaxed",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
-										children: permStatus.notifications === "granted" ? "Notifications allowed" : permStatus.notifications === "denied" ? "Notifications are blocked" : permStatus.notifications === "unsupported" ? "System notifications unavailable in this browser" : "Notification permission required"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-1 text-[#6B655E] dark:text-[#A39D93]",
-										children: isNative ? "Required on Android 13+ so wake-up alarms, reminders, and countdown completion alerts can display on the lock screen." : "Running in browser preview. When installed as the Android APK, Daymark uses native AlarmManager exact alarms for locked-screen wake-ups."
-									})]
-								})]
-							}), permStatus.notifications === "prompt" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => void handleRequestNotifications(),
-								className: "w-full min-h-[42px] rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Allow Notifications" })]
-							})]
-						}),
-						isNative && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-2.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3.5 flex items-center justify-between gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-start gap-2.5 min-w-0",
-									children: [permStatus.exactAlarms ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0 mt-0.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "text-xs",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
-											children: [
-												"Exact Alarms (",
-												permStatus.exactAlarms ? "Allowed" : "Permission needed",
-												")"
-											]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-[#6B655E] dark:text-[#A39D93]",
-											children: "Fires wake-up alarms & countdown alerts on time while locked."
-										})]
-									})]
-								}), !permStatus.exactAlarms && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => void androidAlarms.openExactAlarmSettings(),
-									className: "min-h-[38px] px-3 rounded-lg bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
-									children: "Allow"
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3.5 flex items-center justify-between gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-start gap-2.5 min-w-0",
-									children: [permStatus.batteryOptimizationIgnored ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0 mt-0.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BatteryCharging, { className: "w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "text-xs",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
-											children: [
-												"Battery (",
-												permStatus.batteryOptimizationIgnored ? "Unrestricted" : "Optimized",
-												")"
-											]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-[#6B655E] dark:text-[#A39D93]",
-											children: "Set to Unrestricted so Android Doze does not delay morning alarms."
-										})]
-									})]
-								}), !permStatus.batteryOptimizationIgnored && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => void androidAlarms.openBatteryOptimizationSettings(),
-									className: "min-h-[38px] px-3 rounded-lg border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] whitespace-nowrap shrink-0 cursor-pointer",
-									children: "Configure"
-								})]
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							className: "block text-xs text-[#6B655E] dark:text-[#A39D93] mb-1.5",
-							children: "Default alert tone"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
-							value: preferences.defaultToneId,
-							onChange: (e) => onUpdatePreferences({ defaultToneId: e.target.value }),
-							className: "w-full min-h-[44px] rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] px-3 text-sm text-[#1C1917] dark:text-[#F4F1EC]",
-							children: TONE_OPTIONS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
-								value: t.id,
-								children: [
-									t.name,
-									" — ",
-									t.description
-								]
-							}, t.id))
-						})] }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center justify-between gap-3",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-sm text-[#1C1917] dark:text-[#F4F1EC]",
-								children: "Vibrate on alarm"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								role: "switch",
-								"aria-checked": preferences.vibrationEnabled,
-								onClick: () => onUpdatePreferences({ vibrationEnabled: !preferences.vibrationEnabled }),
-								className: `relative inline-flex h-7 w-12 items-center rounded-full transition-colors cursor-pointer ${preferences.vibrationEnabled ? "bg-[#1E5B45] dark:bg-[#4CA683]" : "bg-[#E7E3DC] dark:bg-[#2E2C28]"}`,
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `inline-block h-5 w-5 transform rounded-full bg-white dark:bg-[#121110] transition-transform ${preferences.vibrationEnabled ? "translate-x-6" : "translate-x-1"}` })
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 gap-2.5",
+				})
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-5 pb-safe-sheet space-y-6",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "space-y-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							className: "text-xs font-semibold uppercase tracking-wider text-[#6B655E] dark:text-[#A39D93]",
+							children: "Appearance"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F2EFE9] dark:bg-[#252320]",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								onClick: () => onTestAlarm(preferences.defaultToneId, true),
-								className: "min-h-[48px] px-3 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlarmClock, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Test Alarm" })]
+								onClick: () => onUpdatePreferences({ theme: "light" }),
+								className: `min-h-[48px] px-2 rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${preferences.theme === "light" ? "bg-[#FFFFFF] text-[#1C1917] shadow-xs" : "text-[#6B655E] dark:text-[#A39D93]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: "Warm Daylight"
+								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								onClick: () => onTestAlarm(preferences.defaultToneId, false),
-								className: "min-h-[48px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center justify-center gap-1.5 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Test Chime" })]
+								onClick: () => onUpdatePreferences({ theme: "dark" }),
+								className: `min-h-[48px] px-2 rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${preferences.theme === "dark" ? "bg-[#1C1B19] text-[#F4F1EC] shadow-xs" : "text-[#6B655E] dark:text-[#A39D93]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: "Dark Mode"
+								})]
 							})]
-						})
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "pt-5 border-t border-[#E7E3DC] dark:border-[#2E2C28] space-y-3",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								className: "text-sm font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
-								children: "Android APK & Offline Install"
-							})]
-						}),
-						!isNative && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							className: "text-xs leading-relaxed text-[#6B655E] dark:text-[#A39D93]",
-							children: [
-								"The native Android project with ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-									className: "font-mono",
-									children: "AlarmManager"
-								}),
-								", lock-screen ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-									className: "font-mono",
-									children: "AlarmActivity"
-								}),
-								", and reboot rescheduling is included in ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-									className: "font-mono",
-									children: "/android"
-								}),
-								"."
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => setShowApkGuide((v) => !v),
-							className: "w-full min-h-[42px] px-3.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-medium text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer",
-							children: showApkGuide ? "Hide APK Build Steps" : "Build Debug APK Steps"
-						}),
-						showApkGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-4 space-y-2.5 text-xs text-[#6B655E] dark:text-[#A39D93]",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
-									children: "Compile the installable debug APK locally (JDK 17+ & Android SDK):"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
-									className: "p-2.5 rounded-lg bg-[#FFFFFF] dark:bg-[#1C1B19] border border-[#E7E3DC] dark:border-[#2E2C28] font-mono text-[11px] overflow-x-auto text-[#1C1917] dark:text-[#F4F1EC]",
-									children: `npm install
-npm run build
-npx cap sync android
-cd android && ./gradlew assembleDebug`
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
-									"Output APK: ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-										className: "font-mono",
-										children: "android/app/build/outputs/apk/debug/app-debug.apk"
-									}),
-									". Full steps and lock-screen device checklist are in ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-										className: "font-mono",
-										children: "ANDROID_SETUP.md"
-									}),
-									"."
-								] })
-							]
-						})
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "pt-5 border-t border-[#E7E3DC] dark:border-[#2E2C28] space-y-3",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "text-sm font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
-							children: "On-Device Backup"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-[#6B655E] dark:text-[#A39D93]",
-							children: "All goals, timers, and progress logs stay strictly on your phone. Export a JSON copy anytime."
-						}),
-						importError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-red-700 dark:text-red-400",
-							children: importError
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 gap-2.5",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "pt-5 border-t border-[#E7E3DC] dark:border-[#2E2C28] space-y-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-xs font-semibold uppercase tracking-wider text-[#6B655E] dark:text-[#A39D93]",
+								children: "Alarms & Notifications"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3.5 space-y-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-start gap-2.5",
+									children: [permStatus.notifications === "granted" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0 mt-0.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 text-xs leading-relaxed",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+											children: permStatus.notifications === "granted" ? "Notifications allowed" : permStatus.notifications === "denied" ? "Notifications are off" : permStatus.notifications === "unsupported" ? "Notifications unavailable" : "Allow notifications"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "mt-0.5 text-[#6B655E] dark:text-[#A39D93]",
+											children: permStatus.notifications === "granted" ? "Wake-up alarms, reminders, and countdown alerts can notify you on time." : permStatus.notifications === "denied" ? "Enable notifications in your device settings so alarms and reminders can alert you." : "Required so wake-up alarms, reminders, and finished timers can alert you even while locked."
+										})]
+									})]
+								}), permStatus.notifications === "prompt" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
-									onClick: handleDownloadBackup,
-									className: "min-h-[48px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-medium text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center justify-center gap-1.5 cursor-pointer",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export JSON" })]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									onClick: () => void handleRequestNotifications(),
+									className: "w-full min-h-[48px] rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Allow Notifications" })]
+								})]
+							}),
+							isNative && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3.5 flex items-center justify-between gap-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-start gap-2.5 min-w-0",
+										children: [permStatus.exactAlarms ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0 mt-0.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0 text-xs",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+												className: "font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+												children: [
+													"Exact Alarms (",
+													permStatus.exactAlarms ? "Allowed" : "Needed",
+													")"
+												]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "mt-0.5 text-[#6B655E] dark:text-[#A39D93]",
+												children: "Fires wake-up alarms & countdown alerts on time while locked."
+											})]
+										})]
+									}), !permStatus.exactAlarms && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => void androidAlarms.openExactAlarmSettings(),
+										className: "min-h-[48px] px-3.5 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
+										children: "Allow"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3.5 flex items-center justify-between gap-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-start gap-2.5 min-w-0",
+										children: [permStatus.batteryOptimizationIgnored ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0 mt-0.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BatteryCharging, { className: "w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0 text-xs",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+												className: "font-semibold text-[#1C1917] dark:text-[#F4F1EC]",
+												children: [
+													"Battery (",
+													permStatus.batteryOptimizationIgnored ? "Unrestricted" : "Optimized",
+													")"
+												]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "mt-0.5 text-[#6B655E] dark:text-[#A39D93]",
+												children: "Set to Unrestricted so Doze does not delay morning alarms."
+											})]
+										})]
+									}), !permStatus.batteryOptimizationIgnored && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => void androidAlarms.openBatteryOptimizationSettings(),
+										className: "min-h-[48px] px-3.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] whitespace-nowrap shrink-0 cursor-pointer",
+										children: "Configure"
+									})]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-medium text-[#6B655E] dark:text-[#A39D93]",
+										children: "Default alert tone"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[11px] text-[#6B655E] dark:text-[#A39D93]",
+										children: "Tap to preview"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "space-y-2",
+									role: "radiogroup",
+									"aria-label": "Default alert tone",
+									children: TONE_OPTIONS.map((tone) => {
+										const selected = preferences.defaultToneId === tone.id;
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											role: "radio",
+											"aria-checked": selected,
+											onClick: () => handleSelectTone(tone.id),
+											className: `w-full min-h-[52px] px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${selected ? "border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45]/8 dark:bg-[#4CA683]/15" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] hover:bg-[#F2EFE9] dark:hover:bg-[#252320]"}`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "min-w-0",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: `text-sm font-semibold leading-snug ${selected ? "text-[#1E5B45] dark:text-[#4CA683]" : "text-[#1C1917] dark:text-[#F4F1EC]"}`,
+													children: tone.name
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-[#6B655E] dark:text-[#A39D93] leading-snug",
+													children: tone.description
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: `w-6 h-6 rounded-full flex items-center justify-center shrink-0 border ${selected ? "border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45] dark:bg-[#4CA683] text-white dark:text-[#0E1A15]" : "border-[#E7E3DC] dark:border-[#2E2C28] bg-transparent"}`,
+												children: selected && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+													className: "w-3.5 h-3.5",
+													strokeWidth: 2.5
+												})
+											})]
+										}, tone.id);
+									})
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] px-3.5 py-2 flex items-center justify-between gap-3 min-h-[52px]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-sm font-medium text-[#1C1917] dark:text-[#F4F1EC]",
+									children: "Vibrate on alarm"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
-									onClick: () => fileInputRef.current?.click(),
-									className: "min-h-[48px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-medium text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center justify-center gap-1.5 cursor-pointer",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restore JSON" })]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-									ref: fileInputRef,
-									type: "file",
-									accept: "application/json",
-									onChange: handleFileImport,
-									className: "sr-only"
-								})
-							]
-						})
-					]
-				})
-			]
+									role: "switch",
+									"aria-checked": preferences.vibrationEnabled,
+									onClick: () => onUpdatePreferences({ vibrationEnabled: !preferences.vibrationEnabled }),
+									className: `relative inline-flex h-7 w-12 items-center rounded-full transition-colors cursor-pointer shrink-0 ${preferences.vibrationEnabled ? "bg-[#1E5B45] dark:bg-[#4CA683]" : "bg-[#E7E3DC] dark:bg-[#2E2C28]"}`,
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `inline-block h-5 w-5 transform rounded-full bg-white dark:bg-[#121110] transition-transform ${preferences.vibrationEnabled ? "translate-x-6" : "translate-x-1"}` })
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-2 gap-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onTestAlarm(preferences.defaultToneId, true),
+									className: "min-h-[48px] px-3 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-[#164635] dark:hover:bg-[#5BB894] transition-colors cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlarmClock, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Test Alarm" })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onTestAlarm(preferences.defaultToneId, false),
+									className: "min-h-[48px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Test Chime" })]
+								})]
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "pt-5 border-t border-[#E7E3DC] dark:border-[#2E2C28] space-y-3",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-xs font-semibold uppercase tracking-wider text-[#6B655E] dark:text-[#A39D93]",
+								children: "On-Device Backup"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs leading-relaxed text-[#6B655E] dark:text-[#A39D93]",
+								children: "All goals, timers, notes, and progress stay strictly on your device. Export a JSON backup anytime."
+							}),
+							importError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-red-700 dark:text-red-400",
+								children: importError
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-2 gap-2.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: handleDownloadBackup,
+										className: "min-h-[48px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export JSON" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => fileInputRef.current?.click(),
+										className: "min-h-[48px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restore JSON" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										ref: fileInputRef,
+										type: "file",
+										accept: "application/json",
+										onChange: handleFileImport,
+										className: "sr-only"
+									})
+								]
+							})
+						]
+					})
+				]
+			})]
 		})
 	});
 };
@@ -17436,7 +17419,7 @@ function App() {
 							type: "button",
 							onClick: () => setShowSettings(true),
 							className: "min-h-[36px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] inline-flex items-center gap-1.5 hover:bg-[#F2EFE9] dark:hover:bg-[#252320] transition-colors whitespace-nowrap cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Alarms & Android Setup" })]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Settings" })]
 						})
 					]
 				})

@@ -208,7 +208,7 @@ export default function App() {
             className="min-h-[36px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] inline-flex items-center gap-1.5 hover:bg-[#F2EFE9] dark:hover:bg-[#252320] transition-colors whitespace-nowrap cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span>Alarms & Android Setup</span>
+            <span>Settings</span>
           </button>
         </div>
       </div>
