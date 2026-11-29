@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Bell, ChevronDown, Plus, Trash2, Volume2, X } from 'lucide-react';
 import {
+  FocusTimeSlot,
   Goal,
   GoalCategory,
   ScheduleType,
@@ -9,12 +10,13 @@ import {
   ToneId,
 } from '../types';
 import { audioEngine, TONE_OPTIONS } from '../utils/audio';
-import { todayKey, WEEKDAY_SHORT } from '../utils/date';
+import { formatTime12h, todayKey, WEEKDAY_SHORT } from '../utils/date';
 
 interface GoalEditorSheetProps {
   existingGoal?: Goal | null;
   defaultToneId: ToneId;
   customToneName?: string;
+  focusTimes?: FocusTimeSlot[];
   onSave: (
     data: Omit<Goal, 'id' | 'createdDate' | 'scheduleHistory' | 'status'>,
     existingId?: string
@@ -28,6 +30,7 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
   existingGoal,
   defaultToneId,
   customToneName,
+  focusTimes = [],
   onSave,
   onClose,
 }) => {
@@ -628,6 +631,34 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
                     </select>
                   </div>
                 </div>
+
+                {focusTimes.length > 0 && (
+                  <div className="space-y-1.5">
+                    <span className="block text-[11px] font-medium text-[#6B655E] dark:text-[#A39D93]">
+                      Snap to a Best Focus Time
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {focusTimes.map((slot) => {
+                        const active = reminderTime === slot.timeHHMM;
+                        return (
+                          <button
+                            key={slot.id}
+                            type="button"
+                            onClick={() => setReminderTime(slot.timeHHMM)}
+                            className={`min-h-[36px] px-2.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+                              active
+                                ? 'border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45]/10 dark:bg-[#4CA683]/15 text-[#1E5B45] dark:text-[#4CA683] font-semibold'
+                                : 'border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] text-[#6B655E] dark:text-[#A39D93]'
+                            }`}
+                          >
+                            <span className="font-mono tabular-nums">{formatTime12h(slot.timeHHMM)}</span>{' '}
+                            · {slot.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
 
                 <div>
                   <label

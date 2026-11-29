@@ -940,6 +940,9 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
             voiceMastery.durations.warmupMin +
             voiceMastery.durations.speakingMin +
             voiceMastery.durations.readingMin;
+          const todayRealSessions = (voiceMastery.realSpeakingSessions ?? []).filter(
+            (s) => s.dateKey === selectedDate
+          );
           return (
             <article className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div className="min-w-0 flex-1">
@@ -964,6 +967,16 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                     <Flame className="w-3.5 h-3.5 shrink-0" />
                     {vStats.currentStreak}d streak ({vStats.totalCompletedDays}/90)
                   </span>
+                  {todayRealSessions.length > 0 && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="text-[#1E5B45] dark:text-[#4CA683] font-medium">
+                        {todayRealSessions.length}{' '}
+                        {todayRealSessions.length === 1 ? 'speaking session' : 'speaking sessions'} (
+                        {todayRealSessions[0].categoryLabel})
+                      </span>
+                    </>
+                  )}
                 </div>
                 <div className="mt-2 h-1.5 w-full rounded-full bg-[#F2EFE9] dark:bg-[#252320] overflow-hidden">
                   <div

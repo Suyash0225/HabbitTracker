@@ -1,5 +1,5 @@
-import { Capacitor, registerPlugin } from '@capacitor/core';
-import { Goal, ToneId, WakeUpChallengeMode } from '../types';
+import { Capacitor, PluginListenerHandle, registerPlugin } from '@capacitor/core';
+import { FocusTimeSlot, Goal, ToneId, WakeUpChallengeMode } from '../types';
 import { addDays, parseDateKey, todayKey } from '../utils/date';
 import { matchesSchedule } from '../utils/analytics';
 
@@ -35,6 +35,7 @@ interface DaymarkAlarmPlugin {
   requestMicrophonePermission(): Promise<{ granted: boolean }>;
   openExactAlarmSettings(): Promise<void>;
   openBatteryOptimizationSettings(): Promise<void>;
+  openAppSettings(): Promise<void>;
   syncGoalAlarms(options: { alarms: ScheduledGoalAlarmPayload[] }): Promise<{ scheduledCount: number }>;
   saveWakeUpChallengeConfig(options: {
     mode: WakeUpChallengeMode;
@@ -63,6 +64,17 @@ interface DaymarkAlarmPlugin {
   previewCustomAlarmSound(): Promise<{ playing: boolean }>;
   stopCustomPreview(): Promise<void>;
   clearCustomAlarmSound(): Promise<void>;
+  speakText(options: {
+    text: string;
+    rate?: number;
+    pitch?: number;
+    lang?: string;
+  }): Promise<{ started: boolean; error?: string }>;
+  stopSpeaking(): Promise<void>;
+  addListener(
+    eventName: 'ttsEnded',
+    listenerFunc: (event: { status: string; utteranceId?: string }) => void
+  ): Promise<PluginListenerHandle>;
 }
 
 const DaymarkAlarm = registerPlugin<DaymarkAlarmPlugin>('DaymarkAlarm');
@@ -98,6 +110,34 @@ export function computeNextAlarmEpochMs(goal: Goal, nowMs: number = Date.now()):
     const candidateKey = addDays(startDateKey, offset);
     if (!matchesSchedule(goal.schedule, candidateKey)) continue;
     const candidateDate = parseDateKey(candidateKey);
+    candidateDate.setHours(hours, minutes, 0, 0);
+    if (candidateDate.getTime() > nowMs + 1000) {
+      return candidateDate.getTime();
+    }
+  }
+  return null;
+}
+
+/**
+ * Computes the next future epoch timestamp for a user-defined Best Focus Time window.
+ */
+export function computeNextFocusTimeEpochMs(
+  slot: FocusTimeSlot,
+  nowMs: number = Date.now()
+): number | null {
+  if (!slot.enabled || !slot.timeHHMM || slot.weekdays.length === 0) {
+    return null;
+  }
+  const [hStr, mStr] = slot.timeHHMM.split(':');
+  const hours = Number(hStr);
+  const minutes = Number(mStr);
+  if (Number.isNaN(hours) || Number.isNaN(minutes)) return null;
+
+  const startDateKey = todayKey();
+  for (let offset = 0; offset < 14; offset++) {
+    const candidateKey = addDays(startDateKey, offset);
+    const candidateDate = parseDateKey(candidateKey);
+    if (!slot.weekdays.includes(candidateDate.getDay())) continue;
     candidateDate.setHours(hours, minutes, 0, 0);
     if (candidateDate.getTime() > nowMs + 1000) {
       return candidateDate.getTime();
@@ -200,7 +240,23 @@ export const androidAlarms = {
     }
   },
 
-  async syncGoalReminders(goals: Goal[]): Promise<void> {
+  async openAppSettings(): Promise<void> {
+    if (!isNativeAndroid()) return;
+    try {
+      await DaymarkAlarm.openAppSettings();
+    } catch {
+      // Ignore if unavailable
+    }
+  },
+
+  async syncGoalReminders(
+    goals: Goal[],
+    focusConfig?: {
+      enabled: boolean;
+      focusTimes: FocusTimeSlot[];
+      defaultToneId: ToneId;
+    }
+  ): Promise<void> {
     if (!isNativeAndroid()) return;
     const alarms: ScheduledGoalAlarmPayload[] = [];
     const nowMs = Date.now();
@@ -222,6 +278,47 @@ export const androidAlarms = {
         weekdays: goal.schedule.weekdays ?? [],
         timeHHMM: goal.reminder.timeHHMM,
       });
+    }
+
+    if (focusConfig?.enabled && focusConfig.focusTimes.length > 0) {
+      const activeGoals = goals.filter((g) => g.status === 'active');
+      if (activeGoals.length > 0) {
+        for (const slot of focusConfig.focusTimes) {
+          const nextEpoch = computeNextFocusTimeEpochMs(slot, nowMs);
+          if (nextEpoch === null) continue;
+
+          const matchedGoals =
+            slot.goalIds.length > 0
+              ? activeGoals.filter((g) => slot.goalIds.includes(g.id))
+              : activeGoals;
+          if (matchedGoals.length === 0) continue;
+
+          const previewNames = matchedGoals
+            .slice(0, 2)
+            .map((g) => g.name)
+            .join(', ');
+          const extraCount = matchedGoals.length - 2;
+          const body =
+            extraCount > 0
+              ? `${matchedGoals.length} active goals: ${previewNames} & ${extraCount} more`
+              : matchedGoals.length === 1
+                ? `Focus reminder: ${previewNames}`
+                : `Focus goals ready: ${previewNames}`;
+
+          alarms.push({
+            id: stableNumericId(`focus::${slot.id}`),
+            goalId: `focus::${slot.id}`,
+            title: `Best Focus Time · ${slot.label}`,
+            body,
+            triggerAtEpochMs: nextEpoch,
+            isWakeUpAlarm: false,
+            toneId: focusConfig.defaultToneId === 'custom' ? 'chime' : focusConfig.defaultToneId,
+            scheduleType: slot.weekdays.length === 7 ? 'daily' : 'weekdays',
+            weekdays: slot.weekdays,
+            timeHHMM: slot.timeHHMM,
+          });
+        }
+      }
     }
 
     try {
@@ -370,6 +467,43 @@ export const androidAlarms = {
       await DaymarkAlarm.clearCustomAlarmSound();
     } catch {
       // Ignore
+    }
+  },
+
+  async speakText(
+    text: string,
+    options?: { rate?: number; pitch?: number; lang?: string }
+  ): Promise<{ started: boolean; error?: string }> {
+    if (!isNativeAndroid()) return { started: false };
+    try {
+      return await DaymarkAlarm.speakText({
+        text,
+        rate: options?.rate ?? 0.85,
+        pitch: options?.pitch ?? 0.8,
+        lang: options?.lang ?? 'en-US',
+      });
+    } catch {
+      return { started: false, error: 'Could not start Android speech playback.' };
+    }
+  },
+
+  async stopSpeaking(): Promise<void> {
+    if (!isNativeAndroid()) return;
+    try {
+      await DaymarkAlarm.stopSpeaking();
+    } catch {
+      // Ignore
+    }
+  },
+
+  async addTtsEndedListener(
+    listener: (event: { status: string; utteranceId?: string }) => void
+  ): Promise<PluginListenerHandle | null> {
+    if (!isNativeAndroid()) return null;
+    try {
+      return await DaymarkAlarm.addListener('ttsEnded', listener);
+    } catch {
+      return null;
     }
   },
 };

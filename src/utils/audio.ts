@@ -59,6 +59,10 @@ class OfflineAudioEngine {
     this.getContext();
   }
 
+  public getUnlockedContext(): AudioContext | null {
+    return this.getContext();
+  }
+
   public hasCustomAudio(): boolean {
     return this.customAudioUrl !== null;
   }

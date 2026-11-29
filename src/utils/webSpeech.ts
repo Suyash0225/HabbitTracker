@@ -1,8 +1,12 @@
 /**
  * Web Speech API utility module for Voice & English Mastery.
  * Provides typed live speech-to-text transcription, graceful fallback handling
- * when speech recognition is unsupported or denied, and coach reference speech synthesis.
+ * when speech recognition is unsupported or denied, and coach reference speech synthesis
+ * (automatically using native Android TextToSpeech inside the Capacitor APK).
  */
+
+import type { PluginListenerHandle } from '@capacitor/core';
+import { androidAlarms } from '../native/androidAlarms';
 
 export type SpeechFallbackReason =
   | 'unsupported'
@@ -126,6 +130,7 @@ export function isWebSpeechRecognitionSupported(): boolean {
 }
 
 export function isWebSpeechSynthesisSupported(): boolean {
+  if (androidAlarms.isNativeAndroid()) return true;
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
@@ -501,9 +506,31 @@ export function createSpeechTranscriptionController(
   };
 }
 
+let nativeTtsEndListener: PluginListenerHandle | null = null;
+let activeNativeOnEnd: (() => void) | null = null;
+let nativeTtsRequestId = 0;
+
+function clearNativeTtsListener(): void {
+  if (nativeTtsEndListener) {
+    void nativeTtsEndListener.remove().catch(() => {});
+    nativeTtsEndListener = null;
+  }
+  activeNativeOnEnd = null;
+}
+
 export function stopCoachSpeech(): void {
-  if (isWebSpeechSynthesisSupported()) {
-    window.speechSynthesis.cancel();
+  if (androidAlarms.isNativeAndroid()) {
+    nativeTtsRequestId += 1;
+    clearNativeTtsListener();
+    void androidAlarms.stopSpeaking();
+    return;
+  }
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore
+    }
   }
 }
 
@@ -511,7 +538,61 @@ export function speakWithCoachVoice(
   text: string,
   options: CoachSpeechSynthesisOptions = {}
 ): boolean {
-  if (!isWebSpeechSynthesisSupported()) {
+  const trimmed = text.trim();
+  if (!trimmed) return false;
+
+  // Use native Android TextToSpeech inside Capacitor APK (Android WebView lacks speechSynthesis)
+  if (androidAlarms.isNativeAndroid()) {
+    const requestId = ++nativeTtsRequestId;
+    clearNativeTtsListener();
+    activeNativeOnEnd = options.onEnd ?? null;
+    options.onStart?.();
+
+    void (async () => {
+      const listener = await androidAlarms.addTtsEndedListener(() => {
+        if (requestId !== nativeTtsRequestId) return;
+        const cb = activeNativeOnEnd;
+        clearNativeTtsListener();
+        cb?.();
+      });
+
+      if (requestId !== nativeTtsRequestId) {
+        void listener?.remove().catch(() => {});
+        return;
+      }
+      nativeTtsEndListener = listener;
+
+      const res = await androidAlarms.speakText(trimmed, {
+        rate: options.rate ?? 0.85,
+        pitch: options.pitch ?? 0.8,
+        lang: options.lang ?? 'en-US',
+      });
+
+      if (requestId !== nativeTtsRequestId) {
+        return;
+      }
+
+      if (!res.started) {
+        const cb = activeNativeOnEnd;
+        clearNativeTtsListener();
+        cb?.();
+        options.onFallback?.({
+          reason: 'unsupported',
+          title: 'Voice playback unavailable',
+          message:
+            res.error ||
+            'Android Text-to-Speech could not start. Check your phone Settings → Accessibility → Text-to-speech output.',
+          canFallbackToText: true,
+          canRetry: true,
+          originalErrorCode: 'android-tts-failed',
+        });
+      }
+    })();
+
+    return true;
+  }
+
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     options.onFallback?.({
       reason: 'unsupported',
       title: 'Voice playback unavailable',
@@ -523,10 +604,13 @@ export function speakWithCoachVoice(
     return false;
   }
 
-  const trimmed = text.trim();
-  if (!trimmed) return false;
+  if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+    window.speechSynthesis.cancel();
+  }
+  if (window.speechSynthesis.paused) {
+    window.speechSynthesis.resume();
+  }
 
-  window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(trimmed);
   utterance.rate = options.rate ?? 0.85;
   utterance.pitch = options.pitch ?? 0.8;
@@ -537,7 +621,7 @@ export function speakWithCoachVoice(
     voices.find(
       (v) =>
         v.lang.toLowerCase().startsWith('en') &&
-        /david|daniel|mark|alex|google uk english male|male/i.test(v.name)
+        /david|daniel|aaron|arthur|mark|alex|google uk english male|male/i.test(v.name)
     ) ?? voices.find((v) => v.lang.toLowerCase().startsWith('en'));
 
   if (preferredVoice) {

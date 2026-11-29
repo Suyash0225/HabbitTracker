@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { VoiceCoachFeedback } from '../types';
 import { parseStructuredCoachReport } from '../utils/voiceMastery';
+import { speakWithCoachVoice, stopCoachSpeech } from '../utils/webSpeech';
 
 interface VoiceFeedbackCardsProps {
   feedback: VoiceCoachFeedback;
@@ -86,13 +87,7 @@ export const VoiceFeedbackCards: React.FC<VoiceFeedbackCardsProps> = ({ feedback
   const [isSpeakingDrill, setIsSpeakingDrill] = useState(false);
 
   const stopDrillSpeech = () => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // ignore
-      }
-    }
+    stopCoachSpeech();
     setIsSpeakingDrill(false);
   };
 
@@ -101,7 +96,6 @@ export const VoiceFeedbackCards: React.FC<VoiceFeedbackCardsProps> = ({ feedback
   }, []);
 
   const handleSpeakDrill = (textToSpeak: string) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     if (isSpeakingDrill) {
       stopDrillSpeech();
       return;
@@ -109,27 +103,14 @@ export const VoiceFeedbackCards: React.FC<VoiceFeedbackCardsProps> = ({ feedback
     const cleanSpeech = textToSpeak.replace(/[*_`]/g, '').trim();
     if (!cleanSpeech) return;
 
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(cleanSpeech);
-    utterance.rate = 0.85;
-    utterance.pitch = 0.8;
-    utterance.lang = 'en-US';
-
-    const voices = window.speechSynthesis.getVoices();
-    const preferredVoice =
-      voices.find(
-        (v) =>
-          v.lang.toLowerCase().startsWith('en') &&
-          /david|daniel|mark|alex|google uk english male|male/i.test(v.name)
-      ) ?? voices.find((v) => v.lang.toLowerCase().startsWith('en'));
-    if (preferredVoice) {
-      utterance.voice = preferredVoice;
-    }
-
-    utterance.onend = () => setIsSpeakingDrill(false);
-    utterance.onerror = () => setIsSpeakingDrill(false);
-    setIsSpeakingDrill(true);
-    window.speechSynthesis.speak(utterance);
+    speakWithCoachVoice(cleanSpeech, {
+      rate: 0.85,
+      pitch: 0.8,
+      lang: 'en-US',
+      onStart: () => setIsSpeakingDrill(true),
+      onEnd: () => setIsSpeakingDrill(false),
+      onFallback: () => setIsSpeakingDrill(false),
+    });
   };
 
   if (!report.isStructured && report.fallbackBody) {

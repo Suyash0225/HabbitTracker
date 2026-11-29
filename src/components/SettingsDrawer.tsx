@@ -24,11 +24,13 @@ import {
   X,
 } from 'lucide-react';
 import { androidAlarms, AndroidAlarmPermissionStatus } from '../native/androidAlarms';
-import { AppPreferences, ToneId, WakeUpChallengeMode } from '../types';
+import { AppPreferences, Goal, ToneId, WakeUpChallengeMode } from '../types';
 import { audioEngine, TONE_OPTIONS } from '../utils/audio';
 import { DEFAULT_WAKEUP_MANTRA } from '../utils/wakeupChallenge';
+import { BestFocusTimesPanel } from './BestFocusTimesPanel';
 
 interface SettingsDrawerProps {
+  goals: Goal[];
   preferences: AppPreferences;
   onUpdatePreferences: (patch: Partial<AppPreferences>) => void;
   onPickCustomSound: (file?: File) => Promise<boolean>;
@@ -36,12 +38,14 @@ interface SettingsDrawerProps {
   onPreviewCustomSound: () => Promise<boolean>;
   onStopCustomPreview: () => void;
   onTestAlarm: (toneId: ToneId, isWakeUpAlarm: boolean) => void;
+  onTestFocusNotification: (slotId?: string) => Promise<void> | void;
   onExportBackup: () => string;
   onImportBackup: (raw: string) => boolean;
   onClose: () => void;
 }
 
 export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
+  goals,
   preferences,
   onUpdatePreferences,
   onPickCustomSound,
@@ -49,6 +53,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   onPreviewCustomSound,
   onStopCustomPreview,
   onTestAlarm,
+  onTestFocusNotification,
   onExportBackup,
   onImportBackup,
   onClose,
@@ -375,6 +380,22 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                 </div>
               </div>
             )}
+
+            {/* User-Defined Best Focus Times for Daily Habit Push Notifications */}
+            <div className="pt-1">
+              <BestFocusTimesPanel
+                goals={goals}
+                focusNotificationsEnabled={preferences.focusNotificationsEnabled}
+                focusTimes={preferences.focusTimes}
+                onToggleEnabled={(enabled) =>
+                  onUpdatePreferences({ focusNotificationsEnabled: enabled })
+                }
+                onUpdateFocusTimes={(focusTimes) => onUpdatePreferences({ focusTimes })}
+                onTestFocusNotification={onTestFocusNotification}
+                externalNotifStatus={permStatus.notifications}
+                onRequestNotifications={handleRequestNotifications}
+              />
+            </div>
 
             {/* Anti-Sleep Wake-Up Challenge Selector */}
             <div className="space-y-3 pt-1">

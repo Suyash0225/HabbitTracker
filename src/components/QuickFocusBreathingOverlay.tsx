@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Check,
+  Minus,
   Pause,
   Play,
+  Plus,
   RotateCcw,
   Volume2,
   VolumeX,
@@ -16,8 +18,9 @@ interface QuickFocusBreathingOverlayProps {
   onClose: () => void;
 }
 
-const DURATION_OPTIONS = [1, 2, 3] as const;
-type DurationOption = (typeof DURATION_OPTIONS)[number];
+const DURATION_OPTIONS = [1, 2, 3, 5] as const;
+const MIN_DURATION_MIN = 1;
+const MAX_DURATION_MIN = 60;
 
 const CYCLE_MS = 12_000; // 4s inhale + 2s hold + 6s exhale
 
@@ -46,7 +49,8 @@ function getOrbScale(elapsedMs: number, hasStarted: boolean, isCompleted: boolea
 export const QuickFocusBreathingOverlay: React.FC<QuickFocusBreathingOverlayProps> = ({
   onClose,
 }) => {
-  const [durationMin, setDurationMin] = useState<DurationOption>(2);
+  const [durationMin, setDurationMin] = useState<number>(2);
+  const [customMinText, setCustomMinText] = useState<string>('2');
   const [isRunning, setIsRunning] = useState(false);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [isCompleted, setIsCompleted] = useState(false);
@@ -117,13 +121,15 @@ export const QuickFocusBreathingOverlay: React.FC<QuickFocusBreathingOverlayProp
     };
   }, [isRunning, totalMs]);
 
-  const handleSelectDuration = (mins: DurationOption) => {
+  const handleSelectDuration = (mins: number) => {
+    const safeMins = Math.max(MIN_DURATION_MIN, Math.min(MAX_DURATION_MIN, Math.round(mins)));
     setIsRunning(false);
     setIsCompleted(false);
     accumulatedMsRef.current = 0;
     startedAtMsRef.current = null;
     setElapsedMs(0);
-    setDurationMin(mins);
+    setDurationMin(safeMins);
+    setCustomMinText(String(safeMins));
   };
 
   const handleToggleRun = () => {
@@ -255,30 +261,86 @@ export const QuickFocusBreathingOverlay: React.FC<QuickFocusBreathingOverlayProp
 
         {/* Centerpiece Breathing Visualizer */}
         <div className="flex flex-col items-center text-center my-auto">
-          {/* Duration Segmented Control (1–3 min) */}
-          <div
-            role="group"
-            aria-label="Session length"
-            className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#F2EFE9] dark:bg-[#1C1B19] border border-[#E7E3DC] dark:border-[#2E2C28]"
-          >
-            {DURATION_OPTIONS.map((mins) => {
-              const active = durationMin === mins;
-              return (
-                <button
-                  key={mins}
-                  type="button"
-                  onClick={() => handleSelectDuration(mins)}
-                  aria-pressed={active}
-                  className={`min-h-[44px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#FFFFFF] dark:bg-[#2E2C28] text-[#1C1917] dark:text-[#F4F1EC] shadow-xs'
-                      : 'text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC]'
-                  }`}
-                >
-                  {mins} min
-                </button>
-              );
-            })}
+          {/* Duration Presets + Custom Editable Minutes (1–60 min) */}
+          <div className="flex flex-col items-center gap-2.5 w-full">
+            <div
+              role="group"
+              aria-label="Session length presets"
+              className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#F2EFE9] dark:bg-[#1C1B19] border border-[#E7E3DC] dark:border-[#2E2C28]"
+            >
+              {DURATION_OPTIONS.map((mins) => {
+                const active = durationMin === mins;
+                return (
+                  <button
+                    key={mins}
+                    type="button"
+                    onClick={() => handleSelectDuration(mins)}
+                    aria-pressed={active}
+                    className={`min-h-[42px] px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#FFFFFF] dark:bg-[#2E2C28] text-[#1C1917] dark:text-[#F4F1EC] shadow-xs'
+                        : 'text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC]'
+                    }`}
+                  >
+                    {mins} min
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-1">
+              <button
+                type="button"
+                onClick={() => handleSelectDuration(durationMin - 1)}
+                disabled={durationMin <= MIN_DURATION_MIN}
+                aria-label="Decrease focus minutes"
+                className="min-h-[38px] min-w-[38px] rounded-lg flex items-center justify-center text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] disabled:opacity-35 cursor-pointer"
+              >
+                <Minus className="w-4 h-4" />
+              </button>
+              <label className="inline-flex items-center gap-1 px-1.5">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  aria-label="Custom focus minutes"
+                  value={customMinText}
+                  onChange={(e) => {
+                    const digits = e.target.value.replace(/[^\d]/g, '').slice(0, 2);
+                    setCustomMinText(digits);
+                    const parsed = parseInt(digits, 10);
+                    if (Number.isFinite(parsed) && parsed >= MIN_DURATION_MIN) {
+                      const clamped = Math.min(MAX_DURATION_MIN, parsed);
+                      setIsRunning(false);
+                      setIsCompleted(false);
+                      accumulatedMsRef.current = 0;
+                      startedAtMsRef.current = null;
+                      setElapsedMs(0);
+                      setDurationMin(clamped);
+                    }
+                  }}
+                  onBlur={() => {
+                    const parsed = parseInt(customMinText, 10);
+                    if (!Number.isFinite(parsed) || parsed < MIN_DURATION_MIN) {
+                      setCustomMinText(String(durationMin));
+                    } else {
+                      handleSelectDuration(parsed);
+                    }
+                  }}
+                  className="w-10 text-center font-mono tabular-nums text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC] bg-[#FAF8F5] dark:bg-[#121110] rounded-lg py-1 border border-[#E7E3DC] dark:border-[#2E2C28] focus:outline-none focus:ring-2 focus:ring-[#1E5B45] dark:focus:ring-[#4CA683]"
+                />
+                <span className="text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">min</span>
+              </label>
+              <button
+                type="button"
+                onClick={() => handleSelectDuration(durationMin + 1)}
+                disabled={durationMin >= MAX_DURATION_MIN}
+                aria-label="Increase focus minutes"
+                className="min-h-[38px] min-w-[38px] rounded-lg flex items-center justify-center text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] disabled:opacity-35 cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           {/* Animated Orb + SVG Progress Ring */}

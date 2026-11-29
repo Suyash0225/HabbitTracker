@@ -8,6 +8,12 @@ const config: CapacitorConfig = {
     allowMixedContent: false,
     backgroundColor: '#FAF8F5',
   },
+  ios: {
+    contentInset: 'automatic',
+    backgroundColor: '#FAF8F5',
+    allowsLinkPreview: false,
+    preferredContentMode: 'mobile',
+  },
   plugins: {
     SystemBars: {
       insetsHandling: 'css',

@@ -8,7 +8,7 @@ import {
   Minus,
   Sparkles,
 } from 'lucide-react';
-import { VoiceCoachFeedback, VoiceDailyChecklist } from '../types';
+import { RealSpeakingSession, VoiceCoachFeedback, VoiceDailyChecklist } from '../types';
 import {
   formatMonthLabel,
   formatReadableDate,
@@ -21,6 +21,7 @@ import { countVoiceChecks } from '../utils/voiceMastery';
 interface VoiceHistoryCalendarProps {
   dailyChecks: Record<string, VoiceDailyChecklist>;
   feedbackHistory: Record<string, VoiceCoachFeedback>;
+  realSpeakingSessions?: RealSpeakingSession[];
   selectedDate: string;
   onSelectDate?: (dateKey: string) => void;
 }
@@ -30,6 +31,7 @@ const MONDAY_FIRST_HEADERS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] a
 export const VoiceHistoryCalendar: React.FC<VoiceHistoryCalendarProps> = ({
   dailyChecks,
   feedbackHistory,
+  realSpeakingSessions = [],
   selectedDate,
   onSelectDate,
 }) => {
@@ -64,6 +66,15 @@ export const VoiceHistoryCalendar: React.FC<VoiceHistoryCalendarProps> = ({
     monthCursor.year > todayDt.getFullYear() ||
     (monthCursor.year === todayDt.getFullYear() && monthCursor.month >= todayDt.getMonth());
 
+  const sessionsByDate = useMemo(() => {
+    const map: Record<string, RealSpeakingSession[]> = {};
+    for (const s of realSpeakingSessions) {
+      if (!map[s.dateKey]) map[s.dateKey] = [];
+      map[s.dateKey].push(s);
+    }
+    return map;
+  }, [realSpeakingSessions]);
+
   const monthStats = useMemo(() => {
     let speakingSessions = 0;
     let fullMasteryDays = 0;
@@ -73,14 +84,15 @@ export const VoiceHistoryCalendar: React.FC<VoiceHistoryCalendarProps> = ({
       if (dKey > today) continue;
       const check = dailyChecks[dKey];
       const hasFeedback = Boolean(feedbackHistory[dKey]);
-      const hasSpeaking = Boolean(check?.speaking || hasFeedback);
+      const dayRealSessions = sessionsByDate[dKey] ?? [];
+      const hasSpeaking = Boolean(check?.speaking || hasFeedback || dayRealSessions.length > 0);
       if (hasSpeaking) speakingSessions += 1;
       if (countVoiceChecks(check) === 3) fullMasteryDays += 1;
-      if (hasFeedback) aiFeedbackSessions += 1;
+      if (hasFeedback || dayRealSessions.length > 0) aiFeedbackSessions += 1;
     }
 
     return { speakingSessions, fullMasteryDays, aiFeedbackSessions };
-  }, [dailyChecks, feedbackHistory, monthDates, today]);
+  }, [dailyChecks, feedbackHistory, monthDates, sessionsByDate, today]);
 
   const handlePrevMonth = () => {
     setMonthCursor((prev) =>
@@ -101,7 +113,10 @@ export const VoiceHistoryCalendar: React.FC<VoiceHistoryCalendarProps> = ({
 
   const inspectedCheck = dailyChecks[inspectedDateKey];
   const inspectedFeedback = feedbackHistory[inspectedDateKey];
-  const inspectedHasSpeaking = Boolean(inspectedCheck?.speaking || inspectedFeedback);
+  const inspectedRealSessions = sessionsByDate[inspectedDateKey] ?? [];
+  const inspectedHasSpeaking = Boolean(
+    inspectedCheck?.speaking || inspectedFeedback || inspectedRealSessions.length > 0
+  );
   const inspectedCount = countVoiceChecks(inspectedCheck);
 
   return (
@@ -185,8 +200,9 @@ export const VoiceHistoryCalendar: React.FC<VoiceHistoryCalendarProps> = ({
 
             const check = dailyChecks[dKey];
             const feedback = feedbackHistory[dKey];
+            const dayRealSessions = sessionsByDate[dKey] ?? [];
             const doneCount = countVoiceChecks(check);
-            const speakingDone = Boolean(check?.speaking || feedback);
+            const speakingDone = Boolean(check?.speaking || feedback || dayRealSessions.length > 0);
             const isFullDay = doneCount === 3;
 
             let tileStyle =
@@ -337,6 +353,31 @@ export const VoiceHistoryCalendar: React.FC<VoiceHistoryCalendarProps> = ({
             </span>
           ))}
         </div>
+
+        {/* Saved Real Speaking Session(s) Highlight */}
+        {inspectedRealSessions.length > 0 && (
+          <div className="pt-2 border-t border-[#E7E3DC] dark:border-[#2E2C28] space-y-2">
+            {inspectedRealSessions.map((sess) => (
+              <div key={sess.id} className="space-y-0.5">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-[#1E5B45] dark:text-[#4CA683]">
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    Real Speaking · {sess.categoryLabel} ({sess.attemptCount}{' '}
+                    {sess.attemptCount === 1 ? 'attempt' : 'attempts'})
+                  </span>
+                </div>
+                <p className="text-xs font-medium text-[#1C1917] dark:text-[#F4F1EC] line-clamp-2">
+                  {sess.promptQuestion}
+                </p>
+                {sess.coachingSummary && (
+                  <p className="text-xs text-[#6B655E] dark:text-[#A39D93] line-clamp-2">
+                    {sess.coachingSummary}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Saved AI Speaking Session Highlight */}
         {inspectedFeedback && (

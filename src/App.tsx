@@ -258,6 +258,13 @@ export default function App() {
         {screen === 'goals' && (
           <GoalsScreen
             goals={state.goals}
+            focusNotificationsEnabled={state.preferences.focusNotificationsEnabled}
+            focusTimes={state.preferences.focusTimes}
+            onToggleFocusNotifications={(enabled) =>
+              store.updatePreferences({ focusNotificationsEnabled: enabled })
+            }
+            onUpdateFocusTimes={(focusTimes) => store.updatePreferences({ focusTimes })}
+            onTestFocusNotification={store.triggerFocusTimeNotification}
             onAddGoal={openNewGoal}
             onEditGoal={openEditGoal}
             onSetStatus={store.setGoalStatus}
@@ -270,12 +277,15 @@ export default function App() {
           <VoiceMasteryCard
             selectedDate={selectedDate}
             onSelectDate={setSelectedDate}
+            goals={state.goals}
             voiceMastery={state.voiceMastery}
             onToggleCheck={store.toggleVoiceCheck}
             onSetCheck={store.setVoiceCheck}
             onUpdateDurations={store.updateVoiceDurations}
             onSaveScript={store.saveVoiceScript}
             onSaveFeedback={store.saveVoiceFeedback}
+            onSaveRealSpeakingSession={store.saveRealSpeakingSession}
+            onSaveAdaptiveWarmup={store.saveAdaptiveWarmup}
           />
         )}
 
@@ -359,6 +369,7 @@ export default function App() {
           existingGoal={editingGoal}
           defaultToneId={state.preferences.defaultToneId}
           customToneName={state.preferences.customToneName}
+          focusTimes={state.preferences.focusTimes}
           onSave={handleSaveGoal}
           onClose={() => {
             setShowGoalEditor(false);
@@ -443,6 +454,7 @@ export default function App() {
 
       {showSettings && (
         <SettingsDrawer
+          goals={state.goals}
           preferences={state.preferences}
           onUpdatePreferences={store.updatePreferences}
           onPickCustomSound={store.pickCustomAlarmSound}
@@ -450,6 +462,7 @@ export default function App() {
           onPreviewCustomSound={store.previewCustomAlarmSound}
           onStopCustomPreview={store.stopCustomPreview}
           onTestAlarm={store.triggerTestAlarm}
+          onTestFocusNotification={store.triggerFocusTimeNotification}
           onExportBackup={store.exportBackupJson}
           onImportBackup={store.importBackupJson}
           onClose={() => setShowSettings(false)}

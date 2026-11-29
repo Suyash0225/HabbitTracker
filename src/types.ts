@@ -101,6 +101,15 @@ export interface ActiveTimerState {
 
 export type WakeUpChallengeMode = 'mantra' | 'math' | 'tap-game' | 'none';
 
+export interface FocusTimeSlot {
+  id: string;
+  label: string;
+  timeHHMM: string; // "09:00"
+  enabled: boolean;
+  weekdays: number[]; // 0=Sun .. 6=Sat
+  goalIds: string[]; // Empty array targets all active scheduled goals
+}
+
 export interface AppPreferences {
   theme: 'light' | 'dark';
   defaultToneId: ToneId;
@@ -108,6 +117,8 @@ export interface AppPreferences {
   vibrationEnabled: boolean;
   wakeUpChallengeMode: WakeUpChallengeMode;
   wakeUpMantra: string;
+  focusNotificationsEnabled: boolean;
+  focusTimes: FocusTimeSlot[];
 }
 
 export interface VoiceMasteryDurations {
@@ -129,6 +140,7 @@ export interface VoicePracticeScript {
   spokenText: string;
   contextLabel: string;
   deliveryTip: string;
+  tailoredReason?: string;
   generatedAt: string;
 }
 
@@ -140,11 +152,105 @@ export interface VoiceCoachFeedback {
   createdAt: string;
 }
 
+export type RealSpeakingCategoryId =
+  | 'qa-standup'
+  | 'bug-explanation'
+  | 'interview'
+  | 'kwik-klin-demo';
+
+export interface RealSpeakingAudioMetrics {
+  durationSec: number;
+  wordCount: number;
+  estimatedWpm: number | null;
+  pauseCount: number | null;
+  speakingRatio: number | null;
+  hasAudio: boolean;
+}
+
+export interface RealSpeakingCheckItem {
+  verdict: 'yes' | 'partial' | 'no';
+  explanation: string;
+  quotedPhrase?: string;
+}
+
+export interface RealSpeakingAttemptFeedback {
+  mainPointEarly: RealSpeakingCheckItem;
+  supportingDetailClear: RealSpeakingCheckItem;
+  strongEnding: RealSpeakingCheckItem;
+  oneFocusChange: string;
+  deliveryNote: string;
+  grammarNotes: string;
+  conversationalRewrite: string;
+  naturalSampleAnswer: string;
+  createdAt: string;
+}
+
+export interface RealSpeakingComparison {
+  concreteImprovement: string;
+  remainingPracticePoint: string;
+  deliveryComparison: string;
+  coachingSummary: string;
+  createdAt: string;
+}
+
+export interface RealSpeakingSession {
+  id: string;
+  dateKey: string; // YYYY-MM-DD
+  category: RealSpeakingCategoryId;
+  categoryLabel: string;
+  promptId: string;
+  promptQuestion: string;
+  promptOutline: string;
+  attemptCount: 1 | 2;
+  attempt1DurationSec?: number;
+  attempt2DurationSec?: number;
+  attempt1Transcript?: string;
+  attempt2Transcript?: string;
+  coachingSummary: string;
+  attempt1Feedback?: RealSpeakingAttemptFeedback;
+  comparison?: RealSpeakingComparison;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type WarmupLevel = 1 | 2 | 3;
+
+export interface BreathingPattern {
+  inhaleSec: number;
+  holdSec: number;
+  exhaleSec: number;
+  label: string;
+  hinglishTip: string;
+}
+
+export interface AdaptiveWarmupDrill {
+  id: string;
+  stepNumber: number;
+  shortTitle: string;
+  title: string;
+  benefit: string;
+  instruction: string;
+  cue: string;
+  practiceLines?: string[];
+}
+
+export interface AdaptiveWarmupPlan {
+  level: WarmupLevel;
+  levelName: string;
+  focusReason: string;
+  breathing: BreathingPattern;
+  drills: AdaptiveWarmupDrill[];
+  generatedAt: string;
+  source: 'progress' | 'ai';
+}
+
 export interface VoiceMasteryState {
   durations: VoiceMasteryDurations;
   dailyChecks: Record<string, VoiceDailyChecklist>; // key: dateKey (YYYY-MM-DD)
   dailyScripts: Record<string, VoicePracticeScript>; // key: dateKey (YYYY-MM-DD)
   feedbackHistory: Record<string, VoiceCoachFeedback>; // key: dateKey (YYYY-MM-DD)
+  realSpeakingSessions: RealSpeakingSession[];
+  adaptiveWarmup?: AdaptiveWarmupPlan;
 }
 
 export interface PersistedState {

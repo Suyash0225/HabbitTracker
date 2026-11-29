@@ -1,8 +1,12 @@
 import {
+  AdaptiveWarmupDrill,
+  AdaptiveWarmupPlan,
+  BreathingPattern,
   Goal,
   VoiceDailyChecklist,
   VoiceMasteryDurations,
   VoiceMasteryState,
+  WarmupLevel,
 } from '../types';
 import { addDays, todayKey } from './date';
 
@@ -16,41 +20,381 @@ export const DEFAULT_VOICE_DURATIONS: VoiceMasteryDurations = {
   guidedStepSec: 60,
 };
 
-export interface GuidedWarmupStep {
-  id: 'breathing' | 'humming' | 'jaw-lip';
-  stepNumber: 1 | 2 | 3;
-  shortTitle: string;
-  title: string;
-  instruction: string;
-  cue: string;
+export interface GuidedWarmupStep extends AdaptiveWarmupDrill {
+  stepNumber: 1 | 2 | 3 | 4 | 5 | 6;
 }
 
-export const GUIDED_WARMUP_STEPS: GuidedWarmupStep[] = [
+const ARTICULATION_ROTATION_SETS: Record<WarmupLevel, string[][]> = {
+  1: [
+    [
+      'Red leather, yellow leather — crisp clear clicks.',
+      'Unique New York, you know you need unique New York.',
+      'Clear updates prevent delays, deliver results, and build team trust.',
+    ],
+    [
+      'Peter Piper picked a pack of crisp clean clips.',
+      'She sells smooth shells slowly by the quiet shore.',
+      'Today I tested login, verified cart totals, and logged one clear bug.',
+    ],
+    [
+      'Big black bugs bleed blue black blood, but baby black bugs bleed blue.',
+      'Freshly fried flying fish — slow down and finish every word.',
+      'Kwik Klin keeps every pickup, bill, and customer update in one simple place.',
+    ],
+  ],
+  2: [
+    [
+      'Specific statistics stabilize sprint schedules smoothly.',
+      'The agent stayed connected, yet the Live Calls board stayed empty.',
+      'Playwright tests protect critical checkout flows before every weekly release.',
+    ],
+    [
+      'Thirty-three thrilling threads thoroughly tested through Thursday.',
+      'Expected behavior updates the live board immediately after call pickup.',
+      'Clear structure first, concrete proof second, crisp next step at the end.',
+    ],
+    [
+      'Crisp consonants create calm confidence during complex conversations.',
+      'Automating pickup alerts stops daily customer follow-up calls completely.',
+      'Yesterday I closed three regression suites; today I am unblocking staging.',
+    ],
+  ],
+  3: [
+    [
+      'Prioritizing high-impact blockers protects delivery timelines without creating panic.',
+      'Our Playwright suite caught the payment sync regression before customers saw it.',
+      'Shop owners save two hours daily when billing and WhatsApp updates run automatically.',
+    ],
+    [
+      'Calm pauses carry far more authority than rushing through extra words.',
+      'Rebuilding my QA career taught me disciplined debugging and reliable test automation.',
+      'Next step: I will share the network trace with dev so we patch it before noon.',
+    ],
+    [
+      'Structured speaking turns technical issues into fast, aligned team decisions.',
+      'With Kwik Klin, missed garments and notebook billing mistakes disappear in week one.',
+      'Let me start with the core takeaway, share one real example, and confirm the next step.',
+    ],
+  ],
+};
+
+export const WARMUP_LEVEL_CONFIGS: Record<
+  WarmupLevel,
   {
-    id: 'breathing',
-    stepNumber: 1,
-    shortTitle: 'Breathing',
-    title: 'Diaphragmatic Breathing',
-    instruction: 'Inhale 4s deeply into your belly, hold 2s, then exhale slowly for 6s.',
-    cue: 'Keep shoulders relaxed — feel your belly expand, not your upper chest.',
+    levelName: string;
+    hinglishBadge: string;
+    unlockHint: string;
+    breathing: BreathingPattern;
+    drills: Omit<AdaptiveWarmupDrill, 'practiceLines'>[];
+  }
+> = {
+  1: {
+    levelName: 'Level 1 · Foundation (Shuruaat)',
+    hinglishBadge: 'Saans & Gala Relax',
+    unlockHint: '6 sessions/warm-ups complete karne par Level 2 automatically unlock hoga.',
+    breathing: {
+      inhaleSec: 4,
+      holdSec: 2,
+      exhaleSec: 6,
+      label: '4-2-6 Calm Belly Breathing',
+      hinglishTip:
+        'Naak se 4 sec gehri saans pet me lo (pet bahar aaye), 2 sec aaram se roko, aur 6 sec muh se dheere-dheere chhodo.',
+    },
+    drills: [
+      {
+        id: 'breathing',
+        stepNumber: 1,
+        shortTitle: 'Pet se Saans',
+        title: 'Pet se Gehri Saans (4-2-6 Breathing)',
+        benefit: 'Ghabrahat kam aur awaaz steady hoti hai',
+        instruction:
+          'Naak se 4 second pet tak gehri saans lo, 2 second aaram se roko, phir muh se 6 second dheere-dheere chhodo.',
+        cue: 'Kandhe (shoulders) bilkul dheele rakho — chest nahi, pet bahar ki taraf phoolna chahiye.',
+      },
+      {
+        id: 'lip-trills',
+        stepNumber: 2,
+        shortTitle: 'Lip Trills',
+        title: 'Hothon ka "Brrrr" Glide (Lip Trills)',
+        benefit: 'Gale ki tightness aur strain khatam karta hai',
+        instruction:
+          'Dono hothon ko halka sa jod kar "Brrrr..." bolo aur awaaz ko aaram se thoda upar-neeche smooth le jao.',
+        cue: 'Agar hoth ruk jaayein to dono gaal par 2 ungliyan halki si rakho aur hawa lagataar bahne do.',
+      },
+      {
+        id: 'humming',
+        stepNumber: 3,
+        shortTitle: 'Humming',
+        title: 'Gehri Humming ("Mmmm → Mah")',
+        benefit: 'Awaaz me natural bhaari-pan aur clarity laata hai',
+        instruction:
+          'Apni comfortable natural pitch par "Mmmmm..." gun-gunao, hothon aur chest me halka buzz feel karo, phir muh khol ke "Mmmm-aaah" bolo.',
+        cue: 'Gale par zor dekar awaaz jabardasti bhaari mat karo — relax rehne se awaaz khud full lagti hai.',
+      },
+      {
+        id: 'sss-sustain',
+        stepNumber: 4,
+        shortTitle: 'Sss Control',
+        title: 'Steady "Ssssss" Breath Control',
+        benefit: 'Jaldi-jaldi bolne ki aadat chhootegi, saans nahi tootegi',
+        instruction:
+          'Pet me aaram se saans bharo aur 10-12 second tak ek jaisi smooth "Sssssss..." awaaz nikalo — shuru se end tak same volume.',
+        cue: 'Awaaz kaampni nahi chahiye — isse lambe English sentences bina ruke bolne ka stamina banta hai.',
+      },
+      {
+        id: 'jaw-lip',
+        stepNumber: 5,
+        shortTitle: 'Jaw & Vowels',
+        title: 'Jabda Relax & Open Vowels (A-E-I-O-U)',
+        benefit: 'Muh band karke mumbling karna band hoga',
+        instruction:
+          '5 second apne jabde (jaw) ke side me halki massage karo, phir poora muh khol kar dheere se "A — E — I — O — U" bolo.',
+        cue: '"A" aur "O" par jabda neeche kholo, "E" par halki smile, aur "U" par hoth gol karo.',
+      },
+      {
+        id: 'articulation',
+        stepNumber: 6,
+        shortTitle: 'Saaf Words',
+        title: 'Crisp Words & Endings Practice',
+        benefit: 'Har shabd ka end (T, D, P, K) saaf sunai dega',
+        instruction:
+          'Neeche di gayi lines ko pehle slow aur saaf bolo — har T, D, P, K par dhyaan do, phir normal speed par repeat karo.',
+        cue: 'Jaldi mat bhaago — har phrase ke beech aadhe second ka calm pause lo.',
+      },
+    ],
   },
-  {
-    id: 'humming',
-    stepNumber: 2,
-    shortTitle: 'Humming',
-    title: 'Chest Resonance Humming',
-    instruction: 'Hum a low, steady "Mmmm" while feeling vibration in your chest, not your throat.',
-    cue: 'Place one palm flat on your sternum and drop your jaw slightly behind closed lips.',
+  2: {
+    levelName: 'Level 2 · Control & Depth (Behtar Awaaz)',
+    hinglishBadge: 'Resonance & Stamina',
+    unlockHint: '16 sessions/warm-ups complete karne par Level 3 (Pro) unlock hoga.',
+    breathing: {
+      inhaleSec: 4,
+      holdSec: 3,
+      exhaleSec: 7,
+      label: '4-3-7 Steady Stamina Breathing',
+      hinglishTip:
+        '4 sec gehri saans pet me, 3 sec calm hold, aur 7 sec lambi control exhale — isse bolte waqt saans beech me nahi tootegi.',
+    },
+    drills: [
+      {
+        id: 'breathing',
+        stepNumber: 1,
+        shortTitle: '4-3-7 Saans',
+        title: 'Extended Diaphragm Control (4-3-7)',
+        benefit: 'Lambe sentences bina haanfe bolne ki taqat',
+        instruction:
+          '4 sec naak se pet bharo, 3 sec aaram se roko, aur 7 sec lagataar smooth hawa bahar chhodo.',
+        cue: 'Exhale ke aakhiri 2 second me bhi pet se gentle support rakho, chest collapse mat hone do.',
+      },
+      {
+        id: 'lip-trills',
+        stepNumber: 2,
+        shortTitle: 'Siren Trills',
+        title: 'Siren Lip Trill Pitch Glides',
+        benefit: 'Flat/robotic voice khatam karke expressive tone banata hai',
+        instruction:
+          '"Brrrr" karte hue low se thoda high aur wapas apni comfortable pitch par 5 baar smooth glide karo.',
+        cue: 'Beech me awaaz break ho to speed thodi kam karo aur pet se steady airflow rakho.',
+      },
+      {
+        id: 'humming',
+        stepNumber: 3,
+        shortTitle: 'Forward Buzz',
+        title: 'Chest-to-Mask Humming ("Mmm-Maw-Mee")',
+        benefit: 'Awaaz mic aur meeting room me crystal clear pahunchti hai',
+        instruction:
+          'Pehle "Mmm" me hothon aur naak ke aage halka vibration feel karo, phir bina tone tode "Maw — Mee — Moo" bolo.',
+        cue: 'Gale ke peeche se nahi, face ke aage se awaaz aati hui feel honi chahiye.',
+      },
+      {
+        id: 'sss-sustain',
+        stepNumber: 4,
+        shortTitle: 'Sss → Zzz',
+        title: '15-Sec "Ssssss → Zzzzzz" Projection',
+        benefit: 'Awaaz me stability aur natural volume badhta hai',
+        instruction:
+          'Ek pet bhar saans lo: pehle 7 second "Ssssss" nikalo, phir bina ruke 8 second voiced "Zzzzzz" me badal do.',
+        cue: 'S se Z par jaate waqt gale par pressure mat badhao — bas halka vibration on karo.',
+      },
+      {
+        id: 'jaw-lip',
+        stepNumber: 5,
+        shortTitle: 'Tongue Reset',
+        title: 'Tongue Agility ("La-Ta-Ka" Drill)',
+        benefit: 'Tez bolte waqt zubaan phisalna band hota hai',
+        instruction:
+          'Saaf aur crisp tareeke se 4 rounds bolo: "La-La-La, Ta-Ta-Ta, Da-Da-Da, Ka-Ka-Ka" — pehle slow, phir medium.',
+        cue: 'Jeebh ko halka rakho aur har syllable ke baad jabda thoda khula rakho.',
+      },
+      {
+        id: 'articulation',
+        stepNumber: 6,
+        shortTitle: 'Work Clarity',
+        title: 'Stand-up & Bug Clarity Phrases',
+        benefit: 'Office calls aur QA updates me har word sharp lagta hai',
+        instruction:
+          'Neeche ki real-work English lines ko 1 baar slow aur 1 baar natural stand-up speed me bolo.',
+        cue: 'Important words par thoda ruk kar aur clear ending ke saath bolo.',
+      },
+    ],
   },
-  {
-    id: 'jaw-lip',
-    stepNumber: 3,
-    shortTitle: 'Jaw & Lip',
-    title: 'Jaw & Lip Release',
-    instruction: 'Speak exaggerated "A — E — I — O — U" slowly and clearly to unlock crisp articulation.',
-    cue: 'Open wide on A and O, stretch corners on E, and round lips cleanly on U.',
+  3: {
+    levelName: 'Level 3 · Pro Authority (Stage & Interview)',
+    hinglishBadge: 'Calm Leadership Tone',
+    unlockHint: 'Top Level unlocked! AI Upgrade se har hafte naye custom drills banao.',
+    breathing: {
+      inhaleSec: 5,
+      holdSec: 2,
+      exhaleSec: 8,
+      label: '5-2-8 Executive Calm Breathing',
+      hinglishTip:
+        '5 sec deep inhale, 2 sec poised hold, 8 sec super-slow exhale — interview ya client demo se pehle instant calm authority.',
+    },
+    drills: [
+      {
+        id: 'breathing',
+        stepNumber: 1,
+        shortTitle: '5-2-8 Calm',
+        title: 'Executive 5-2-8 Authority Breath',
+        benefit: 'High-pressure interviews & demos me zero nervousness',
+        instruction:
+          '5 sec shaanti se pet me saans lo, 2 sec hold, aur 8 sec bilkul dheere-dheere exhale karo.',
+        cue: 'Exhale ke saath hi apni jaw aur gardan (neck) ko bilkul relax feel karo.',
+      },
+      {
+        id: 'lip-trills',
+        stepNumber: 2,
+        shortTitle: 'Pitch Drop',
+        title: 'Confident Sentence-End Pitch Drop',
+        benefit: 'Har baat question nahi, confident statement lagti hai',
+        instruction:
+          'Apne naam aur kaam ki 3 short lines bolo aur har sentence ke aakhiri shabd par pitch halka sa neeche drop karo.',
+        cue: 'End me awaaz upar mat uthao — comfortable lower end par baat khatam karo.',
+      },
+      {
+        id: 'humming',
+        stepNumber: 3,
+        shortTitle: 'Volume Control',
+        title: '3-Gear Volume Projection ("One-Two-Three")',
+        benefit: 'Bina chillaye confident projection & room presence',
+        instruction:
+          'Ek hi sentence ko 3 levels par bolo: pehle soft (1-on-1), phir normal (call), phir strong clear voice (presentation).',
+        cue: 'Volume badhate waqt pitch upar mat le jao — pet ke airflow se power do.',
+      },
+      {
+        id: 'sss-sustain',
+        stepNumber: 4,
+        shortTitle: 'Pause Power',
+        title: 'Zero-Filler Pause Control',
+        benefit: '"Um / Uh" band honge aur sochne ka time milega',
+        instruction:
+          'Koi bhi 3 points bolo aur har point ke beech poora 1 second shaant ruko — koi "um/uh/actually" mat bolo.',
+        cue: 'Silence se ghabrao mat — 1 second ka pause listener ko smart aur calm lagta hai.',
+      },
+      {
+        id: 'jaw-lip',
+        stepNumber: 5,
+        shortTitle: 'Pace Shift',
+        title: 'Fast-to-Calm Pacing Mastery',
+        benefit: 'Speed par poora control — jab chaaho slow & impactful bolo',
+        instruction:
+          'Ek line pehle thodi fast bolo, phir turant wahi line 20% slow aur crisp articulation ke saath repeat karo.',
+        cue: 'Slow version me har vowel ko poori jagah do — fark khud sunai dega.',
+      },
+      {
+        id: 'articulation',
+        stepNumber: 6,
+        shortTitle: 'Pro Lines',
+        title: 'Interview & Demo Authority Lines',
+        benefit: 'High-stakes answers me sharp, natural, calm flow',
+        instruction:
+          'Neeche ki pro lines ko comfortable pitch aur deliberate pauses ke saath loud shadow karo.',
+        cue: 'Pehle Listen par tap karke rhythm suno, phir apne natural style me bolo.',
+      },
+    ],
   },
-];
+};
+
+export interface WarmupProgressMeta {
+  autoLevel: WarmupLevel;
+  score: number;
+  completedWarmupDays: number;
+  realSessionsCount: number;
+  nextLevelAt: number | null;
+  remainingForNextLevel: number;
+}
+
+export function computeWarmupProgressMeta(voiceMastery: VoiceMasteryState): WarmupProgressMeta {
+  const completedWarmupDays = Object.values(voiceMastery.dailyChecks ?? {}).filter(
+    (c) => Boolean(c?.warmup)
+  ).length;
+  const completedFullDays = Object.values(voiceMastery.dailyChecks ?? {}).filter(
+    (c) => Boolean(c?.warmup && c?.speaking && c?.reading)
+  ).length;
+  const realSessionsCount = (voiceMastery.realSpeakingSessions ?? []).length;
+
+  const score = completedWarmupDays + realSessionsCount + Math.floor(completedFullDays / 2);
+
+  if (score >= 16) {
+    return {
+      autoLevel: 3,
+      score,
+      completedWarmupDays,
+      realSessionsCount,
+      nextLevelAt: null,
+      remainingForNextLevel: 0,
+    };
+  }
+  if (score >= 6) {
+    return {
+      autoLevel: 2,
+      score,
+      completedWarmupDays,
+      realSessionsCount,
+      nextLevelAt: 16,
+      remainingForNextLevel: 16 - score,
+    };
+  }
+  return {
+    autoLevel: 1,
+    score,
+    completedWarmupDays,
+    realSessionsCount,
+    nextLevelAt: 6,
+    remainingForNextLevel: 6 - score,
+  };
+}
+
+export function buildProgressiveWarmupPlan(
+  level: WarmupLevel,
+  dateKey: string = todayKey(),
+  shuffleOffset = 0
+): AdaptiveWarmupPlan {
+  const cfg = WARMUP_LEVEL_CONFIGS[level];
+  let hash = 0;
+  for (let i = 0; i < dateKey.length; i++) {
+    hash = (hash * 31 + dateKey.charCodeAt(i)) >>> 0;
+  }
+  const sets = ARTICULATION_ROTATION_SETS[level];
+  const lineSet = sets[(hash + Math.abs(shuffleOffset)) % sets.length];
+
+  const drills: AdaptiveWarmupDrill[] = cfg.drills.map((d) =>
+    d.id === 'articulation' ? { ...d, practiceLines: lineSet } : { ...d }
+  );
+
+  return {
+    level,
+    levelName: cfg.levelName,
+    focusReason: cfg.unlockHint,
+    breathing: cfg.breathing,
+    drills,
+    generatedAt: new Date().toISOString(),
+    source: 'progress',
+  };
+}
+
+export const GUIDED_WARMUP_STEPS: GuidedWarmupStep[] = buildProgressiveWarmupPlan(1)
+  .drills as GuidedWarmupStep[];
 
 export const VOICE_SPEAKING_PROMPTS: string[] = [
   'Explain a challenging project you worked on and how you solved the hardest bottleneck.',
@@ -77,6 +421,7 @@ export function createDefaultVoiceMasteryState(): VoiceMasteryState {
     dailyChecks: {},
     dailyScripts: {},
     feedbackHistory: {},
+    realSpeakingSessions: [],
   };
 }
 
@@ -131,34 +476,50 @@ export function getDailyVoicePrompt(dateKey: string, shuffleOffset = 0): string 
 }
 
 export interface BreathingPhase {
-  label: 'Inhale deeply (belly)' | 'Hold softly' | 'Exhale slowly';
+  label: string;
+  englishLabel: 'Inhale' | 'Hold' | 'Exhale';
   secondsRemaining: number;
   phaseDuration: number;
   accent: 'inhale' | 'hold' | 'exhale';
 }
 
-export function getBreathingPhase(elapsedSeconds: number): BreathingPhase {
-  const cyclePos = Math.max(0, Math.floor(elapsedSeconds)) % 12;
-  if (cyclePos < 4) {
+export function getBreathingPhase(
+  elapsedSeconds: number,
+  pattern: Pick<BreathingPattern, 'inhaleSec' | 'holdSec' | 'exhaleSec'> = {
+    inhaleSec: 4,
+    holdSec: 2,
+    exhaleSec: 6,
+  }
+): BreathingPhase {
+  const inhaleSec = Math.max(2, Math.round(pattern.inhaleSec));
+  const holdSec = Math.max(0, Math.round(pattern.holdSec));
+  const exhaleSec = Math.max(3, Math.round(pattern.exhaleSec));
+  const totalCycle = inhaleSec + holdSec + exhaleSec;
+  const cyclePos = Math.max(0, Math.floor(elapsedSeconds)) % totalCycle;
+
+  if (cyclePos < inhaleSec) {
     return {
-      label: 'Inhale deeply (belly)',
-      secondsRemaining: 4 - cyclePos,
-      phaseDuration: 4,
+      label: 'Naak se gehri saans lo (pet bahar)',
+      englishLabel: 'Inhale',
+      secondsRemaining: inhaleSec - cyclePos,
+      phaseDuration: inhaleSec,
       accent: 'inhale',
     };
   }
-  if (cyclePos < 6) {
+  if (holdSec > 0 && cyclePos < inhaleSec + holdSec) {
     return {
-      label: 'Hold softly',
-      secondsRemaining: 6 - cyclePos,
-      phaseDuration: 2,
+      label: 'Aaram se roko (shoulders dheele)',
+      englishLabel: 'Hold',
+      secondsRemaining: inhaleSec + holdSec - cyclePos,
+      phaseDuration: holdSec,
       accent: 'hold',
     };
   }
   return {
-    label: 'Exhale slowly',
-    secondsRemaining: 12 - cyclePos,
-    phaseDuration: 6,
+    label: 'Muh se dheere-dheere chhodo',
+    englishLabel: 'Exhale',
+    secondsRemaining: totalCycle - cyclePos,
+    phaseDuration: exhaleSec,
     accent: 'exhale',
   };
 }

@@ -15,6 +15,9 @@ import android.os.Looper;
 import android.os.PowerManager;
 import android.provider.OpenableColumns;
 import android.provider.Settings;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
 import androidx.activity.result.ActivityResult;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
@@ -31,6 +34,9 @@ import com.getcapacitor.annotation.PermissionCallback;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.util.Locale;
+import java.util.Set;
+import java.util.UUID;
 import org.json.JSONArray;
 
 @CapacitorPlugin(
@@ -51,6 +57,14 @@ public class DaymarkAlarmPlugin extends Plugin {
     private MediaPlayer previewPlayer;
     private final Handler previewHandler = new Handler(Looper.getMainLooper());
     private final Runnable stopPreviewRunnable = this::stopPreviewInternal;
+    private TextToSpeech textToSpeech;
+    private boolean ttsReady = false;
+    private boolean ttsInitializing = false;
+    private String pendingTtsText;
+    private float pendingTtsRate = 0.85f;
+    private float pendingTtsPitch = 0.8f;
+    private String pendingTtsLang = "en-US";
+    private PluginCall pendingTtsCall;
 
     @PluginMethod
     public void checkPermissions(PluginCall call) {
@@ -155,6 +169,15 @@ public class DaymarkAlarmPlugin extends Plugin {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             getContext().startActivity(intent);
         }
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void openAppSettings(PluginCall call) {
+        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+        intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        getContext().startActivity(intent);
         call.resolve();
     }
 
@@ -459,9 +482,218 @@ public class DaymarkAlarmPlugin extends Plugin {
         return fallback;
     }
 
+    private volatile String activeUtteranceId;
+
+    @PluginMethod
+    public void speakText(PluginCall call) {
+        String rawText = call.getString("text", "");
+        String text = rawText != null ? rawText.trim() : "";
+        if (text.isEmpty()) {
+            JSObject ret = new JSObject();
+            ret.put("started", false);
+            call.resolve(ret);
+            return;
+        }
+
+        Float rateObj = call.getFloat("rate", 0.85f);
+        Float pitchObj = call.getFloat("pitch", 0.8f);
+        float rate = rateObj != null ? rateObj : 0.85f;
+        float pitch = pitchObj != null ? pitchObj : 0.8f;
+        String lang = call.getString("lang", "en-US");
+
+        previewHandler.post(() -> {
+            if (textToSpeech != null && ttsReady) {
+                boolean started = speakWithInitializedTts(text, rate, pitch, lang);
+                JSObject ret = new JSObject();
+                ret.put("started", started);
+                call.resolve(ret);
+                return;
+            }
+
+            if (pendingTtsCall != null) {
+                JSObject prev = new JSObject();
+                prev.put("started", false);
+                pendingTtsCall.resolve(prev);
+            }
+            pendingTtsText = text;
+            pendingTtsRate = rate;
+            pendingTtsPitch = pitch;
+            pendingTtsLang = lang != null ? lang : "en-US";
+            pendingTtsCall = call;
+
+            if (!ttsInitializing) {
+                ttsInitializing = true;
+                textToSpeech = new TextToSpeech(getContext().getApplicationContext(), status -> {
+                    previewHandler.post(() -> {
+                        ttsInitializing = false;
+                        if (status == TextToSpeech.SUCCESS && textToSpeech != null) {
+                            ttsReady = true;
+                            configureTtsEngine(textToSpeech);
+                            if (pendingTtsText != null) {
+                                String queuedText = pendingTtsText;
+                                float queuedRate = pendingTtsRate;
+                                float queuedPitch = pendingTtsPitch;
+                                String queuedLang = pendingTtsLang;
+                                PluginCall queuedCall = pendingTtsCall;
+                                pendingTtsText = null;
+                                pendingTtsCall = null;
+
+                                boolean started = speakWithInitializedTts(queuedText, queuedRate, queuedPitch, queuedLang);
+                                if (queuedCall != null) {
+                                    JSObject ret = new JSObject();
+                                    ret.put("started", started);
+                                    queuedCall.resolve(ret);
+                                }
+                            }
+                        } else {
+                            ttsReady = false;
+                            if (pendingTtsCall != null) {
+                                JSObject ret = new JSObject();
+                                ret.put("started", false);
+                                ret.put("error", "Android Text-to-Speech engine is unavailable on this device.");
+                                pendingTtsCall.resolve(ret);
+                                pendingTtsCall = null;
+                                pendingTtsText = null;
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    }
+
+    @PluginMethod
+    public void stopSpeaking(PluginCall call) {
+        previewHandler.post(() -> {
+            pendingTtsText = null;
+            activeUtteranceId = null;
+            if (pendingTtsCall != null) {
+                JSObject prev = new JSObject();
+                prev.put("started", false);
+                pendingTtsCall.resolve(prev);
+                pendingTtsCall = null;
+            }
+            if (textToSpeech != null) {
+                try {
+                    textToSpeech.stop();
+                } catch (Exception ignored) {}
+            }
+            call.resolve();
+        });
+    }
+
+    private void configureTtsEngine(TextToSpeech tts) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            tts.setAudioAttributes(
+                new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build()
+            );
+        }
+        tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+            @Override
+            public void onStart(String utteranceId) {
+                // Started cleanly
+            }
+
+            @Override
+            public void onDone(String utteranceId) {
+                if (utteranceId != null && !utteranceId.equals(activeUtteranceId)) {
+                    return;
+                }
+                JSObject payload = new JSObject();
+                payload.put("utteranceId", utteranceId);
+                payload.put("status", "done");
+                notifyListeners("ttsEnded", payload);
+            }
+
+            @Override
+            public void onError(String utteranceId) {
+                if (utteranceId != null && !utteranceId.equals(activeUtteranceId)) {
+                    return;
+                }
+                JSObject payload = new JSObject();
+                payload.put("utteranceId", utteranceId);
+                payload.put("status", "error");
+                notifyListeners("ttsEnded", payload);
+            }
+
+            @Override
+            public void onError(String utteranceId, int errorCode) {
+                if (utteranceId != null && !utteranceId.equals(activeUtteranceId)) {
+                    return;
+                }
+                JSObject payload = new JSObject();
+                payload.put("utteranceId", utteranceId);
+                payload.put("status", "error");
+                payload.put("errorCode", errorCode);
+                notifyListeners("ttsEnded", payload);
+            }
+        });
+    }
+
+    private boolean speakWithInitializedTts(String text, float rate, float pitch, String langTag) {
+        if (textToSpeech == null || !ttsReady) return false;
+        try {
+            Locale targetLocale = Locale.forLanguageTag(langTag != null && !langTag.isEmpty() ? langTag : "en-US");
+            int langResult = textToSpeech.setLanguage(targetLocale);
+            if (langResult == TextToSpeech.LANG_MISSING_DATA || langResult == TextToSpeech.LANG_NOT_SUPPORTED) {
+                textToSpeech.setLanguage(Locale.ENGLISH);
+            }
+
+            // Prefer a deeper/male English voice when available on device
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                Set<Voice> voices = textToSpeech.getVoices();
+                if (voices != null) {
+                    Voice preferred = null;
+                    for (Voice v : voices) {
+                        if (v == null || v.getLocale() == null) continue;
+                        if (!"en".equalsIgnoreCase(v.getLocale().getLanguage())) continue;
+                        String name = v.getName() != null ? v.getName().toLowerCase(Locale.US) : "";
+                        if (!v.isNetworkConnectionRequired() && (name.contains("male") || name.contains("iom") || name.contains("iob") || name.contains("tpd"))) {
+                            preferred = v;
+                            break;
+                        }
+                    }
+                    if (preferred != null) {
+                        textToSpeech.setVoice(preferred);
+                    }
+                }
+            }
+
+            float safeRate = Math.max(0.5f, Math.min(2.0f, rate));
+            float safePitch = Math.max(0.5f, Math.min(2.0f, pitch));
+            textToSpeech.setSpeechRate(safeRate);
+            textToSpeech.setPitch(safePitch);
+
+            String utteranceId = "daymark-tts-" + UUID.randomUUID();
+            activeUtteranceId = utteranceId;
+            int res = textToSpeech.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId);
+            return res == TextToSpeech.SUCCESS;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void shutdownTtsInternal() {
+        pendingTtsText = null;
+        pendingTtsCall = null;
+        ttsReady = false;
+        ttsInitializing = false;
+        if (textToSpeech != null) {
+            try {
+                textToSpeech.stop();
+                textToSpeech.shutdown();
+            } catch (Exception ignored) {}
+            textToSpeech = null;
+        }
+    }
+
     @Override
     protected void handleOnDestroy() {
         stopPreviewInternal();
+        shutdownTtsInternal();
         super.handleOnDestroy();
     }
 }

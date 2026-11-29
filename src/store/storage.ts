@@ -1,12 +1,21 @@
 import {
+  AdaptiveWarmupDrill,
+  AdaptiveWarmupPlan,
+  FocusTimeSlot,
   Goal,
   PersistedState,
+  RealSpeakingAttemptFeedback,
+  RealSpeakingCategoryId,
+  RealSpeakingCheckItem,
+  RealSpeakingComparison,
+  RealSpeakingSession,
   VoiceCoachFeedback,
   VoiceDailyChecklist,
   VoiceMasteryDurations,
   VoiceMasteryState,
   VoicePracticeScript,
   WakeUpChallengeMode,
+  WarmupLevel,
 } from '../types';
 import { todayKey } from '../utils/date';
 import {
@@ -202,6 +211,9 @@ function sanitizeVoiceMastery(raw: unknown): VoiceMasteryState {
             spokenText: entry.spokenText.slice(0, 1000),
             contextLabel: typeof entry.contextLabel === 'string' ? entry.contextLabel.slice(0, 80) : 'Interview Authority',
             deliveryTip: typeof entry.deliveryTip === 'string' ? entry.deliveryTip.slice(0, 300) : '',
+            ...(typeof entry.tailoredReason === 'string' && entry.tailoredReason.trim()
+              ? { tailoredReason: entry.tailoredReason.trim().slice(0, 200) }
+              : {}),
             generatedAt: typeof entry.generatedAt === 'string' ? entry.generatedAt : new Date().toISOString(),
           };
         }
@@ -227,11 +239,188 @@ function sanitizeVoiceMastery(raw: unknown): VoiceMasteryState {
     }
   }
 
+  const validCategories = new Set<RealSpeakingCategoryId>([
+    'qa-standup',
+    'bug-explanation',
+    'interview',
+    'kwik-klin-demo',
+  ]);
+
+  const sanitizeCheckItem = (rawItem: unknown): RealSpeakingCheckItem => {
+    const item = (rawItem && typeof rawItem === 'object' ? rawItem : {}) as Record<string, unknown>;
+    const verdict =
+      item.verdict === 'yes' || item.verdict === 'partial' || item.verdict === 'no'
+        ? item.verdict
+        : 'partial';
+    return {
+      verdict,
+      explanation: typeof item.explanation === 'string' ? item.explanation.slice(0, 400) : '',
+      ...(typeof item.quotedPhrase === 'string' && item.quotedPhrase.trim()
+        ? { quotedPhrase: item.quotedPhrase.trim().slice(0, 220) }
+        : {}),
+    };
+  };
+
+  const sanitizeAttemptFeedback = (rawFb: unknown): RealSpeakingAttemptFeedback | undefined => {
+    if (!rawFb || typeof rawFb !== 'object' || Array.isArray(rawFb)) return undefined;
+    const fb = rawFb as Record<string, unknown>;
+    return {
+      mainPointEarly: sanitizeCheckItem(fb.mainPointEarly),
+      supportingDetailClear: sanitizeCheckItem(fb.supportingDetailClear),
+      strongEnding: sanitizeCheckItem(fb.strongEnding),
+      oneFocusChange: typeof fb.oneFocusChange === 'string' ? fb.oneFocusChange.slice(0, 400) : '',
+      deliveryNote: typeof fb.deliveryNote === 'string' ? fb.deliveryNote.slice(0, 500) : '',
+      grammarNotes: typeof fb.grammarNotes === 'string' ? fb.grammarNotes.slice(0, 1000) : '',
+      conversationalRewrite:
+        typeof fb.conversationalRewrite === 'string' ? fb.conversationalRewrite.slice(0, 2500) : '',
+      naturalSampleAnswer:
+        typeof fb.naturalSampleAnswer === 'string' ? fb.naturalSampleAnswer.slice(0, 2500) : '',
+      createdAt: typeof fb.createdAt === 'string' ? fb.createdAt : new Date().toISOString(),
+    };
+  };
+
+  const sanitizeComparison = (rawComp: unknown): RealSpeakingComparison | undefined => {
+    if (!rawComp || typeof rawComp !== 'object' || Array.isArray(rawComp)) return undefined;
+    const c = rawComp as Record<string, unknown>;
+    return {
+      concreteImprovement:
+        typeof c.concreteImprovement === 'string' ? c.concreteImprovement.slice(0, 500) : '',
+      remainingPracticePoint:
+        typeof c.remainingPracticePoint === 'string' ? c.remainingPracticePoint.slice(0, 500) : '',
+      deliveryComparison:
+        typeof c.deliveryComparison === 'string' ? c.deliveryComparison.slice(0, 500) : '',
+      coachingSummary: typeof c.coachingSummary === 'string' ? c.coachingSummary.slice(0, 400) : '',
+      createdAt: typeof c.createdAt === 'string' ? c.createdAt : new Date().toISOString(),
+    };
+  };
+
+  const realSpeakingSessions: RealSpeakingSession[] = [];
+  if (Array.isArray(obj.realSpeakingSessions)) {
+    const seen = new Set<string>();
+    for (const rawSess of obj.realSpeakingSessions) {
+      if (!rawSess || typeof rawSess !== 'object' || Array.isArray(rawSess)) continue;
+      const s = rawSess as Record<string, unknown>;
+      const id = typeof s.id === 'string' && s.id.trim() ? s.id.trim().slice(0, 80) : '';
+      const dateKey = typeof s.dateKey === 'string' ? s.dateKey.trim().slice(0, 20) : '';
+      const category = s.category as RealSpeakingCategoryId;
+      if (!id || seen.has(id) || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey) || !validCategories.has(category)) {
+        continue;
+      }
+      seen.add(id);
+      realSpeakingSessions.push({
+        id,
+        dateKey,
+        category,
+        categoryLabel:
+          typeof s.categoryLabel === 'string' && s.categoryLabel.trim()
+            ? s.categoryLabel.trim().slice(0, 40)
+            : category,
+        promptId: typeof s.promptId === 'string' ? s.promptId.slice(0, 60) : '',
+        promptQuestion: typeof s.promptQuestion === 'string' ? s.promptQuestion.slice(0, 400) : '',
+        promptOutline: typeof s.promptOutline === 'string' ? s.promptOutline.slice(0, 240) : '',
+        attemptCount: s.attemptCount === 2 ? 2 : 1,
+        attempt1DurationSec:
+          typeof s.attempt1DurationSec === 'number' && Number.isFinite(s.attempt1DurationSec)
+            ? Math.max(0, Math.round(s.attempt1DurationSec))
+            : undefined,
+        attempt2DurationSec:
+          typeof s.attempt2DurationSec === 'number' && Number.isFinite(s.attempt2DurationSec)
+            ? Math.max(0, Math.round(s.attempt2DurationSec))
+            : undefined,
+        attempt1Transcript:
+          typeof s.attempt1Transcript === 'string' ? s.attempt1Transcript.slice(0, 4000) : undefined,
+        attempt2Transcript:
+          typeof s.attempt2Transcript === 'string' ? s.attempt2Transcript.slice(0, 4000) : undefined,
+        coachingSummary:
+          typeof s.coachingSummary === 'string' ? s.coachingSummary.slice(0, 500) : '',
+        attempt1Feedback: sanitizeAttemptFeedback(s.attempt1Feedback),
+        comparison: sanitizeComparison(s.comparison),
+        createdAt: typeof s.createdAt === 'string' ? s.createdAt : new Date().toISOString(),
+        updatedAt: typeof s.updatedAt === 'string' ? s.updatedAt : new Date().toISOString(),
+      });
+      if (realSpeakingSessions.length >= 250) break;
+    }
+  }
+
+  let adaptiveWarmup: AdaptiveWarmupPlan | undefined;
+  if (obj.adaptiveWarmup && typeof obj.adaptiveWarmup === 'object' && !Array.isArray(obj.adaptiveWarmup)) {
+    const aw = obj.adaptiveWarmup as Record<string, unknown>;
+    const rawBreathing =
+      aw.breathing && typeof aw.breathing === 'object' && !Array.isArray(aw.breathing)
+        ? (aw.breathing as Record<string, unknown>)
+        : null;
+    const rawDrills = Array.isArray(aw.drills) ? aw.drills : [];
+    const drills: AdaptiveWarmupDrill[] = [];
+    for (let i = 0; i < rawDrills.length && drills.length < 8; i++) {
+      const d = rawDrills[i];
+      if (!d || typeof d !== 'object' || Array.isArray(d)) continue;
+      const item = d as Record<string, unknown>;
+      const title = typeof item.title === 'string' ? item.title.trim().slice(0, 120) : '';
+      const instruction =
+        typeof item.instruction === 'string' ? item.instruction.trim().slice(0, 400) : '';
+      if (!title || !instruction) continue;
+      const practiceLines = Array.isArray(item.practiceLines)
+        ? item.practiceLines
+            .filter((line): line is string => typeof line === 'string' && line.trim().length > 0)
+            .slice(0, 5)
+            .map((line) => line.trim().slice(0, 220))
+        : undefined;
+      drills.push({
+        id:
+          typeof item.id === 'string' && item.id.trim()
+            ? item.id.trim().slice(0, 40)
+            : `drill-${drills.length + 1}`,
+        stepNumber: drills.length + 1,
+        shortTitle:
+          typeof item.shortTitle === 'string' && item.shortTitle.trim()
+            ? item.shortTitle.trim().slice(0, 32)
+            : `Step ${drills.length + 1}`,
+        title,
+        benefit: typeof item.benefit === 'string' ? item.benefit.trim().slice(0, 140) : '',
+        instruction,
+        cue: typeof item.cue === 'string' ? item.cue.trim().slice(0, 240) : '',
+        ...(practiceLines && practiceLines.length > 0 ? { practiceLines } : {}),
+      });
+    }
+
+    if (rawBreathing && drills.length >= 3) {
+      const levelRaw = Number(aw.level);
+      const level: WarmupLevel = levelRaw === 3 ? 3 : levelRaw === 2 ? 2 : 1;
+      adaptiveWarmup = {
+        level,
+        levelName:
+          typeof aw.levelName === 'string' && aw.levelName.trim()
+            ? aw.levelName.trim().slice(0, 80)
+            : `Level ${level} Custom Warm-up`,
+        focusReason:
+          typeof aw.focusReason === 'string' ? aw.focusReason.trim().slice(0, 240) : '',
+        breathing: {
+          inhaleSec: clampInt(rawBreathing.inhaleSec, 4, 2, 8),
+          holdSec: clampInt(rawBreathing.holdSec, 2, 0, 8),
+          exhaleSec: clampInt(rawBreathing.exhaleSec, 6, 3, 12),
+          label:
+            typeof rawBreathing.label === 'string' && rawBreathing.label.trim()
+              ? rawBreathing.label.trim().slice(0, 80)
+              : 'Guided Belly Breathing',
+          hinglishTip:
+            typeof rawBreathing.hinglishTip === 'string'
+              ? rawBreathing.hinglishTip.trim().slice(0, 240)
+              : '',
+        },
+        drills,
+        generatedAt: typeof aw.generatedAt === 'string' ? aw.generatedAt : new Date().toISOString(),
+        source: aw.source === 'ai' ? 'ai' : 'progress',
+      };
+    }
+  }
+
   return {
     durations,
     dailyChecks,
     dailyScripts,
     feedbackHistory,
+    realSpeakingSessions,
+    ...(adaptiveWarmup ? { adaptiveWarmup } : {}),
   };
 }
 
@@ -260,6 +449,85 @@ function sanitizeMantra(raw: unknown): string {
   return DEFAULT_WAKEUP_MANTRA;
 }
 
+export function createDefaultFocusTimes(): FocusTimeSlot[] {
+  return [
+    {
+      id: 'focus-morning',
+      label: 'Morning Deep Focus',
+      timeHHMM: '09:00',
+      enabled: true,
+      weekdays: [0, 1, 2, 3, 4, 5, 6],
+      goalIds: [],
+    },
+    {
+      id: 'focus-evening',
+      label: 'Evening Peak Session',
+      timeHHMM: '19:00',
+      enabled: true,
+      weekdays: [0, 1, 2, 3, 4, 5, 6],
+      goalIds: [],
+    },
+  ];
+}
+
+function sanitizeFocusTimes(raw: unknown): FocusTimeSlot[] {
+  if (!Array.isArray(raw)) {
+    return createDefaultFocusTimes();
+  }
+  const seenIds = new Set<string>();
+  const cleaned: FocusTimeSlot[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const obj = item as Record<string, unknown>;
+    const rawTime = typeof obj.timeHHMM === 'string' ? obj.timeHHMM.trim() : '';
+    if (!/^\d{2}:\d{2}$/.test(rawTime)) continue;
+    const [h, m] = rawTime.split(':').map(Number);
+    if (h < 0 || h > 23 || m < 0 || m > 59) continue;
+
+    const id =
+      typeof obj.id === 'string' && obj.id.trim().length > 0 && !seenIds.has(obj.id.trim())
+        ? obj.id.trim().slice(0, 64)
+        : `focus-${cleaned.length + 1}`;
+    seenIds.add(id);
+
+    const label =
+      typeof obj.label === 'string' && obj.label.trim().length > 0
+        ? obj.label.trim().slice(0, 60)
+        : 'Focus Window';
+
+    const rawDays = Array.isArray(obj.weekdays)
+      ? Array.from(
+          new Set(
+            obj.weekdays
+              .map((d) => Number(d))
+              .filter((d) => Number.isInteger(d) && d >= 0 && d <= 6)
+          )
+        ).sort((a, b) => a - b)
+      : [0, 1, 2, 3, 4, 5, 6];
+
+    const goalIds = Array.isArray(obj.goalIds)
+      ? Array.from(
+          new Set(
+            obj.goalIds
+              .filter((g): g is string => typeof g === 'string' && g.trim().length > 0)
+              .map((g) => g.trim())
+          )
+        )
+      : [];
+
+    cleaned.push({
+      id,
+      label,
+      timeHHMM: rawTime,
+      enabled: obj.enabled !== false,
+      weekdays: rawDays.length > 0 ? rawDays : [0, 1, 2, 3, 4, 5, 6],
+      goalIds,
+    });
+    if (cleaned.length >= 8) break;
+  }
+  return cleaned;
+}
+
 export function createInitialState(): PersistedState {
   return {
     version: 1,
@@ -274,6 +542,8 @@ export function createInitialState(): PersistedState {
       vibrationEnabled: true,
       wakeUpChallengeMode: 'mantra',
       wakeUpMantra: DEFAULT_WAKEUP_MANTRA,
+      focusNotificationsEnabled: true,
+      focusTimes: createDefaultFocusTimes(),
     },
     voiceMastery: createDefaultVoiceMasteryState(),
   };
@@ -314,6 +584,8 @@ export function loadPersistedState(): PersistedState {
         vibrationEnabled: parsed.preferences?.vibrationEnabled ?? true,
         wakeUpChallengeMode: sanitizeChallengeMode(parsed.preferences?.wakeUpChallengeMode),
         wakeUpMantra: sanitizeMantra(parsed.preferences?.wakeUpMantra),
+        focusNotificationsEnabled: parsed.preferences?.focusNotificationsEnabled ?? true,
+        focusTimes: sanitizeFocusTimes(parsed.preferences?.focusTimes),
       },
       voiceMastery: sanitizeVoiceMastery(parsed.voiceMastery),
     };
@@ -355,6 +627,8 @@ export function validateImportedState(jsonText: string): PersistedState | null {
         vibrationEnabled: parsed.preferences?.vibrationEnabled ?? true,
         wakeUpChallengeMode: sanitizeChallengeMode(parsed.preferences?.wakeUpChallengeMode),
         wakeUpMantra: sanitizeMantra(parsed.preferences?.wakeUpMantra),
+        focusNotificationsEnabled: parsed.preferences?.focusNotificationsEnabled ?? true,
+        focusTimes: sanitizeFocusTimes(parsed.preferences?.focusTimes),
       },
       voiceMastery: sanitizeVoiceMastery(parsed.voiceMastery),
     };

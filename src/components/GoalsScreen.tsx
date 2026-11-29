@@ -4,13 +4,15 @@ import {
   Archive,
   Bell,
   BellOff,
+  BellRing,
+  ChevronDown,
   Edit3,
   PauseCircle,
   PlayCircle,
   Plus,
   RotateCcw,
 } from 'lucide-react';
-import { Goal, GoalCategory, GoalStatus } from '../types';
+import { FocusTimeSlot, Goal, GoalCategory, GoalStatus } from '../types';
 import {
   formatDurationShort,
   formatTime12h,
@@ -18,9 +20,15 @@ import {
   todayKey,
   WEEKDAY_SHORT,
 } from '../utils/date';
+import { BestFocusTimesPanel } from './BestFocusTimesPanel';
 
 interface GoalsScreenProps {
   goals: Goal[];
+  focusNotificationsEnabled: boolean;
+  focusTimes: FocusTimeSlot[];
+  onToggleFocusNotifications: (enabled: boolean) => void;
+  onUpdateFocusTimes: (next: FocusTimeSlot[]) => void;
+  onTestFocusNotification: (slotId?: string) => Promise<void> | void;
   onAddGoal: () => void;
   onEditGoal: (goal: Goal) => void;
   onSetStatus: (goalId: string, status: GoalStatus) => void;
@@ -47,6 +55,11 @@ function formatTargetText(goal: Goal): string {
 
 export const GoalsScreen: React.FC<GoalsScreenProps> = ({
   goals,
+  focusNotificationsEnabled,
+  focusTimes,
+  onToggleFocusNotifications,
+  onUpdateFocusTimes,
+  onTestFocusNotification,
   onAddGoal,
   onEditGoal,
   onSetStatus,
@@ -55,6 +68,15 @@ export const GoalsScreen: React.FC<GoalsScreenProps> = ({
 }) => {
   const [statusFilter, setStatusFilter] = useState<GoalStatus>('active');
   const [categoryFilter, setCategoryFilter] = useState<'All' | GoalCategory>('All');
+  const [focusPanelOpen, setFocusPanelOpen] = useState(false);
+
+  const enabledFocusSlots = useMemo(
+    () =>
+      focusTimes
+        .filter((s) => s.enabled)
+        .sort((a, b) => a.timeHHMM.localeCompare(b.timeHHMM)),
+    [focusTimes]
+  );
 
   const counts = useMemo(
     () => ({
@@ -95,6 +117,64 @@ export const GoalsScreen: React.FC<GoalsScreenProps> = ({
           <span>Add Goal</span>
         </button>
       </div>
+
+      {/* Best Focus Times Push Reminders Banner & Collapsible Manager */}
+      <section className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] overflow-hidden">
+        <button
+          type="button"
+          aria-expanded={focusPanelOpen}
+          onClick={() => setFocusPanelOpen((v) => !v)}
+          className="w-full min-h-[56px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#FAF8F5] dark:hover:bg-[#252320]/60 transition-colors cursor-pointer"
+        >
+          <div className="flex items-start gap-3 min-w-0">
+            <span className="mt-0.5 w-8 h-8 rounded-xl bg-[#1E5B45]/10 dark:bg-[#4CA683]/15 text-[#1E5B45] dark:text-[#4CA683] flex items-center justify-center shrink-0">
+              <BellRing className="w-4 h-4" />
+            </span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC]">
+                  Best Focus Times
+                </p>
+                <span
+                  className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md ${
+                    focusNotificationsEnabled && enabledFocusSlots.length > 0
+                      ? 'bg-[#1E5B45]/10 dark:bg-[#4CA683]/15 text-[#1E5B45] dark:text-[#4CA683]'
+                      : 'bg-[#F2EFE9] dark:bg-[#252320] text-[#6B655E] dark:text-[#A39D93]'
+                  }`}
+                >
+                  {focusNotificationsEnabled && enabledFocusSlots.length > 0
+                    ? `${enabledFocusSlots.length} active`
+                    : 'Paused'}
+                </span>
+              </div>
+              <p className="mt-0.5 text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
+                {focusNotificationsEnabled && enabledFocusSlots.length > 0
+                  ? enabledFocusSlots.map((s) => formatTime12h(s.timeHHMM)).join(' · ')
+                  : 'Set your peak hours for daily habit push reminders'}
+              </p>
+            </div>
+          </div>
+
+          <ChevronDown
+            className={`w-5 h-5 text-[#6B655E] dark:text-[#A39D93] shrink-0 transition-transform duration-200 ${
+              focusPanelOpen ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+
+        {focusPanelOpen && (
+          <div className="px-4 pb-4 pt-2 border-t border-[#E7E3DC] dark:border-[#2E2C28]">
+            <BestFocusTimesPanel
+              goals={goals}
+              focusNotificationsEnabled={focusNotificationsEnabled}
+              focusTimes={focusTimes}
+              onToggleEnabled={onToggleFocusNotifications}
+              onUpdateFocusTimes={onUpdateFocusTimes}
+              onTestFocusNotification={onTestFocusNotification}
+            />
+          </div>
+        )}
+      </section>
 
       {/* Filter Controls */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">

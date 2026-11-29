@@ -2,12 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActiveAlarmAlert,
   ActiveTimerState,
+  AdaptiveWarmupPlan,
   AppPreferences,
   DailyLog,
   Goal,
   GoalScheduleSnapshot,
   GoalStatus,
   PersistedState,
+  RealSpeakingSession,
   TimerMode,
   ToneId,
   VoiceCoachFeedback,
@@ -60,31 +62,58 @@ function upsertTodaySnapshot(goal: Goal, dateKey: string): GoalScheduleSnapshot[
   return history;
 }
 
-function showBrowserNotification(title: string, body: string): void {
-  if (typeof window === 'undefined' || !('Notification' in window)) return;
-  if (Notification.permission === 'granted') {
+async function showBrowserNotification(
+  title: string,
+  body: string,
+  tag?: string
+): Promise<boolean> {
+  if (typeof window === 'undefined' || !('Notification' in window)) return false;
+  if (Notification.permission !== 'granted') return false;
+
+  const notifTag = tag || `daymark-${title}`;
+  const options: NotificationOptions = {
+    body,
+    icon: '/pwa-192x192.png',
+    badge: '/pwa-192x192.png',
+    tag: notifTag,
+  };
+
+  // Prefer Service Worker registration notifications for PWA & mobile reliability
+  if ('serviceWorker' in navigator) {
     try {
-      new Notification(title, {
-        body,
-        icon: '/pwa-192x192.png',
-        badge: '/pwa-192x192.png',
-        tag: `daymark-${title}`,
-      });
-    } catch {
-      // Some mobile browsers require ServiceWorkerRegistration.showNotification
-      if ('serviceWorker' in navigator) {
-        void navigator.serviceWorker.ready
-          .then((reg) =>
-            reg.showNotification(title, {
-              body,
-              icon: '/pwa-192x192.png',
-              tag: `daymark-${title}`,
-            })
-          )
-          .catch(() => {});
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg && reg.active) {
+        await reg.showNotification(title, options);
+        return true;
       }
+    } catch {
+      // Fall through to direct Notification constructor
     }
   }
+
+  try {
+    new Notification(title, options);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function buildFocusGoalsSummary(goals: Goal[]): string {
+  if (goals.length === 0) {
+    return 'All active goals for this focus window are already complete!';
+  }
+  if (goals.length === 1) {
+    return `Up next: ${goals[0].name}`;
+  }
+  const preview = goals
+    .slice(0, 2)
+    .map((g) => g.name)
+    .join(', ');
+  const remaining = goals.length - 2;
+  return remaining > 0
+    ? `${goals.length} active goals ready: ${preview} & ${remaining} more`
+    : `${goals.length} active goals ready: ${preview}`;
 }
 
 export function useAppStore() {
@@ -141,10 +170,19 @@ export function useAppStore() {
     }
   }, [state.preferences.theme]);
 
-  // Sync all active goal reminders & wake-up alarms with native Android AlarmManager
+  // Sync all active goal reminders, wake-up alarms & Best Focus Times with native Android AlarmManager
   useEffect(() => {
-    void androidAlarms.syncGoalReminders(state.goals);
-  }, [state.goals]);
+    void androidAlarms.syncGoalReminders(state.goals, {
+      enabled: state.preferences.focusNotificationsEnabled,
+      focusTimes: state.preferences.focusTimes,
+      defaultToneId: state.preferences.defaultToneId,
+    });
+  }, [
+    state.goals,
+    state.preferences.focusNotificationsEnabled,
+    state.preferences.focusTimes,
+    state.preferences.defaultToneId,
+  ]);
 
   // Sync wake-up anti-sleep challenge mode & mantra to Android SharedPreferences
   useEffect(() => {
@@ -324,15 +362,60 @@ export function useAppStore() {
           showBrowserNotification(`Alarm: ${goal.name}`, 'Complete your wake-up challenge to stop.');
         } else {
           audioEngine.playToneOnce(goal.reminder.toneId, state.preferences.vibrationEnabled);
-          showBrowserNotification(`Reminder: ${goal.name}`, `Scheduled for ${hhmm}`);
+          void showBrowserNotification(`Reminder: ${goal.name}`, `Scheduled for ${hhmm}`);
           pushToast(`Reminder: ${goal.name}`);
+        }
+      }
+
+      // Check user-defined Best Focus Time windows for active incomplete goals
+      if (state.preferences.focusNotificationsEnabled && state.preferences.focusTimes.length > 0) {
+        const weekday = now.getDay();
+        for (const slot of state.preferences.focusTimes) {
+          if (!slot.enabled) continue;
+          if (slot.timeHHMM !== hhmm) continue;
+          if (!slot.weekdays.includes(weekday)) continue;
+
+          const focusFireKey = `focus::${tKey}::${slot.id}::${hhmm}`;
+          if (firedAlarmsRef.current.has(focusFireKey)) continue;
+          firedAlarmsRef.current.add(focusFireKey);
+
+          const pendingGoals = state.goals.filter((g) => {
+            if (g.status !== 'active') return false;
+            if (!matchesSchedule(g.schedule, tKey)) return false;
+            if (slot.goalIds.length > 0 && !slot.goalIds.includes(g.id)) return false;
+            const log = state.logs[makeLogKey(tKey, g.id)];
+            return !isLogComplete(log, g.targetType, g.targetValue);
+          });
+
+          if (pendingGoals.length === 0) continue;
+
+          const focusTone: ToneId =
+            state.preferences.defaultToneId === 'custom' && !audioEngine.hasCustomAudio()
+              ? 'chime'
+              : state.preferences.defaultToneId;
+          const summary = buildFocusGoalsSummary(pendingGoals);
+          audioEngine.playToneOnce(focusTone, state.preferences.vibrationEnabled);
+          void showBrowserNotification(
+            `Best Focus Time · ${slot.label}`,
+            summary,
+            `daymark-focus-${slot.id}`
+          );
+          pushToast(`${slot.label}: ${summary}`);
         }
       }
     };
 
     const handle = window.setInterval(checkReminders, 1000);
     return () => window.clearInterval(handle);
-  }, [pushToast, state.goals, state.logs, state.preferences.defaultToneId, state.preferences.vibrationEnabled]);
+  }, [
+    pushToast,
+    state.goals,
+    state.logs,
+    state.preferences.defaultToneId,
+    state.preferences.focusNotificationsEnabled,
+    state.preferences.focusTimes,
+    state.preferences.vibrationEnabled,
+  ]);
 
   // --- Goal CRUD (preserves past completion records & schedule history) ---
 
@@ -804,7 +887,7 @@ export function useAppStore() {
         audioEngine.startAlarmLoop(chosenTone, state.preferences.vibrationEnabled);
       } else {
         audioEngine.playToneOnce(chosenTone, state.preferences.vibrationEnabled);
-        showBrowserNotification('Daymark Test Reminder', 'Reminder tone played successfully.');
+        void showBrowserNotification('Daymark Test Reminder', 'Reminder tone played successfully.');
         pushToast('Played test reminder chime');
       }
     },
@@ -814,6 +897,75 @@ export function useAppStore() {
       state.preferences.vibrationEnabled,
       state.preferences.wakeUpChallengeMode,
       state.preferences.wakeUpMantra,
+    ]
+  );
+
+  const triggerFocusTimeNotification = useCallback(
+    async (slotId?: string) => {
+      audioEngine.unlock();
+      const tKey = todayKey();
+      const slot =
+        state.preferences.focusTimes.find((s) => s.id === slotId) ??
+        state.preferences.focusTimes.find((s) => s.enabled) ??
+        state.preferences.focusTimes[0];
+
+      const label = slot?.label ?? 'Focus Window';
+      const pendingGoals = state.goals.filter((g) => {
+        if (g.status !== 'active') return false;
+        if (!matchesSchedule(g.schedule, tKey)) return false;
+        if (slot && slot.goalIds.length > 0 && !slot.goalIds.includes(g.id)) return false;
+        const log = state.logs[makeLogKey(tKey, g.id)];
+        return !isLogComplete(log, g.targetType, g.targetValue);
+      });
+
+      const activeFallback =
+        pendingGoals.length > 0
+          ? pendingGoals
+          : state.goals.filter((g) => g.status === 'active');
+
+      const summary = buildFocusGoalsSummary(activeFallback);
+      const tone: ToneId =
+        state.preferences.defaultToneId === 'custom' && !audioEngine.hasCustomAudio()
+          ? 'chime'
+          : state.preferences.defaultToneId;
+
+      if (androidAlarms.isNativeAndroid()) {
+        const perm = await androidAlarms.checkPermissions();
+        if (perm.notifications !== 'granted') {
+          await androidAlarms.requestNotificationPermission();
+        }
+        await androidAlarms.triggerNativeTestAlarm(
+          `Best Focus Time · ${label}`,
+          tone,
+          false
+        );
+        pushToast(`Sent focus reminder: ${label}`);
+        return;
+      }
+
+      if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'default') {
+        await Notification.requestPermission();
+      }
+
+      audioEngine.playToneOnce(tone, state.preferences.vibrationEnabled);
+      const delivered = await showBrowserNotification(
+        `Best Focus Time · ${label}`,
+        summary,
+        `daymark-focus-test-${slot?.id ?? 'default'}`
+      );
+      pushToast(
+        delivered
+          ? `Focus notification sent · ${label}`
+          : `${label}: ${summary}`
+      );
+    },
+    [
+      pushToast,
+      state.goals,
+      state.logs,
+      state.preferences.defaultToneId,
+      state.preferences.focusTimes,
+      state.preferences.vibrationEnabled,
     ]
   );
 
@@ -1113,6 +1265,85 @@ export function useAppStore() {
     [pushToast]
   );
 
+  const saveRealSpeakingSession = useCallback(
+    (session: RealSpeakingSession, silentToast = false) => {
+      setState((prev) => {
+        const existingCheck: VoiceDailyChecklist = prev.voiceMastery.dailyChecks[session.dateKey] ?? {
+          warmup: false,
+          speaking: false,
+          reading: false,
+        };
+        const nextCheck: VoiceDailyChecklist = {
+          ...existingCheck,
+          speaking: true,
+        };
+        const doneCount = countVoiceChecks(nextCheck);
+        const logKey = makeLogKey(session.dateKey, VOICE_MASTERY_GOAL_ID);
+        const existingLog: DailyLog = prev.logs[logKey] ?? {
+          dateKey: session.dateKey,
+          goalId: VOICE_MASTERY_GOAL_ID,
+          completed: false,
+          countValue: 0,
+          durationSeconds: 0,
+          sessions: [],
+          updatedAt: new Date().toISOString(),
+        };
+
+        const existingSessions = prev.voiceMastery.realSpeakingSessions ?? [];
+        const existingIdx = existingSessions.findIndex((item) => item.id === session.id);
+        const nextSessions =
+          existingIdx >= 0
+            ? existingSessions.map((item, idx) => (idx === existingIdx ? session : item))
+            : [session, ...existingSessions].slice(0, 250);
+
+        return {
+          ...prev,
+          voiceMastery: {
+            ...prev.voiceMastery,
+            dailyChecks: {
+              ...prev.voiceMastery.dailyChecks,
+              [session.dateKey]: nextCheck,
+            },
+            realSpeakingSessions: nextSessions,
+          },
+          logs: {
+            ...prev.logs,
+            [logKey]: {
+              ...existingLog,
+              countValue: doneCount,
+              completed: doneCount === 3,
+              updatedAt: new Date().toISOString(),
+            },
+          },
+        };
+      });
+      if (!silentToast) {
+        pushToast(
+          session.attemptCount === 2
+            ? 'Attempt 2 compared & saved to your speaking log (1 session)'
+            : 'Real Speaking coaching saved & Speaking Practice checked off'
+        );
+      }
+    },
+    [pushToast]
+  );
+
+  const saveAdaptiveWarmup = useCallback(
+    (plan: AdaptiveWarmupPlan | null) => {
+      setState((prev) => ({
+        ...prev,
+        voiceMastery: {
+          ...prev.voiceMastery,
+          adaptiveWarmup: plan ?? undefined,
+        },
+      }));
+      if (plan) {
+        pushToast('Naya personalized Hinglish warm-up ready!');
+      }
+    },
+    [pushToast]
+  );
+
   const exportBackupJson = useCallback(() => {
     return JSON.stringify(state, null, 2);
   }, [state]);
@@ -1153,6 +1384,7 @@ export function useAppStore() {
     finishTimer,
     discardTimer,
     triggerTestAlarm,
+    triggerFocusTimeNotification,
     temporarilyMuteActiveAlarm,
     resumeActiveAlarmImmediately,
     dismissActiveAlarm,
@@ -1167,6 +1399,8 @@ export function useAppStore() {
     updateVoiceDurations,
     saveVoiceScript,
     saveVoiceFeedback,
+    saveRealSpeakingSession,
+    saveAdaptiveWarmup,
     exportBackupJson,
     importBackupJson,
   };
