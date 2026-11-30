@@ -9,9 +9,12 @@ import {
   GoalScheduleSnapshot,
   GoalStatus,
   PersistedState,
+  PhoneDetoxState,
+  PhoneFreeSession,
   RealSpeakingSession,
   TimerMode,
   ToneId,
+  UrgePauseEntry,
   VoiceCoachFeedback,
   VoiceDailyChecklist,
   VoiceMasteryDurations,
@@ -21,6 +24,7 @@ import { isLogComplete, makeLogKey, matchesSchedule } from '../utils/analytics';
 import { audioEngine } from '../utils/audio';
 import { deleteCustomAudioFile, saveCustomAudioFile } from '../utils/customSoundStorage';
 import { formatDurationShort, todayKey } from '../utils/date';
+import { getOrCreateDetoxDailyLog } from '../utils/phoneDetox';
 import { countVoiceChecks, VOICE_MASTERY_GOAL_ID } from '../utils/voiceMastery';
 import { Capacitor } from '@capacitor/core';
 import { androidAlarms } from '../native/androidAlarms';
@@ -170,18 +174,30 @@ export function useAppStore() {
     }
   }, [state.preferences.theme]);
 
-  // Sync all active goal reminders, wake-up alarms & Best Focus Times with native Android AlarmManager
+  // Sync all active goal reminders, wake-up alarms, Best Focus Times & Digital Sunset with native Android AlarmManager
   useEffect(() => {
-    void androidAlarms.syncGoalReminders(state.goals, {
-      enabled: state.preferences.focusNotificationsEnabled,
-      focusTimes: state.preferences.focusTimes,
-      defaultToneId: state.preferences.defaultToneId,
-    });
+    void androidAlarms.syncGoalReminders(
+      state.goals,
+      {
+        enabled: state.preferences.focusNotificationsEnabled,
+        focusTimes: state.preferences.focusTimes,
+        defaultToneId: state.preferences.defaultToneId,
+      },
+      {
+        enabled: state.phoneDetox.digitalSunsetEnabled,
+        timeHHMM: state.phoneDetox.digitalSunsetTimeHHMM,
+        message: state.phoneDetox.digitalSunsetMessage,
+        defaultToneId: state.preferences.defaultToneId,
+      }
+    );
   }, [
     state.goals,
     state.preferences.focusNotificationsEnabled,
     state.preferences.focusTimes,
     state.preferences.defaultToneId,
+    state.phoneDetox.digitalSunsetEnabled,
+    state.phoneDetox.digitalSunsetTimeHHMM,
+    state.phoneDetox.digitalSunsetMessage,
   ]);
 
   // Sync wake-up anti-sleep challenge mode & mantra to Android SharedPreferences
@@ -403,6 +419,28 @@ export function useAppStore() {
           pushToast(`${slot.label}: ${summary}`);
         }
       }
+
+      // Check Night Digital Sunset bedtime cutoff reminder
+      if (
+        state.phoneDetox.digitalSunsetEnabled &&
+        state.phoneDetox.digitalSunsetTimeHHMM === hhmm
+      ) {
+        const sunsetFireKey = `sunset::${tKey}::${hhmm}`;
+        if (!firedAlarmsRef.current.has(sunsetFireKey)) {
+          firedAlarmsRef.current.add(sunsetFireKey);
+          const sunsetTone: ToneId =
+            state.preferences.defaultToneId === 'custom' && !audioEngine.hasCustomAudio()
+              ? 'soft-pulse'
+              : state.preferences.defaultToneId;
+          audioEngine.playToneOnce(sunsetTone, state.preferences.vibrationEnabled);
+          void showBrowserNotification(
+            'Night Digital Sunset · Phone Side Rakho',
+            state.phoneDetox.digitalSunsetMessage,
+            'daymark-digital-sunset'
+          );
+          pushToast(`Digital Sunset: ${state.phoneDetox.digitalSunsetMessage}`);
+        }
+      }
     };
 
     const handle = window.setInterval(checkReminders, 1000);
@@ -411,6 +449,9 @@ export function useAppStore() {
     pushToast,
     state.goals,
     state.logs,
+    state.phoneDetox.digitalSunsetEnabled,
+    state.phoneDetox.digitalSunsetMessage,
+    state.phoneDetox.digitalSunsetTimeHHMM,
     state.preferences.defaultToneId,
     state.preferences.focusNotificationsEnabled,
     state.preferences.focusTimes,
@@ -1344,6 +1385,210 @@ export function useAppStore() {
     [pushToast]
   );
 
+  // --- Phone Detox & Focus Shield ---
+
+  const updatePhoneDetoxSettings = useCallback(
+    (
+      patch: Partial<
+        Pick<
+          PhoneDetoxState,
+          | 'dailyBudgetMinutes'
+          | 'digitalSunsetEnabled'
+          | 'digitalSunsetTimeHHMM'
+          | 'digitalSunsetMessage'
+        >
+      >
+    ) => {
+      setState((prev) => ({
+        ...prev,
+        phoneDetox: {
+          ...prev.phoneDetox,
+          ...patch,
+          dailyBudgetMinutes:
+            patch.dailyBudgetMinutes !== undefined
+              ? Math.max(15, Math.min(480, Math.round(patch.dailyBudgetMinutes)))
+              : prev.phoneDetox.dailyBudgetMinutes,
+        },
+      }));
+    },
+    []
+  );
+
+  const logScreenTime = useCallback(
+    (dateKey: string, minutes: number | null, topDistractingApp?: string) => {
+      const clamped =
+        minutes === null ? null : Math.max(0, Math.min(1440, Math.round(minutes)));
+      setState((prev) => {
+        const current = getOrCreateDetoxDailyLog(prev.phoneDetox, dateKey);
+        return {
+          ...prev,
+          phoneDetox: {
+            ...prev.phoneDetox,
+            dailyLogs: {
+              ...prev.phoneDetox.dailyLogs,
+              [dateKey]: {
+                ...current,
+                screenTimeMinutes: clamped,
+                topDistractingApp:
+                  topDistractingApp !== undefined
+                    ? topDistractingApp || undefined
+                    : current.topDistractingApp,
+                updatedAt: new Date().toISOString(),
+              },
+            },
+          },
+        };
+      });
+      if (clamped !== null) {
+        pushToast(`Screen time saved: ${clamped}m`);
+      }
+    },
+    [pushToast]
+  );
+
+  const savePhoneFreeSession = useCallback(
+    (input: Omit<PhoneFreeSession, 'id' | 'endedAt'>) => {
+      const nowIso = new Date().toISOString();
+      const minutesEarned = Math.max(1, Math.round(input.actualSeconds / 60));
+      const newSession: PhoneFreeSession = {
+        ...input,
+        id: `pfs-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        endedAt: nowIso,
+      };
+      setState((prev) => {
+        const current = getOrCreateDetoxDailyLog(prev.phoneDetox, input.dateKey);
+        return {
+          ...prev,
+          phoneDetox: {
+            ...prev.phoneDetox,
+            dailyLogs: {
+              ...prev.phoneDetox.dailyLogs,
+              [input.dateKey]: {
+                ...current,
+                focusMinutes: current.focusMinutes + minutesEarned,
+                cleanFocusSessions:
+                  current.cleanFocusSessions + (input.completedClean ? 1 : 0),
+                distractionSlips: current.distractionSlips + Math.max(0, input.slips),
+                updatedAt: nowIso,
+              },
+            },
+            recentFocusSessions: [
+              newSession,
+              ...prev.phoneDetox.recentFocusSessions,
+            ].slice(0, 40),
+          },
+        };
+      });
+      pushToast(
+        input.completedClean
+          ? `Clean ${minutesEarned}m Phone-Free session saved!`
+          : `Saved ${minutesEarned}m focus session (${input.slips} ${input.slips === 1 ? 'slip' : 'slips'})`
+      );
+    },
+    [pushToast]
+  );
+
+  const logUrgePause = useCallback(
+    (input: Omit<UrgePauseEntry, 'id' | 'completedAt'>) => {
+      const nowIso = new Date().toISOString();
+      const newEntry: UrgePauseEntry = {
+        ...input,
+        id: `urge-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        completedAt: nowIso,
+      };
+      setState((prev) => {
+        const current = getOrCreateDetoxDailyLog(prev.phoneDetox, input.dateKey);
+        return {
+          ...prev,
+          phoneDetox: {
+            ...prev.phoneDetox,
+            dailyLogs: {
+              ...prev.phoneDetox.dailyLogs,
+              [input.dateKey]: {
+                ...current,
+                urgesResisted: current.urgesResisted + 1,
+                updatedAt: nowIso,
+              },
+            },
+            recentUrgePauses: [newEntry, ...prev.phoneDetox.recentUrgePauses].slice(0, 40),
+          },
+        };
+      });
+      pushToast('Shabaash! Scroll urge beat kiya (+1 Urge Resisted)');
+    },
+    [pushToast]
+  );
+
+  const toggleDigitalSunsetKept = useCallback(
+    (dateKey: string) => {
+      let nextKept = false;
+      setState((prev) => {
+        const current = getOrCreateDetoxDailyLog(prev.phoneDetox, dateKey);
+        nextKept = !current.digitalSunsetKept;
+        return {
+          ...prev,
+          phoneDetox: {
+            ...prev.phoneDetox,
+            dailyLogs: {
+              ...prev.phoneDetox.dailyLogs,
+              [dateKey]: {
+                ...current,
+                digitalSunsetKept: nextKept,
+                updatedAt: new Date().toISOString(),
+              },
+            },
+          },
+        };
+      });
+      pushToast(
+        nextKept
+          ? 'Digital Sunset check-in saved — phone-free night!'
+          : 'Digital Sunset check-in unchecked'
+      );
+    },
+    [pushToast]
+  );
+
+  const triggerTestDigitalSunset = useCallback(async () => {
+    audioEngine.unlock();
+    const tone: ToneId =
+      state.preferences.defaultToneId === 'custom' && !audioEngine.hasCustomAudio()
+        ? 'soft-pulse'
+        : state.preferences.defaultToneId;
+    if (androidAlarms.isNativeAndroid()) {
+      const perm = await androidAlarms.checkPermissions();
+      if (perm.notifications !== 'granted') {
+        await androidAlarms.requestNotificationPermission();
+      }
+      await androidAlarms.triggerNativeTestAlarm(
+        'Night Digital Sunset · Phone Side Rakho',
+        tone,
+        false
+      );
+      pushToast('Sent Night Digital Sunset test reminder');
+      return;
+    }
+    if (
+      typeof window !== 'undefined' &&
+      'Notification' in window &&
+      Notification.permission === 'default'
+    ) {
+      await Notification.requestPermission();
+    }
+    audioEngine.playToneOnce(tone, state.preferences.vibrationEnabled);
+    await showBrowserNotification(
+      'Night Digital Sunset · Phone Side Rakho',
+      state.phoneDetox.digitalSunsetMessage,
+      'daymark-digital-sunset-test'
+    );
+    pushToast(`Digital Sunset: ${state.phoneDetox.digitalSunsetMessage}`);
+  }, [
+    pushToast,
+    state.phoneDetox.digitalSunsetMessage,
+    state.preferences.defaultToneId,
+    state.preferences.vibrationEnabled,
+  ]);
+
   const exportBackupJson = useCallback(() => {
     return JSON.stringify(state, null, 2);
   }, [state]);
@@ -1401,6 +1646,12 @@ export function useAppStore() {
     saveVoiceFeedback,
     saveRealSpeakingSession,
     saveAdaptiveWarmup,
+    updatePhoneDetoxSettings,
+    logScreenTime,
+    savePhoneFreeSession,
+    logUrgePause,
+    toggleDigitalSunsetKept,
+    triggerTestDigitalSunset,
     exportBackupJson,
     importBackupJson,
   };

@@ -4,11 +4,15 @@ import {
   FocusTimeSlot,
   Goal,
   PersistedState,
+  PhoneDetoxDailyLog,
+  PhoneDetoxState,
+  PhoneFreeSession,
   RealSpeakingAttemptFeedback,
   RealSpeakingCategoryId,
   RealSpeakingCheckItem,
   RealSpeakingComparison,
   RealSpeakingSession,
+  UrgePauseEntry,
   VoiceCoachFeedback,
   VoiceDailyChecklist,
   VoiceMasteryDurations,
@@ -18,6 +22,12 @@ import {
   WarmupLevel,
 } from '../types';
 import { todayKey } from '../utils/date';
+import {
+  createDefaultPhoneDetoxState,
+  DEFAULT_DAILY_BUDGET_MINUTES,
+  DEFAULT_DIGITAL_SUNSET_MESSAGE,
+  DEFAULT_DIGITAL_SUNSET_TIME,
+} from '../utils/phoneDetox';
 import {
   createDefaultVoiceMasteryState,
   createVoiceMasteryGoal,
@@ -528,6 +538,103 @@ function sanitizeFocusTimes(raw: unknown): FocusTimeSlot[] {
   return cleaned;
 }
 
+function sanitizePhoneDetox(raw: unknown): PhoneDetoxState {
+  const defaults = createDefaultPhoneDetoxState();
+  if (!raw || typeof raw !== 'object') return defaults;
+  const src = raw as Partial<PhoneDetoxState>;
+
+  const dailyBudgetMinutes = clampInt(
+    src.dailyBudgetMinutes,
+    15,
+    480,
+    DEFAULT_DAILY_BUDGET_MINUTES
+  );
+  const digitalSunsetEnabled = src.digitalSunsetEnabled !== false;
+  const rawSunsetTime =
+    typeof src.digitalSunsetTimeHHMM === 'string' &&
+    /^\d{2}:\d{2}$/.test(src.digitalSunsetTimeHHMM)
+      ? src.digitalSunsetTimeHHMM
+      : DEFAULT_DIGITAL_SUNSET_TIME;
+  const digitalSunsetMessage =
+    typeof src.digitalSunsetMessage === 'string' && src.digitalSunsetMessage.trim().length > 0
+      ? src.digitalSunsetMessage.trim().slice(0, 160)
+      : DEFAULT_DIGITAL_SUNSET_MESSAGE;
+
+  const dailyLogs: Record<string, PhoneDetoxDailyLog> = {};
+  if (src.dailyLogs && typeof src.dailyLogs === 'object') {
+    for (const [key, val] of Object.entries(src.dailyLogs)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !val || typeof val !== 'object') continue;
+      const obj = val as Partial<PhoneDetoxDailyLog>;
+      const screenTimeMinutes =
+        typeof obj.screenTimeMinutes === 'number' && Number.isFinite(obj.screenTimeMinutes)
+          ? Math.max(0, Math.min(1440, Math.round(obj.screenTimeMinutes)))
+          : null;
+      dailyLogs[key] = {
+        dateKey: key,
+        screenTimeMinutes,
+        topDistractingApp:
+          typeof obj.topDistractingApp === 'string' && obj.topDistractingApp.trim().length > 0
+            ? obj.topDistractingApp.trim().slice(0, 40)
+            : undefined,
+        focusMinutes: clampInt(obj.focusMinutes, 0, 1440, 0),
+        cleanFocusSessions: clampInt(obj.cleanFocusSessions, 0, 100, 0),
+        distractionSlips: clampInt(obj.distractionSlips, 0, 500, 0),
+        urgesResisted: clampInt(obj.urgesResisted, 0, 500, 0),
+        digitalSunsetKept: Boolean(obj.digitalSunsetKept),
+        updatedAt: typeof obj.updatedAt === 'string' ? obj.updatedAt : new Date().toISOString(),
+      };
+    }
+  }
+
+  const recentFocusSessions: PhoneFreeSession[] = [];
+  if (Array.isArray(src.recentFocusSessions)) {
+    for (const item of src.recentFocusSessions) {
+      if (!item || typeof item !== 'object') continue;
+      const obj = item as Partial<PhoneFreeSession>;
+      if (typeof obj.id !== 'string' || typeof obj.dateKey !== 'string') continue;
+      recentFocusSessions.push({
+        id: obj.id,
+        dateKey: obj.dateKey,
+        targetMinutes: clampInt(obj.targetMinutes, 1, 300, 30),
+        actualSeconds: clampInt(obj.actualSeconds, 0, 28800, 0),
+        slips: clampInt(obj.slips, 0, 200, 0),
+        completedClean: Boolean(obj.completedClean),
+        endedAt: typeof obj.endedAt === 'string' ? obj.endedAt : new Date().toISOString(),
+      });
+      if (recentFocusSessions.length >= 40) break;
+    }
+  }
+
+  const recentUrgePauses: UrgePauseEntry[] = [];
+  if (Array.isArray(src.recentUrgePauses)) {
+    for (const item of src.recentUrgePauses) {
+      if (!item || typeof item !== 'object') continue;
+      const obj = item as Partial<UrgePauseEntry>;
+      if (typeof obj.id !== 'string' || typeof obj.dateKey !== 'string') continue;
+      recentUrgePauses.push({
+        id: obj.id,
+        dateKey: obj.dateKey,
+        trigger: typeof obj.trigger === 'string' ? obj.trigger.slice(0, 80) : 'Habit',
+        redirectAction:
+          typeof obj.redirectAction === 'string' ? obj.redirectAction.slice(0, 80) : 'Paused',
+        completedAt:
+          typeof obj.completedAt === 'string' ? obj.completedAt : new Date().toISOString(),
+      });
+      if (recentUrgePauses.length >= 40) break;
+    }
+  }
+
+  return {
+    dailyBudgetMinutes,
+    digitalSunsetEnabled,
+    digitalSunsetTimeHHMM: rawSunsetTime,
+    digitalSunsetMessage,
+    dailyLogs,
+    recentFocusSessions,
+    recentUrgePauses,
+  };
+}
+
 export function createInitialState(): PersistedState {
   return {
     version: 1,
@@ -546,6 +653,7 @@ export function createInitialState(): PersistedState {
       focusTimes: createDefaultFocusTimes(),
     },
     voiceMastery: createDefaultVoiceMasteryState(),
+    phoneDetox: createDefaultPhoneDetoxState(),
   };
 }
 
@@ -588,6 +696,7 @@ export function loadPersistedState(): PersistedState {
         focusTimes: sanitizeFocusTimes(parsed.preferences?.focusTimes),
       },
       voiceMastery: sanitizeVoiceMastery(parsed.voiceMastery),
+      phoneDetox: sanitizePhoneDetox(parsed.phoneDetox),
     };
   } catch {
     return createInitialState();
@@ -631,6 +740,7 @@ export function validateImportedState(jsonText: string): PersistedState | null {
         focusTimes: sanitizeFocusTimes(parsed.preferences?.focusTimes),
       },
       voiceMastery: sanitizeVoiceMastery(parsed.voiceMastery),
+      phoneDetox: sanitizePhoneDetox(parsed.phoneDetox),
     };
   } catch {
     return null;

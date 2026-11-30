@@ -255,6 +255,12 @@ export const androidAlarms = {
       enabled: boolean;
       focusTimes: FocusTimeSlot[];
       defaultToneId: ToneId;
+    },
+    digitalSunset?: {
+      enabled: boolean;
+      timeHHMM: string;
+      message: string;
+      defaultToneId: ToneId;
     }
   ): Promise<void> {
     if (!isNativeAndroid()) return;
@@ -317,6 +323,37 @@ export const androidAlarms = {
             weekdays: slot.weekdays,
             timeHHMM: slot.timeHHMM,
           });
+        }
+      }
+    }
+
+    if (digitalSunset?.enabled && /^\d{2}:\d{2}$/.test(digitalSunset.timeHHMM)) {
+      const [hStr, mStr] = digitalSunset.timeHHMM.split(':');
+      const hours = Number(hStr);
+      const minutes = Number(mStr);
+      if (!Number.isNaN(hours) && !Number.isNaN(minutes)) {
+        const startDateKey = todayKey();
+        for (let offset = 0; offset < 2; offset++) {
+          const candidateDate = parseDateKey(addDays(startDateKey, offset));
+          candidateDate.setHours(hours, minutes, 0, 0);
+          if (candidateDate.getTime() > nowMs + 1000) {
+            alarms.push({
+              id: stableNumericId('detox::digital-sunset'),
+              goalId: 'detox::digital-sunset',
+              title: 'Night Digital Sunset · Phone Side Rakho',
+              body: digitalSunset.message,
+              triggerAtEpochMs: candidateDate.getTime(),
+              isWakeUpAlarm: false,
+              toneId:
+                digitalSunset.defaultToneId === 'custom'
+                  ? 'soft-pulse'
+                  : digitalSunset.defaultToneId,
+              scheduleType: 'daily',
+              weekdays: [0, 1, 2, 3, 4, 5, 6],
+              timeHHMM: digitalSunset.timeHHMM,
+            });
+            break;
+          }
         }
       }
     }

@@ -2,13 +2,14 @@ import {
   AdaptiveWarmupDrill,
   AdaptiveWarmupPlan,
   BreathingPattern,
+  DailyLog,
   Goal,
   VoiceDailyChecklist,
   VoiceMasteryDurations,
   VoiceMasteryState,
   WarmupLevel,
 } from '../types';
-import { addDays, todayKey } from './date';
+import { addDays, MONTH_NAMES, parseDateKey, todayKey } from './date';
 
 export const VOICE_MASTERY_GOAL_ID = 'goal-voice-english-mastery';
 
@@ -996,3 +997,127 @@ export function buildVoice90DayTimeline(
   }
   return cells;
 }
+
+export interface Voice30DayConsistencyPoint {
+  dateKey: string;
+  shortLabel: string;
+  warmupCompleted: boolean;
+  speakingCompleted: boolean;
+  readingCompleted: boolean;
+  warmupTrackY: number;
+  practiceMinutes: number;
+  warmupMinutes: number;
+  speakingMinutes: number;
+  readingMinutes: number;
+  recordedSeconds: number;
+  sessionCount: number;
+  isToday: boolean;
+}
+
+export interface Voice30DayConsistencySummary {
+  points: Voice30DayConsistencyPoint[];
+  warmupDaysCompleted: number;
+  warmupCompletionRatePct: number;
+  totalPracticeMinutes: number;
+  activePracticeDays: number;
+  averageActiveMinutes: number;
+  maxPracticeMinutes: number;
+  totalSessions: number;
+}
+
+export function buildVoice30DayConsistency(
+  voiceMastery: VoiceMasteryState,
+  logs: Record<string, DailyLog> = {},
+  referenceToday: string = todayKey()
+): Voice30DayConsistencySummary {
+  const durations = voiceMastery.durations ?? DEFAULT_VOICE_DURATIONS;
+  const dailyChecks = voiceMastery.dailyChecks ?? {};
+  const sessions = voiceMastery.realSpeakingSessions ?? [];
+
+  const sessionsByDate = new Map<string, { count: number; recordedSeconds: number }>();
+  for (const session of sessions) {
+    const existing = sessionsByDate.get(session.dateKey) ?? { count: 0, recordedSeconds: 0 };
+    const sec =
+      Math.max(0, Number(session.attempt1DurationSec) || 0) +
+      Math.max(0, Number(session.attempt2DurationSec) || 0);
+    existing.count += 1;
+    existing.recordedSeconds += sec;
+    sessionsByDate.set(session.dateKey, existing);
+  }
+
+  const points: Voice30DayConsistencyPoint[] = [];
+  let warmupDaysCompleted = 0;
+  let totalPracticeMinutes = 0;
+  let activePracticeDays = 0;
+  let maxPracticeMinutes = 0;
+  let totalSessions = 0;
+
+  for (let offset = -29; offset <= 0; offset++) {
+    const dateKey = addDays(referenceToday, offset);
+    const dt = parseDateKey(dateKey);
+    const shortMonth = MONTH_NAMES[dt.getMonth()].slice(0, 3);
+    const shortLabel = `${shortMonth} ${dt.getDate()}`;
+
+    const entry = dailyChecks[dateKey];
+    const warmupCompleted = Boolean(entry?.warmup);
+    const speakingCompleted = Boolean(entry?.speaking);
+    const readingCompleted = Boolean(entry?.reading);
+
+    const sessionMeta = sessionsByDate.get(dateKey);
+    const sessionCount = sessionMeta?.count ?? 0;
+    const recordedSeconds = sessionMeta?.recordedSeconds ?? 0;
+
+    const warmupMinutes = warmupCompleted ? durations.warmupMin : 0;
+    const recordedMinutes = recordedSeconds / 60;
+    const speakingMinutes = speakingCompleted
+      ? Math.max(durations.speakingMin, recordedMinutes)
+      : recordedMinutes;
+    const readingMinutes = readingCompleted ? durations.readingMin : 0;
+
+    const goalLogSeconds = Math.max(
+      0,
+      Number(logs[`${dateKey}::${VOICE_MASTERY_GOAL_ID}`]?.durationSeconds) || 0
+    );
+    const checklistAndSessionMin = warmupMinutes + speakingMinutes + readingMinutes;
+    const practiceMinutes =
+      Math.round(Math.max(checklistAndSessionMin, goalLogSeconds / 60) * 10) / 10;
+
+    if (warmupCompleted) warmupDaysCompleted += 1;
+    if (practiceMinutes > 0 || warmupCompleted) activePracticeDays += 1;
+    totalPracticeMinutes += practiceMinutes;
+    totalSessions += sessionCount;
+    if (practiceMinutes > maxPracticeMinutes) maxPracticeMinutes = practiceMinutes;
+
+    points.push({
+      dateKey,
+      shortLabel,
+      warmupCompleted,
+      speakingCompleted,
+      readingCompleted,
+      warmupTrackY: 1,
+      practiceMinutes,
+      warmupMinutes: Math.round(warmupMinutes * 10) / 10,
+      speakingMinutes: Math.round(speakingMinutes * 10) / 10,
+      readingMinutes: Math.round(readingMinutes * 10) / 10,
+      recordedSeconds,
+      sessionCount,
+      isToday: offset === 0,
+    });
+  }
+
+  const roundedTotal = Math.round(totalPracticeMinutes * 10) / 10;
+  const averageActiveMinutes =
+    activePracticeDays > 0 ? Math.round((roundedTotal / activePracticeDays) * 10) / 10 : 0;
+
+  return {
+    points,
+    warmupDaysCompleted,
+    warmupCompletionRatePct: Math.round((warmupDaysCompleted / 30) * 100),
+    totalPracticeMinutes: roundedTotal,
+    activePracticeDays,
+    averageActiveMinutes,
+    maxPracticeMinutes,
+    totalSessions,
+  };
+}
+

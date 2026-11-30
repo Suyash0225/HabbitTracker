@@ -399,3 +399,79 @@ export function computeCurrentStreak(
 
   return streak;
 }
+
+export interface HabitStreakStats {
+  currentStreak: number;
+  bestStreak: number;
+  milestoneDates: Record<number, string>;
+}
+
+/**
+ * Computes current streak, longest-ever streak, and first date each streak milestone
+ * was reached across scheduled habit days (skipping rest days with 0 scheduled tasks).
+ */
+export function computeHabitStreakStats(
+  goals: Goal[],
+  logs: Record<string, DailyLog>,
+  currentTodayKey: string = todayKey(),
+  thresholds: number[] = [3, 7, 14, 30]
+): HabitStreakStats {
+  const currentStreak = computeCurrentStreak(goals, logs, currentTodayKey);
+  if (goals.length === 0) {
+    return { currentStreak: 0, bestStreak: 0, milestoneDates: {} };
+  }
+
+  let earliest = goals.reduce(
+    (min, g) => (g.createdDate < min ? g.createdDate : min),
+    currentTodayKey
+  );
+  for (const log of Object.values(logs)) {
+    if (log.dateKey < earliest) earliest = log.dateKey;
+  }
+
+  // Clamp scan window to at most 400 days back for performance safety
+  const floorDate = addDays(currentTodayKey, -400);
+  if (earliest < floorDate) earliest = floorDate;
+
+  let bestStreak = currentStreak;
+  let running = 0;
+  const milestoneDates: Record<number, string> = {};
+  let cursor = earliest;
+  let safetyCounter = 0;
+
+  while (cursor <= currentTodayKey && safetyCounter < 410) {
+    safetyCounter += 1;
+    const evals = evaluateDayGoals(goals, logs, cursor);
+    const due = evals.length;
+
+    if (due === 0) {
+      // Rest day does not increment or break streak
+      cursor = addDays(cursor, 1);
+      continue;
+    }
+
+    const completed = evals.filter((e) => e.isComplete).length;
+    if (completed === due) {
+      running += 1;
+      if (running > bestStreak) {
+        bestStreak = running;
+      }
+      for (const target of thresholds) {
+        if (running >= target && !milestoneDates[target]) {
+          milestoneDates[target] = cursor;
+        }
+      }
+    } else if (cursor < currentTodayKey) {
+      running = 0;
+    }
+
+    cursor = addDays(cursor, 1);
+  }
+
+  return {
+    currentStreak,
+    bestStreak,
+    milestoneDates,
+  };
+}
+

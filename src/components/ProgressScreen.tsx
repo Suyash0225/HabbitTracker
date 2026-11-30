@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Clock, Dumbbell, Flame } from 'lucide-react';
-import { DailyLog, Goal } from '../types';
+import { DailyLog, Goal, PhoneDetoxState, VoiceMasteryState } from '../types';
 import { computeCurrentStreak, computePeriodAnalytics, DayChartPoint } from '../utils/analytics';
 import {
   addDays,
@@ -16,13 +16,29 @@ import {
   todayKey,
   WEEKDAY_SHORT,
 } from '../utils/date';
+import { DetoxTrend30DayCard } from './DetoxTrend30DayCard';
+import { MilestoneBadgesCard } from './MilestoneBadgesCard';
+import { VoiceConsistency30DayCard } from './VoiceConsistency30DayCard';
 
 interface ProgressScreenProps {
   goals: Goal[];
   logs: Record<string, DailyLog>;
+  voiceMastery?: VoiceMasteryState;
+  phoneDetox?: PhoneDetoxState;
+  isDark?: boolean;
+  onOpenVoiceScreen?: () => void;
+  onOpenDetoxScreen?: () => void;
 }
 
-export const ProgressScreen: React.FC<ProgressScreenProps> = ({ goals, logs }) => {
+export const ProgressScreen: React.FC<ProgressScreenProps> = ({
+  goals,
+  logs,
+  voiceMastery,
+  phoneDetox,
+  isDark = false,
+  onOpenVoiceScreen,
+  onOpenDetoxScreen,
+}) => {
   const today = todayKey();
   const todayDate = parseDateKey(today);
 
@@ -598,6 +614,35 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({ goals, logs }) =
           </section>
         </div>
       </div>
+
+      {/* Voice Consistency (Last 30 Days — Recharts Visualization) */}
+      {voiceMastery && (
+        <VoiceConsistency30DayCard
+          voiceMastery={voiceMastery}
+          logs={logs}
+          isDark={isDark}
+          onOpenVoiceScreen={onOpenVoiceScreen}
+        />
+      )}
+
+      {/* Screen Time & Phone Detox (Last 30 Days — Recharts Visualization) */}
+      {phoneDetox && (
+        <DetoxTrend30DayCard
+          phoneDetox={phoneDetox}
+          isDark={isDark}
+          onOpenDetoxScreen={onOpenDetoxScreen}
+        />
+      )}
+
+      {/* Milestone Badges (Unlockable Streak Rewards for Habits, Voice & Phone Detox) */}
+      <MilestoneBadgesCard
+        goals={goals}
+        logs={logs}
+        voiceMastery={voiceMastery}
+        phoneDetox={phoneDetox}
+        onOpenVoiceScreen={onOpenVoiceScreen}
+        onOpenDetoxScreen={onOpenDetoxScreen}
+      />
     </div>
   );
 };

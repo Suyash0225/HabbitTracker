@@ -10,7 +10,7 @@ export type ToneId = 'sunrise' | 'chime' | 'classic-alarm' | 'soft-pulse' | 'cus
 
 export type TimerMode = 'stopwatch' | 'countdown';
 
-export type AppScreen = 'today' | 'goals' | 'voice' | 'progress';
+export type AppScreen = 'today' | 'goals' | 'voice' | 'detox' | 'progress';
 
 export interface ScheduleConfig {
   type: ScheduleType;
@@ -253,6 +253,46 @@ export interface VoiceMasteryState {
   adaptiveWarmup?: AdaptiveWarmupPlan;
 }
 
+export interface PhoneFreeSession {
+  id: string;
+  dateKey: string; // YYYY-MM-DD
+  targetMinutes: number;
+  actualSeconds: number;
+  slips: number;
+  completedClean: boolean;
+  endedAt: string;
+}
+
+export interface UrgePauseEntry {
+  id: string;
+  dateKey: string; // YYYY-MM-DD
+  trigger: string;
+  redirectAction: string;
+  completedAt: string;
+}
+
+export interface PhoneDetoxDailyLog {
+  dateKey: string; // YYYY-MM-DD
+  screenTimeMinutes: number | null;
+  topDistractingApp?: string;
+  focusMinutes: number;
+  cleanFocusSessions: number;
+  distractionSlips: number;
+  urgesResisted: number;
+  digitalSunsetKept: boolean;
+  updatedAt: string;
+}
+
+export interface PhoneDetoxState {
+  dailyBudgetMinutes: number;
+  digitalSunsetEnabled: boolean;
+  digitalSunsetTimeHHMM: string; // "22:30"
+  digitalSunsetMessage: string;
+  dailyLogs: Record<string, PhoneDetoxDailyLog>; // key: dateKey (YYYY-MM-DD)
+  recentFocusSessions: PhoneFreeSession[];
+  recentUrgePauses: UrgePauseEntry[];
+}
+
 export interface PersistedState {
   version: number;
   goals: Goal[];
@@ -262,6 +302,7 @@ export interface PersistedState {
   lastStudyContext: LastStudyContext | null;
   preferences: AppPreferences;
   voiceMastery: VoiceMasteryState;
+  phoneDetox: PhoneDetoxState;
 }
 
 export interface ActiveAlarmAlert {

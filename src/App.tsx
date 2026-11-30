@@ -6,6 +6,7 @@ import {
   Moon,
   Plus,
   SlidersHorizontal,
+  Smartphone,
   Sun,
   Target,
   X,
@@ -13,6 +14,7 @@ import {
 import { GoalEditorSheet } from './components/GoalEditorSheet';
 import { GoalsScreen } from './components/GoalsScreen';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
+import { PhoneDetoxScreen } from './components/PhoneDetoxScreen';
 import { ProgressScreen } from './components/ProgressScreen';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { ActiveTimerBar, TaskTimerModal } from './components/TaskTimerModal';
@@ -143,6 +145,7 @@ export default function App() {
                 { id: 'today', label: 'Today' },
                 { id: 'goals', label: 'Goals' },
                 { id: 'voice', label: 'Voice' },
+                { id: 'detox', label: 'Detox' },
                 { id: 'progress', label: 'Progress' },
               ] as const
             ).map((item) => (
@@ -289,7 +292,32 @@ export default function App() {
           />
         )}
 
-        {screen === 'progress' && <ProgressScreen goals={state.goals} logs={state.logs} />}
+        {screen === 'detox' && (
+          <PhoneDetoxScreen
+            phoneDetox={state.phoneDetox}
+            vibrationEnabled={state.preferences.vibrationEnabled}
+            onUpdateSettings={store.updatePhoneDetoxSettings}
+            onLogScreenTime={store.logScreenTime}
+            onSaveFocusSession={store.savePhoneFreeSession}
+            onLogUrgePause={store.logUrgePause}
+            onToggleDigitalSunsetKept={store.toggleDigitalSunsetKept}
+            onTestDigitalSunset={store.triggerTestDigitalSunset}
+            onNavigateVoice={() => setScreen('voice')}
+            onNavigateToday={() => setScreen('today')}
+          />
+        )}
+
+        {screen === 'progress' && (
+          <ProgressScreen
+            goals={state.goals}
+            logs={state.logs}
+            voiceMastery={state.voiceMastery}
+            phoneDetox={state.phoneDetox}
+            isDark={state.preferences.theme === 'dark'}
+            onOpenVoiceScreen={() => setScreen('voice')}
+            onOpenDetoxScreen={() => setScreen('detox')}
+          />
+        )}
       </main>
 
       {/* Thumb-Zone + Add Goal Button on Today (always clear of bottom nav & Android gesture bar) */}
@@ -329,17 +357,18 @@ export default function App() {
         />
       )}
 
-      {/* Mobile Fixed 4-Tab Bottom Bar (60px + Android bottom gesture inset; combined with 48px top bar <= 15% cap) */}
+      {/* Mobile Fixed 5-Tab Bottom Bar (60px + Android bottom gesture inset; combined with 48px top bar <= 15% cap) */}
       <nav
         aria-label="Mobile navigation"
         className="lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF]/95 dark:bg-[#1C1B19]/95 backdrop-blur-md pb-safe-nav"
       >
-        <div className="grid grid-cols-4 h-[60px]">
+        <div className="grid grid-cols-5 h-[60px]">
           {(
             [
               { id: 'today', label: 'Today', Icon: CheckCircle2 },
               { id: 'goals', label: 'Goals', Icon: Target },
               { id: 'voice', label: 'Voice', Icon: Mic },
+              { id: 'detox', label: 'Detox', Icon: Smartphone },
               { id: 'progress', label: 'Progress', Icon: BarChart3 },
             ] as const
           ).map(({ id, label, Icon }) => {
