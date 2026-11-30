@@ -690,6 +690,15 @@ public class DaymarkAlarmPlugin extends Plugin {
         }
     }
 
+    @PluginMethod
+    public void exitApp(PluginCall call) {
+        call.resolve();
+        Activity activity = getActivity();
+        if (activity != null) {
+            activity.runOnUiThread(activity::finishAffinity);
+        }
+    }
+
     @Override
     protected void handleOnDestroy() {
         stopPreviewInternal();

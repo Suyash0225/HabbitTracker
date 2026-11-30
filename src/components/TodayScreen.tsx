@@ -8,30 +8,43 @@ import {
   Check,
   CheckCircle2,
   ChevronRight,
+  Clock,
   Flame,
+  Focus,
   Mic,
   Minus,
+  Pause,
   Play,
   Plus,
   RotateCcw,
   SlidersHorizontal,
+  Square,
   StickyNote,
+  Timer,
   Wind,
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { QuickFocusBreathingOverlay } from './QuickFocusBreathingOverlay';
-import { M3_SPRING_GENTLE, M3_SPRING_SHEET, M3_SPRING_SNAPPY } from '../utils/motion';
+import {
+  M3_EASE_EMPHASIZED_DECEL,
+  M3_SPRING_GENTLE,
+  M3_SPRING_SHEET,
+  M3_SPRING_SNAPPY,
+  M3_SPRING_SPATIAL,
+} from '../utils/motion';
 import {
   androidAlarms,
   AndroidAlarmPermissionStatus,
   computeNextAlarmEpochMs,
 } from '../native/androidAlarms';
+import { computeElapsedSeconds } from '../store/useAppStore';
 import {
   ActiveTimerState,
   DailyLog,
   Goal,
   LastStudyContext,
+  TimerMode,
   VoiceMasteryState,
 } from '../types';
 import { evaluateDayGoals, ScheduledGoalEvaluation } from '../utils/analytics';
@@ -42,6 +55,7 @@ import {
 } from '../utils/voiceMastery';
 import {
   addDays,
+  formatClock,
   formatDurationShort,
   formatReadableDate,
   formatTime12h,
@@ -105,6 +119,12 @@ interface TodayScreenProps {
   onEditGoal: (goal: Goal) => void;
   voiceMastery: VoiceMasteryState;
   onOpenVoiceScreen: () => void;
+  focusMode: boolean;
+  onToggleFocusMode: () => void;
+  onPauseTimer: () => void;
+  onResumeTimer: () => void;
+  onFinishTimer: (markTopicDone: boolean) => void;
+  onStartTimer: (goalId: string, dateKey: string, mode: TimerMode, topicId?: string) => void;
 }
 
 function getCategoryLabel(goal: Goal): string {
@@ -134,11 +154,18 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
   onEditGoal,
   voiceMastery,
   onOpenVoiceScreen,
+  focusMode,
+  onToggleFocusMode,
+  onPauseTimer,
+  onResumeTimer,
+  onFinishTimer,
+  onStartTimer,
 }) => {
   const [inspectGoalId, setInspectGoalId] = useState<string | null>(null);
   const [showRetroactivePicker, setShowRetroactivePicker] = useState(false);
   const [showMobileDateStrip, setShowMobileDateStrip] = useState(false);
   const [showQuickFocus, setShowQuickFocus] = useState(false);
+  const [showExitFocusConfirm, setShowExitFocusConfirm] = useState(false);
   const [celebratingGoals, setCelebratingGoals] = useState<Record<string, number>>({});
   const [customReasonDraft, setCustomReasonDraft] = useState('');
   const prevCompletionRef = useRef<{ dateKey: string; map: Record<string, boolean> } | null>(null);
@@ -324,6 +351,77 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
       fallbackGoal.topics.find((t) => !t.completed) ?? fallbackGoal.topics[0];
     return { goal: fallbackGoal, topic: fallbackTopic, isFromHistory: false };
   }, [goals, lastStudyContext]);
+
+  // Focus Mode derived metrics: active timer state, live focused seconds, and ready-to-focus timed goals
+  const focusSessionData = useMemo(() => {
+    const activeGoal = activeTimer
+      ? goals.find((g) => g.id === activeTimer.goalId) ?? null
+      : null;
+    const activeTopic =
+      activeGoal && activeTimer?.topicId
+        ? activeGoal.topics.find((t) => t.id === activeTimer.topicId) ?? null
+        : null;
+    const activeElapsedSec = activeTimer ? computeElapsedSeconds(activeTimer, nowMs) : 0;
+    const activeTargetSec = activeTimer?.targetSeconds ?? (activeGoal ? activeGoal.targetValue * 60 : 0);
+    const activeDisplaySec = activeTimer
+      ? activeTimer.mode === 'countdown'
+        ? Math.max(0, activeTargetSec - activeElapsedSec)
+        : activeElapsedSec
+      : 0;
+    const activeGoalLoggedSec = activeGoal
+      ? logs[`${activeTimer?.dateKey ?? selectedDate}::${activeGoal.id}`]?.durationSeconds ?? 0
+      : 0;
+    const activeProgressRatio = activeTimer
+      ? activeTimer.mode === 'countdown'
+        ? Math.min(1, activeTargetSec > 0 ? activeElapsedSec / activeTargetSec : 1)
+        : Math.min(
+            1,
+            activeGoal && activeGoal.targetValue > 0
+              ? (activeGoalLoggedSec + activeElapsedSec) / (activeGoal.targetValue * 60)
+              : 0
+          )
+      : 0;
+
+    // Total real duration focused on selectedDate across all goals + live elapsed timer
+    let loggedDurationSecForDay = 0;
+    const prefix = `${selectedDate}::`;
+    for (const [key, entry] of Object.entries(logs)) {
+      if (key.startsWith(prefix) && entry.durationSeconds > 0) {
+        loggedDurationSecForDay += entry.durationSeconds;
+      }
+    }
+    const totalFocusedSec =
+      loggedDurationSecForDay + (activeTimer?.dateKey === selectedDate ? activeElapsedSec : 0);
+
+    const timedEvals = evaluations.filter(
+      (ev) => ev.goal.id !== VOICE_MASTERY_GOAL_ID && ev.snapshot.targetType === 'duration'
+    );
+    const completedTimedCount = timedEvals.filter((ev) => ev.isComplete).length;
+    const plannedFocusMin = timedEvals.reduce((sum, ev) => sum + ev.snapshot.targetValue, 0);
+
+    // Quick-start candidates when idle in Focus Mode: timed goals scheduled today, else active duration goals
+    const quickStartGoals: Goal[] =
+      timedEvals.length > 0
+        ? timedEvals.map((ev) => ev.goal)
+        : goals.filter(
+            (g) => g.status === 'active' && g.id !== VOICE_MASTERY_GOAL_ID && g.targetType === 'duration'
+          );
+
+    return {
+      activeGoal,
+      activeTopic,
+      activeElapsedSec,
+      activeTargetSec,
+      activeDisplaySec,
+      activeGoalLoggedSec,
+      activeProgressRatio,
+      totalFocusedSec,
+      timedEvals,
+      completedTimedCount,
+      plannedFocusMin,
+      quickStartGoals,
+    };
+  }, [activeTimer, evaluations, goals, logs, nowMs, selectedDate]);
 
   // Compute earliest next scheduled alarm across all active goals
   const nextScheduledAlarm = useMemo(() => {
@@ -692,20 +790,402 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
     );
   };
 
+  const focusRingRadius = 96;
+  const focusRingCirc = 2 * Math.PI * focusRingRadius;
+  const focusRingOffset = focusRingCirc * (1 - focusSessionData.activeProgressRatio);
+  const dayFocusGoalRatio =
+    focusSessionData.plannedFocusMin > 0
+      ? Math.min(1, focusSessionData.totalFocusedSec / (focusSessionData.plannedFocusMin * 60))
+      : 0;
+
+  useEffect(() => {
+    if (!focusMode) {
+      setShowExitFocusConfirm(false);
+      return;
+    }
+    const handleBackRequest = () => {
+      setShowExitFocusConfirm(true);
+    };
+    window.addEventListener('daymark-request-exit-focus', handleBackRequest);
+    return () => window.removeEventListener('daymark-request-exit-focus', handleBackRequest);
+  }, [focusMode]);
+
+  useEffect(() => {
+    if (!showExitFocusConfirm) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowExitFocusConfirm(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showExitFocusConfirm]);
+
+  const handleFocusModeTogglePress = () => {
+    if (focusMode) {
+      setShowExitFocusConfirm(true);
+    } else {
+      onToggleFocusMode();
+    }
+  };
+
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
-      {/* Compact Top Summary (Mobile) & Sidebar (Desktop) */}
-      <div className="lg:col-span-4 space-y-3 lg:space-y-4">
-        {/* Compact Summary Card: Today's Completion Count + Next Alarm + Permission Status */}
-        <section className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] px-4 py-3 lg:p-5">
+    <div className="space-y-4">
+      {/* TodayScreen Header with Focus Mode Toggle */}
+      <header className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-[#6B655E] dark:text-[#A39D93] truncate">
+            {formatReadableDate(selectedDate)}
+          </p>
+          <h1 className="text-lg sm:text-xl font-bold font-display text-[#1C1917] dark:text-[#F4F1EC] tracking-tight leading-snug truncate">
+            {focusMode ? 'Focus Mode' : isToday ? 'Today' : 'Daily Log'}
+          </h1>
+        </div>
+
+        <button
+          type="button"
+          role="switch"
+          aria-checked={focusMode}
+          aria-label="Toggle Focus Mode"
+          data-testid="focus-mode-toggle"
+          onClick={handleFocusModeTogglePress}
+          className={`min-h-[44px] px-3.5 rounded-2xl border inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            focusMode
+              ? 'border-[#1E5B45] dark:border-[#4CA683] bg-[#1E5B45]/10 dark:bg-[#4CA683]/18 text-[#1E5B45] dark:text-[#4CA683]'
+              : 'border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320]'
+          }`}
+        >
+          <Focus className="w-4 h-4 shrink-0" />
+          <span>Focus Mode</span>
+          <span
+            aria-hidden="true"
+            className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors shrink-0 ${
+              focusMode
+                ? 'bg-[#1E5B45] dark:bg-[#4CA683]'
+                : 'bg-[#E7E3DC] dark:bg-[#2E2C28]'
+            }`}
+          >
+            <span
+              className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white dark:bg-[#121110] transition-transform ${
+                focusMode ? 'translate-x-[18px]' : 'translate-x-[3px]'
+              }`}
+            />
+          </span>
+        </button>
+      </header>
+
+      <AnimatePresence mode="wait" initial={false}>
+        {focusMode ? (
+          <motion.div
+            key="today-focus-mode"
+            initial={{ opacity: 0, y: 12, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.99 }}
+            transition={{
+              ...M3_SPRING_SPATIAL,
+              opacity: { duration: 0.18, ease: M3_EASE_EMPHASIZED_DECEL },
+            }}
+            data-testid="focus-mode-workspace"
+            className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch pt-1 sm:pt-2"
+          >
+            {/* Primary Anchor: Active Timer Card */}
+            <section
+              aria-label="Active Timer"
+              className="lg:col-span-7 rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-7 flex flex-col justify-between gap-6"
+            >
+              {activeTimer && focusSessionData.activeGoal ? (
+                <>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-[#6B655E] dark:text-[#A39D93] truncate">
+                        {getCategoryLabel(focusSessionData.activeGoal)}
+                        <span aria-hidden="true"> · </span>
+                        {activeTimer.mode === 'countdown' ? 'Countdown' : 'Stopwatch'}
+                        {focusSessionData.activeTopic
+                          ? ` · ${focusSessionData.activeTopic.title}`
+                          : ''}
+                      </p>
+                      <h2 className="mt-1 text-xl sm:text-2xl font-bold font-display text-[#1C1917] dark:text-[#F4F1EC] leading-snug break-words">
+                        {focusSessionData.activeGoal.name}
+                      </h2>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onOpenTimer(focusSessionData.activeGoal!, activeTimer.dateKey)}
+                      className="min-h-[44px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
+                      <span>Options</span>
+                    </button>
+                  </div>
+
+                  {/* Centered Live Circular Timer Ring */}
+                  <div className="flex flex-col items-center justify-center py-2">
+                    <div className="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+                      <svg className="w-full h-full -rotate-90" viewBox="0 0 220 220">
+                        <circle
+                          cx="110"
+                          cy="110"
+                          r={focusRingRadius}
+                          fill="none"
+                          className="stroke-[#F2EFE9] dark:stroke-[#252320]"
+                          strokeWidth="10"
+                        />
+                        <motion.circle
+                          cx="110"
+                          cy="110"
+                          r={focusRingRadius}
+                          fill="none"
+                          className="stroke-[#1E5B45] dark:stroke-[#4CA683]"
+                          strokeWidth="10"
+                          strokeLinecap="round"
+                          strokeDasharray={focusRingCirc}
+                          initial={false}
+                          animate={{ strokeDashoffset: focusRingOffset }}
+                          transition={M3_SPRING_GENTLE}
+                        />
+                      </svg>
+
+                      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+                        <span className="font-mono tabular-nums text-4xl sm:text-5xl font-bold tracking-tight text-[#1C1917] dark:text-[#F4F1EC]">
+                          {formatClock(focusSessionData.activeDisplaySec)}
+                        </span>
+                        <span className="mt-1.5 text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
+                          {activeTimer.status === 'running'
+                            ? activeTimer.mode === 'countdown'
+                              ? 'Counting down'
+                              : 'Counting up'
+                            : activeTimer.countdownCompletedNotified
+                              ? 'Target reached'
+                              : 'Paused'}
+                        </span>
+                        {focusSessionData.activeElapsedSec > 0 && (
+                          <span className="mt-1 font-mono tabular-nums text-xs font-semibold text-[#1E5B45] dark:text-[#4CA683]">
+                            Elapsed {formatClock(focusSessionData.activeElapsedSec)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Direct Timer Controls */}
+                  <div className="grid grid-cols-2 gap-3">
+                    {activeTimer.status === 'running' ? (
+                      <button
+                        type="button"
+                        onClick={onPauseTimer}
+                        className="min-h-[48px] px-4 rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#252320] text-[#1C1917] dark:text-[#F4F1EC] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#F2EFE9] dark:hover:bg-[#2E2C28] transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        <Pause className="w-4 h-4 shrink-0" />
+                        <span>Pause</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={onResumeTimer}
+                        className="min-h-[48px] px-4 rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#252320] text-[#1C1917] dark:text-[#F4F1EC] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#F2EFE9] dark:hover:bg-[#2E2C28] transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        <Play className="w-4 h-4 fill-current shrink-0" />
+                        <span>Resume</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => onFinishTimer(false)}
+                      className="min-h-[48px] px-4 rounded-2xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#164635] dark:hover:bg-[#5BB894] transition-colors whitespace-nowrap cursor-pointer"
+                    >
+                      <Square className="w-3.5 h-3.5 fill-current shrink-0" />
+                      <span>Finish &amp; Save</span>
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="flex flex-col justify-between gap-6 h-full">
+                  <div className="flex flex-col items-center text-center pt-3">
+                    <div className="w-14 h-14 rounded-2xl bg-[#1E5B45]/10 dark:bg-[#4CA683]/15 text-[#1E5B45] dark:text-[#4CA683] flex items-center justify-center">
+                      <Timer className="w-7 h-7" />
+                    </div>
+                    <h2 className="mt-4 text-xl sm:text-2xl font-bold font-display text-[#1C1917] dark:text-[#F4F1EC]">
+                      No active timer
+                    </h2>
+                    <p className="mt-1.5 text-sm text-[#6B655E] dark:text-[#A39D93] max-w-sm">
+                      Pick a timed task below to begin a focused countdown without distractions.
+                    </p>
+                  </div>
+
+                  {focusSessionData.quickStartGoals.length > 0 ? (
+                    <div className="divide-y divide-[#E7E3DC] dark:divide-[#2E2C28] border-t border-b border-[#E7E3DC] dark:border-[#2E2C28]">
+                      {focusSessionData.quickStartGoals.slice(0, 4).map((goal) => {
+                        const loggedSec =
+                          logs[`${selectedDate}::${goal.id}`]?.durationSeconds ?? 0;
+                        const nextTopic =
+                          goal.topics.find((t) => !t.completed) ?? goal.topics[0];
+                        return (
+                          <div
+                            key={goal.id}
+                            className="py-3 flex items-center justify-between gap-3"
+                          >
+                            <div className="min-w-0">
+                              <p className="text-sm font-semibold text-[#1C1917] dark:text-[#F4F1EC] truncate">
+                                {goal.name}
+                              </p>
+                              <p className="mt-0.5 text-xs text-[#6B655E] dark:text-[#A39D93] truncate">
+                                <span className="font-mono tabular-nums">
+                                  {formatDurationShort(loggedSec)} / {goal.targetValue}m
+                                </span>
+                                {nextTopic ? ` · ${nextTopic.title}` : ''}
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onStartTimer(goal.id, selectedDate, 'countdown', nextTopic?.id)
+                              }
+                              className="min-h-[44px] px-4 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#164635] dark:hover:bg-[#5BB894] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                            >
+                              <Play className="w-3.5 h-3.5 fill-current shrink-0" />
+                              <span>Start</span>
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="pt-4 border-t border-[#E7E3DC] dark:border-[#2E2C28] text-center">
+                      <p className="text-xs text-[#6B655E] dark:text-[#A39D93]">
+                        No timed goals scheduled yet. Exit Focus Mode to add a duration goal.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </section>
+
+            {/* Secondary Panel: Focus Session Summary */}
+            <aside
+              aria-label="Focus Session Summary"
+              className="lg:col-span-5 rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 flex flex-col justify-between gap-5"
+            >
+              <div className="space-y-5">
+                <div>
+                  <h2 className="text-base sm:text-lg font-bold font-display text-[#1C1917] dark:text-[#F4F1EC]">
+                    Focus Session
+                  </h2>
+                  <p className="mt-0.5 text-xs text-[#6B655E] dark:text-[#A39D93]">
+                    Navigation and goal statistics are hidden while you focus.
+                  </p>
+                </div>
+
+                {/* Clean hairline-divided session metrics */}
+                <dl className="divide-y divide-[#E7E3DC] dark:divide-[#2E2C28] border-t border-b border-[#E7E3DC] dark:border-[#2E2C28]">
+                  <div className="py-3 flex items-center justify-between gap-3">
+                    <dt className="text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
+                      Current task
+                    </dt>
+                    <dd className="text-sm font-semibold text-[#1C1917] dark:text-[#F4F1EC] truncate text-right">
+                      {focusSessionData.activeGoal ? focusSessionData.activeGoal.name : 'Idle'}
+                    </dd>
+                  </div>
+
+                  <div className="py-3 flex items-center justify-between gap-3">
+                    <dt className="text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
+                      Session status
+                    </dt>
+                    <dd className="font-mono tabular-nums text-sm font-semibold text-[#1E5B45] dark:text-[#4CA683] whitespace-nowrap">
+                      {activeTimer
+                        ? activeTimer.status === 'running'
+                          ? `Running · ${formatClock(focusSessionData.activeElapsedSec)}`
+                          : `Paused · ${formatClock(focusSessionData.activeElapsedSec)}`
+                        : 'Ready'}
+                    </dd>
+                  </div>
+
+                  <div className="py-3 space-y-2">
+                    <div className="flex items-center justify-between gap-3">
+                      <dt className="text-xs font-medium text-[#6B655E] dark:text-[#A39D93] inline-flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 shrink-0" />
+                        <span>Focused today</span>
+                      </dt>
+                      <dd className="font-mono tabular-nums text-sm font-bold text-[#1C1917] dark:text-[#F4F1EC] whitespace-nowrap">
+                        {formatDurationShort(focusSessionData.totalFocusedSec)}
+                        {focusSessionData.plannedFocusMin > 0 && (
+                          <span className="font-normal text-xs text-[#6B655E] dark:text-[#A39D93]">
+                            {' '}
+                            / {focusSessionData.plannedFocusMin}m
+                          </span>
+                        )}
+                      </dd>
+                    </div>
+                    {focusSessionData.plannedFocusMin > 0 && (
+                      <div className="h-1.5 w-full rounded-full bg-[#F2EFE9] dark:bg-[#252320] overflow-hidden">
+                        <motion.div
+                          initial={false}
+                          animate={{ scaleX: dayFocusGoalRatio }}
+                          transition={M3_SPRING_GENTLE}
+                          className="h-full w-full origin-left rounded-full bg-[#1E5B45] dark:bg-[#4CA683]"
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="py-3 flex items-center justify-between gap-3">
+                    <dt className="text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
+                      Timed blocks done
+                    </dt>
+                    <dd className="font-mono tabular-nums text-sm font-semibold text-[#1C1917] dark:text-[#F4F1EC] whitespace-nowrap">
+                      {focusSessionData.completedTimedCount} / {focusSessionData.timedEvals.length}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              {/* Quiet Focus Utilities */}
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => setShowQuickFocus(true)}
+                  className="w-full min-h-[48px] px-4 rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    <Wind className="w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0" />
+                    <span className="text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] truncate">
+                      Quick Focus · 1–3 min breathing
+                    </span>
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-[#6B655E] dark:text-[#A39D93] shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowExitFocusConfirm(true)}
+                  className="w-full min-h-[48px] px-4 rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  Exit Focus Mode
+                </button>
+              </div>
+            </aside>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="today-standard-mode"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: M3_EASE_EMPHASIZED_DECEL }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start"
+          >
+            {/* Compact Top Summary (Mobile) & Sidebar (Desktop) */}
+            <div className="lg:col-span-4 space-y-3 lg:space-y-4">
+              {/* Compact Summary Card: Today's Completion Count + Next Alarm + Permission Status */}
+              <section className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] px-4 py-3 lg:p-5">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium text-[#6B655E] dark:text-[#A39D93] truncate">
-                {formatReadableDate(selectedDate)}
+                Daily progress
               </p>
-              <h1 className="mt-0.5 text-lg sm:text-xl lg:text-2xl font-bold font-display text-[#1C1917] dark:text-[#F4F1EC] tabular-nums leading-snug">
+              <h2 className="mt-0.5 text-lg sm:text-xl lg:text-2xl font-bold font-display text-[#1C1917] dark:text-[#F4F1EC] tabular-nums leading-snug">
                 {totalCount > 0 ? `${completedCount} of ${totalCount} complete` : 'Rest day'}
-              </h1>
+              </h2>
               <p className="hidden lg:block mt-1 text-xs text-[#6B655E] dark:text-[#A39D93]">
                 {totalCount === 0
                   ? 'No scheduled goals on this date.'
@@ -1115,6 +1595,9 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
         {renderQuickNoteCard(true)}
         {renderContinueStudyingCard(true)}
       </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Entry Correction & Study Topics Sheet */}
       <AnimatePresence>
@@ -1422,6 +1905,66 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
             key="quick-focus-overlay"
             onClose={() => setShowQuickFocus(false)}
           />
+        )}
+      </AnimatePresence>
+
+      {/* Exit Focus Mode Confirmation Dialog (Yes / No) */}
+      <AnimatePresence>
+        {showExitFocusConfirm && (
+          <motion.div
+            key="exit-focus-confirm-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="exit-focus-confirm-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setShowExitFocusConfirm(false);
+            }}
+            className="fixed inset-0 z-50 pt-safe-top pb-safe-nav flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 10 }}
+              transition={M3_SPRING_SPATIAL}
+              className="w-full max-w-sm rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-6 shadow-2xl"
+            >
+              <h2
+                id="exit-focus-confirm-title"
+                className="text-base font-bold font-display text-[#1C1917] dark:text-[#F4F1EC]"
+              >
+                Exit Focus Mode?
+              </h2>
+              <p className="mt-2 text-sm text-[#6B655E] dark:text-[#A39D93] leading-relaxed">
+                {activeTimer && focusSessionData.activeGoal
+                  ? `Your timer for "${focusSessionData.activeGoal.name}" will keep running, and navigation & goal stats will return.`
+                  : 'Navigation and goal statistics will return on your Today screen.'}
+              </p>
+
+              <div className="mt-5 grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setShowExitFocusConfirm(false)}
+                  className="min-h-[48px] px-4 rounded-2xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-sm font-semibold hover:bg-[#164635] dark:hover:bg-[#5BB894] transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  No, Stay
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowExitFocusConfirm(false);
+                    onToggleFocusMode();
+                  }}
+                  className="min-h-[48px] px-4 rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#252320] text-[#1C1917] dark:text-[#F4F1EC] text-sm font-semibold hover:bg-[#F2EFE9] dark:hover:bg-[#2E2C28] transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  Yes, Exit
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

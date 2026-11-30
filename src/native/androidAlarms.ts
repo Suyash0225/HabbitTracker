@@ -71,6 +71,7 @@ interface DaymarkAlarmPlugin {
     lang?: string;
   }): Promise<{ started: boolean; error?: string }>;
   stopSpeaking(): Promise<void>;
+  exitApp(): Promise<void>;
   addListener(
     eventName: 'ttsEnded',
     listenerFunc: (event: { status: string; utteranceId?: string }) => void
@@ -541,6 +542,15 @@ export const androidAlarms = {
       return await DaymarkAlarm.addListener('ttsEnded', listener);
     } catch {
       return null;
+    }
+  },
+
+  async exitApp(): Promise<void> {
+    if (!isNativeAndroid()) return;
+    try {
+      await DaymarkAlarm.exitApp();
+    } catch {
+      // Ignore
     }
   },
 };

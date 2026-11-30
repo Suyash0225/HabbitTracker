@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   BarChart3,
   CheckCircle2,
@@ -24,6 +24,7 @@ import { TodayScreen } from './components/TodayScreen';
 import { VoiceMasteryCard } from './components/VoiceMasteryCard';
 import { WakeUpAlarmOverlay } from './components/WakeUpAlarmOverlay';
 import { useAppStore } from './store/useAppStore';
+import { androidAlarms } from './native/androidAlarms';
 import { AppScreen, Goal, TimerMode } from './types';
 import { makeLogKey } from './utils/analytics';
 import { todayKey } from './utils/date';
@@ -47,6 +48,11 @@ export default function App() {
   const [showGoalEditor, setShowGoalEditor] = useState(false);
   const [editingGoal, setEditingGoal] = useState<Goal | null>(null);
   const [showSettings, setShowSettings] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
+  const [showExitAppConfirm, setShowExitAppConfirm] = useState(false);
+  const allowWebExitRef = useRef(false);
+
+  const isFocusModeActive = focusMode && screen === 'today';
 
   // Scroll-linked header depth & Android 17 Extended FAB collapse-on-scroll-down
   const [isScrolled, setIsScrolled] = useState(false);
@@ -77,6 +83,9 @@ export default function App() {
       const nextIdx = SCREEN_ORDER.indexOf(next);
       setNavDirection(nextIdx >= prevIdx ? 1 : -1);
       setScreenState(next);
+      if (next !== 'today') {
+        setFocusMode(false);
+      }
       setFabCollapsed(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -166,6 +175,117 @@ export default function App() {
     });
   };
 
+  // Unified Back button handler (Android hardware/gesture Back + Web browser Back)
+  const handleAppBackRequest = useCallback(() => {
+    if (showExitAppConfirm) {
+      setShowExitAppConfirm(false);
+      return;
+    }
+    if (timerConflict) {
+      setTimerConflict(null);
+      return;
+    }
+    if (timerModalTarget) {
+      setTimerModalTarget(null);
+      return;
+    }
+    if (showGoalEditor) {
+      setShowGoalEditor(false);
+      setEditingGoal(null);
+      return;
+    }
+    if (showSettings) {
+      setShowSettings(false);
+      return;
+    }
+    if (isFocusModeActive) {
+      window.dispatchEvent(new CustomEvent('daymark-request-exit-focus'));
+      return;
+    }
+    if (screen !== 'today') {
+      setScreen('today');
+      return;
+    }
+    setShowExitAppConfirm(true);
+  }, [
+    isFocusModeActive,
+    screen,
+    setScreen,
+    showExitAppConfirm,
+    showGoalEditor,
+    showSettings,
+    timerConflict,
+    timerModalTarget,
+  ]);
+
+  const handleConfirmExitApp = useCallback(() => {
+    setShowExitAppConfirm(false);
+    if (androidAlarms.isNativeAndroid()) {
+      void androidAlarms.exitApp();
+      return;
+    }
+    allowWebExitRef.current = true;
+    window.close();
+    // If the browser blocks window.close(), step back past our history sentinel
+    window.setTimeout(() => {
+      if (window.history.length > 1) {
+        window.history.go(-2);
+      }
+    }, 60);
+  }, []);
+
+  // Listen for native Android Back button events dispatched from MainActivity
+  useEffect(() => {
+    const onNativeBack = () => handleAppBackRequest();
+    window.addEventListener('daymark-app-back', onNativeBack);
+    return () => window.removeEventListener('daymark-app-back', onNativeBack);
+  }, [handleAppBackRequest]);
+
+  // Web / PWA root Back guard + tab close confirmation
+  useEffect(() => {
+    if (androidAlarms.isNativeAndroid()) return;
+
+    try {
+      if (!window.history.state?.daymarkRootGuard) {
+        window.history.pushState({ daymarkRootGuard: true }, '');
+      }
+    } catch {
+      // Ignore history restrictions in sandboxed frames
+    }
+
+    const onPopState = () => {
+      if (allowWebExitRef.current) return;
+      try {
+        window.history.pushState({ daymarkRootGuard: true }, '');
+      } catch {
+        // Ignore
+      }
+      handleAppBackRequest();
+    };
+
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (allowWebExitRef.current) return;
+      e.preventDefault();
+      e.returnValue = '';
+    };
+
+    window.addEventListener('popstate', onPopState);
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('beforeunload', onBeforeUnload);
+    };
+  }, [handleAppBackRequest]);
+
+  useEffect(() => {
+    if (!showExitAppConfirm) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowExitAppConfirm(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showExitAppConfirm]);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-[100dvh] flex flex-col bg-[#FAF8F5] dark:bg-[#121110] text-[#1C1917] dark:text-[#F4F1EC] transition-colors duration-300">
@@ -190,119 +310,133 @@ export default function App() {
               Daymark
             </button>
 
-            {/* Zone 2: Desktop Navigation Links (5 screens with spring sliding underline) */}
-            <nav
-              aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-8 text-sm font-medium"
-            >
-              {(
-                [
-                  { id: 'today', label: 'Today' },
-                  { id: 'goals', label: 'Goals' },
-                  { id: 'voice', label: 'Voice' },
-                  { id: 'detox', label: 'Detox' },
-                  { id: 'progress', label: 'Progress' },
-                ] as const
-              ).map((item) => {
-                const active = screen === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setScreen(item.id)}
-                    className={`relative py-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      active
-                        ? 'text-[#1C1917] dark:text-[#F4F1EC] font-semibold'
-                        : 'text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC]'
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    {active && (
-                      <motion.span
-                        layoutId="desktop-nav-underline"
-                        transition={M3_SPRING_SPATIAL}
-                        className="absolute left-0 right-0 -bottom-[1px] h-[2.5px] rounded-full bg-[#1E5B45] dark:bg-[#4CA683]"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
+            {/* Zone 2: Desktop Navigation Links (hidden in Focus Mode to minimize distractions) */}
+            {!isFocusModeActive && (
+              <nav
+                aria-label="Primary navigation"
+                className="hidden lg:flex items-center gap-8 text-sm font-medium"
+              >
+                {(
+                  [
+                    { id: 'today', label: 'Today' },
+                    { id: 'goals', label: 'Goals' },
+                    { id: 'voice', label: 'Voice' },
+                    { id: 'detox', label: 'Detox' },
+                    { id: 'progress', label: 'Progress' },
+                  ] as const
+                ).map((item) => {
+                  const active = screen === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setScreen(item.id)}
+                      className={`relative py-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        active
+                          ? 'text-[#1C1917] dark:text-[#F4F1EC] font-semibold'
+                          : 'text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {active && (
+                        <motion.span
+                          layoutId="desktop-nav-underline"
+                          transition={M3_SPRING_SPATIAL}
+                          className="absolute left-0 right-0 -bottom-[1px] h-[2.5px] rounded-full bg-[#1E5B45] dark:bg-[#4CA683]"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </nav>
+            )}
 
-            {/* Zone 3: Desktop Primary Action / Mobile Settings Trigger */}
+            {/* Zone 3: Desktop Primary Action / Mobile Settings Trigger (hidden in Focus Mode) */}
             <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={openNewGoal}
-                className="hidden lg:inline-flex min-h-[40px] px-4 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-sm font-semibold items-center gap-1.5 hover:bg-[#164635] dark:hover:bg-[#5BB894] shadow-xs hover:shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Add Goal</span>
-              </button>
+              {!isFocusModeActive ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={openNewGoal}
+                    className="hidden lg:inline-flex min-h-[40px] px-4 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-sm font-semibold items-center gap-1.5 hover:bg-[#164635] dark:hover:bg-[#5BB894] shadow-xs hover:shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Add Goal</span>
+                  </button>
 
-              <button
-                type="button"
-                onClick={() => setShowSettings(true)}
-                className="lg:hidden min-h-[48px] min-w-[48px] -mr-2 flex items-center justify-center rounded-xl text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer"
-                aria-label="Alarms, theme, and device settings"
-              >
-                <SlidersHorizontal className="w-5 h-5" />
-              </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowSettings(true)}
+                    className="lg:hidden min-h-[48px] min-w-[48px] -mr-2 flex items-center justify-center rounded-xl text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer"
+                    aria-label="Alarms, theme, and device settings"
+                  >
+                    <SlidersHorizontal className="w-5 h-5" />
+                  </button>
+                </>
+              ) : (
+                <span className="text-xs font-medium text-[#6B655E] dark:text-[#A39D93] whitespace-nowrap">
+                  Distraction-free view
+                </span>
+              )}
             </div>
           </div>
 
           {/* Scroll-linked spring progress hairline */}
-          <M3ScrollProgressLine />
+          {!isFocusModeActive && <M3ScrollProgressLine />}
         </header>
 
-        {/* Desktop Sub-bar for Quick Theme, Test Alarm & Install (keeps top header clean 3-zone) */}
-        <div className="hidden lg:block max-w-6xl mx-auto px-8 pt-4 w-full">
-          <div className="flex items-center justify-end gap-3 text-xs text-[#6B655E] dark:text-[#A39D93]">
-            <PWAInstallButton compact />
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="min-h-[36px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] inline-flex items-center gap-1.5 hover:bg-[#F2EFE9] dark:hover:bg-[#252320] transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={state.preferences.theme}
-                  initial={{ rotate: -40, opacity: 0, scale: 0.7 }}
-                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                  exit={{ rotate: 40, opacity: 0, scale: 0.7 }}
-                  transition={M3_SPRING_SNAPPY}
-                  className="inline-flex items-center"
-                >
-                  {state.preferences.theme === 'dark' ? (
-                    <Sun className="w-3.5 h-3.5" />
-                  ) : (
-                    <Moon className="w-3.5 h-3.5" />
-                  )}
-                </motion.span>
-              </AnimatePresence>
-              <span>{state.preferences.theme === 'dark' ? 'Daylight' : 'Dark'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowSettings(true)}
-              className="min-h-[36px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] inline-flex items-center gap-1.5 hover:bg-[#F2EFE9] dark:hover:bg-[#252320] transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Settings</span>
-            </button>
+        {/* Desktop Sub-bar for Quick Theme, Test Alarm & Install (hidden in Focus Mode) */}
+        {!isFocusModeActive && (
+          <div className="hidden lg:block max-w-6xl mx-auto px-8 pt-4 w-full">
+            <div className="flex items-center justify-end gap-3 text-xs text-[#6B655E] dark:text-[#A39D93]">
+              <PWAInstallButton compact />
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="min-h-[36px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] inline-flex items-center gap-1.5 hover:bg-[#F2EFE9] dark:hover:bg-[#252320] transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={state.preferences.theme}
+                    initial={{ rotate: -40, opacity: 0, scale: 0.7 }}
+                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                    exit={{ rotate: 40, opacity: 0, scale: 0.7 }}
+                    transition={M3_SPRING_SNAPPY}
+                    className="inline-flex items-center"
+                  >
+                    {state.preferences.theme === 'dark' ? (
+                      <Sun className="w-3.5 h-3.5" />
+                    ) : (
+                      <Moon className="w-3.5 h-3.5" />
+                    )}
+                  </motion.span>
+                </AnimatePresence>
+                <span>{state.preferences.theme === 'dark' ? 'Daylight' : 'Dark'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowSettings(true)}
+                className="min-h-[36px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] inline-flex items-center gap-1.5 hover:bg-[#F2EFE9] dark:hover:bg-[#252320] transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>Settings</span>
+              </button>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Main Content Workspace with Android 17 Shared-Axis Directional Transitions */}
         <main
           className={`w-full flex-1 max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3 sm:pt-4 lg:pt-6 ${
-            state.activeTimer
-              ? screen === 'today'
-                ? 'pb-[calc(232px+var(--safe-bottom))] lg:pb-24'
-                : 'pb-[calc(172px+var(--safe-bottom))] lg:pb-24'
-              : screen === 'today'
-                ? 'pb-[calc(156px+var(--safe-bottom))] lg:pb-14'
-                : 'pb-[calc(96px+var(--safe-bottom))] lg:pb-14'
+            isFocusModeActive
+              ? 'pb-[calc(32px+var(--safe-bottom))] lg:pb-12'
+              : state.activeTimer
+                ? screen === 'today'
+                  ? 'pb-[calc(232px+var(--safe-bottom))] lg:pb-24'
+                  : 'pb-[calc(172px+var(--safe-bottom))] lg:pb-24'
+                : screen === 'today'
+                  ? 'pb-[calc(156px+var(--safe-bottom))] lg:pb-14'
+                  : 'pb-[calc(96px+var(--safe-bottom))] lg:pb-14'
           }`}
         >
           <AnimatePresence mode="wait" initial={false} custom={navDirection}>
@@ -341,6 +475,12 @@ export default function App() {
                   onEditGoal={openEditGoal}
                   voiceMastery={state.voiceMastery}
                   onOpenVoiceScreen={() => setScreen('voice')}
+                  focusMode={isFocusModeActive}
+                  onToggleFocusMode={() => setFocusMode((v) => !v)}
+                  onPauseTimer={store.pauseTimer}
+                  onResumeTimer={store.resumeTimer}
+                  onFinishTimer={store.finishTimer}
+                  onStartTimer={handleStartTimer}
                 />
               )}
 
@@ -408,9 +548,9 @@ export default function App() {
           </AnimatePresence>
         </main>
 
-        {/* Android 17 Scroll-Morphing Extended FAB (+ Add Goal collapses to compact squircle while scrolling down) */}
+        {/* Android 17 Scroll-Morphing Extended FAB (hidden in Focus Mode) */}
         <AnimatePresence>
-          {screen === 'today' && (
+          {screen === 'today' && !isFocusModeActive && (
             <motion.button
               key="today-mobile-fab"
               type="button"
@@ -451,9 +591,9 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Persistent Active Timer Bar (springs smoothly from bottom when timer is active) */}
+        {/* Persistent Active Timer Bar (hidden in Focus Mode since TodayScreen renders the dedicated Active Timer) */}
         <AnimatePresence>
-          {state.activeTimer && activeTimerGoal && !timerModalTarget && (
+          {state.activeTimer && activeTimerGoal && !timerModalTarget && !isFocusModeActive && (
             <ActiveTimerBar
               key="active-timer-bar"
               timer={state.activeTimer}
@@ -473,61 +613,70 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Android 17 Material 3 Expressive 5-Tab Bottom Navigation Bar with Sliding Tonal Pill */}
-        <nav
-          aria-label="Mobile navigation"
-          className="lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-[#E7E3DC]/90 dark:border-[#2E2C28]/90 bg-[#FFFFFF]/92 dark:bg-[#1C1B19]/92 backdrop-blur-xl pb-safe-nav shadow-[0_-6px_24px_-16px_rgba(28,25,23,0.22)] dark:shadow-[0_-8px_28px_-14px_rgba(0,0,0,0.7)]"
-        >
-          <div className="grid grid-cols-5 h-[62px] px-1">
-            {(
-              [
-                { id: 'today', label: 'Today', Icon: CheckCircle2 },
-                { id: 'goals', label: 'Goals', Icon: Target },
-                { id: 'voice', label: 'Voice', Icon: Mic },
-                { id: 'detox', label: 'Detox', Icon: Smartphone },
-                { id: 'progress', label: 'Progress', Icon: BarChart3 },
-              ] as const
-            ).map(({ id, label, Icon }) => {
-              const active = screen === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setScreen(id)}
-                  className={`relative min-h-[48px] h-full flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
-                    active
-                      ? 'text-[#1E5B45] dark:text-[#4CA683]'
-                      : 'text-[#6B655E] dark:text-[#A39D93]'
-                  }`}
-                >
-                  <span className="relative flex items-center justify-center w-14 h-8">
-                    {active && (
-                      <motion.span
-                        layoutId="mobile-nav-pill"
-                        transition={M3_SPRING_SPATIAL}
-                        className="absolute inset-0 rounded-full bg-[#1E5B45]/13 dark:bg-[#4CA683]/20"
-                      />
-                    )}
-                    <motion.span
-                      animate={active ? { scale: 1.08, y: -0.5 } : { scale: 1, y: 0 }}
-                      transition={M3_SPRING_BOUNCY}
-                      className="relative z-10 inline-flex items-center justify-center"
+        {/* Android 17 Material 3 Expressive 5-Tab Bottom Navigation Bar (hidden in Focus Mode) */}
+        <AnimatePresence>
+          {!isFocusModeActive && (
+            <motion.nav
+              key="mobile-bottom-nav"
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0, y: 72 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 72 }}
+              transition={M3_SPRING_SPATIAL}
+              className="lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-[#E7E3DC]/90 dark:border-[#2E2C28]/90 bg-[#FFFFFF]/92 dark:bg-[#1C1B19]/92 backdrop-blur-xl pb-safe-nav shadow-[0_-6px_24px_-16px_rgba(28,25,23,0.22)] dark:shadow-[0_-8px_28px_-14px_rgba(0,0,0,0.7)]"
+            >
+              <div className="grid grid-cols-5 h-[62px] px-1">
+                {(
+                  [
+                    { id: 'today', label: 'Today', Icon: CheckCircle2 },
+                    { id: 'goals', label: 'Goals', Icon: Target },
+                    { id: 'voice', label: 'Voice', Icon: Mic },
+                    { id: 'detox', label: 'Detox', Icon: Smartphone },
+                    { id: 'progress', label: 'Progress', Icon: BarChart3 },
+                  ] as const
+                ).map(({ id, label, Icon }) => {
+                  const active = screen === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setScreen(id)}
+                      className={`relative min-h-[48px] h-full flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
+                        active
+                          ? 'text-[#1E5B45] dark:text-[#4CA683]'
+                          : 'text-[#6B655E] dark:text-[#A39D93]'
+                      }`}
                     >
-                      <Icon className="w-[20px] h-[20px]" strokeWidth={active ? 2.4 : 1.9} />
-                    </motion.span>
-                  </span>
-                  <span
-                    className={`text-[10.5px] tracking-tight leading-none transition-all ${
-                      active ? 'font-bold' : 'font-medium opacity-85'
-                    }`}
-                  >
-                    {label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </nav>
+                      <span className="relative flex items-center justify-center w-14 h-8">
+                        {active && (
+                          <motion.span
+                            layoutId="mobile-nav-pill"
+                            transition={M3_SPRING_SPATIAL}
+                            className="absolute inset-0 rounded-full bg-[#1E5B45]/13 dark:bg-[#4CA683]/20"
+                          />
+                        )}
+                        <motion.span
+                          animate={active ? { scale: 1.08, y: -0.5 } : { scale: 1, y: 0 }}
+                          transition={M3_SPRING_BOUNCY}
+                          className="relative z-10 inline-flex items-center justify-center"
+                        >
+                          <Icon className="w-[20px] h-[20px]" strokeWidth={active ? 2.4 : 1.9} />
+                        </motion.span>
+                      </span>
+                      <span
+                        className={`text-[10.5px] tracking-tight leading-none transition-all ${
+                          active ? 'font-bold' : 'font-medium opacity-85'
+                        }`}
+                      >
+                        {label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
 
         {/* Modals & Drawers wrapped in AnimatePresence for smooth Android 17 entrances & exits */}
         <AnimatePresence>
@@ -669,6 +818,63 @@ export default function App() {
           />
         )}
 
+        {/* Exit App Confirmation Dialog (Yes / No) */}
+        <AnimatePresence>
+          {showExitAppConfirm && (
+            <motion.div
+              key="exit-app-confirm-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="exit-app-confirm-title"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setShowExitAppConfirm(false);
+              }}
+              className="fixed inset-0 z-50 pt-safe-top pb-safe-nav flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.92, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: 10 }}
+                transition={M3_SPRING_SPATIAL}
+                className="w-full max-w-sm rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-6 shadow-2xl"
+              >
+                <h2
+                  id="exit-app-confirm-title"
+                  className="text-base font-bold font-display text-[#1C1917] dark:text-[#F4F1EC]"
+                >
+                  Exit Daymark?
+                </h2>
+                <p className="mt-2 text-sm text-[#6B655E] dark:text-[#A39D93] leading-relaxed">
+                  {state.activeTimer && activeTimerGoal
+                    ? `Your timer for "${activeTimerGoal.name}" is still running. Are you sure you want to exit the app?`
+                    : 'Are you sure you want to exit the app? Your progress is saved automatically.'}
+                </p>
+
+                <div className="mt-5 grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setShowExitAppConfirm(false)}
+                    className="min-h-[48px] px-4 rounded-2xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-sm font-semibold hover:bg-[#164635] dark:hover:bg-[#5BB894] transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    No, Stay
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleConfirmExitApp}
+                    className="min-h-[48px] px-4 rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#252320] text-[#1C1917] dark:text-[#F4F1EC] text-sm font-semibold hover:bg-[#F2EFE9] dark:hover:bg-[#2E2C28] transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    Yes, Exit
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {/* Undoable Toast Feedback with Android 17 Floating Pill Spring */}
         <AnimatePresence>
           {toast && (
@@ -681,9 +887,11 @@ export default function App() {
               exit={{ opacity: 0, y: 18, scale: 0.94 }}
               transition={M3_SPRING_SPATIAL}
               style={{
-                bottom: state.activeTimer
-                  ? 'calc(144px + var(--safe-bottom))'
-                  : 'calc(76px + var(--safe-bottom))',
+                bottom: isFocusModeActive
+                  ? 'calc(20px + var(--safe-bottom))'
+                  : state.activeTimer
+                    ? 'calc(144px + var(--safe-bottom))'
+                    : 'calc(76px + var(--safe-bottom))',
               }}
               className="fixed left-1/2 -translate-x-1/2 lg:bottom-6 z-40 max-w-[92vw] rounded-2xl bg-[#1C1917] dark:bg-[#F4F1EC] text-[#FAF8F5] dark:text-[#121110] px-4 py-2 shadow-xl flex items-center gap-3 text-sm"
             >
