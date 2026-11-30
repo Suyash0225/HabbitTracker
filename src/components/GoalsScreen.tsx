@@ -12,6 +12,7 @@ import {
   Plus,
   RotateCcw,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { FocusTimeSlot, Goal, GoalCategory, GoalStatus } from '../types';
 import {
   formatDurationShort,
@@ -20,6 +21,7 @@ import {
   todayKey,
   WEEKDAY_SHORT,
 } from '../utils/date';
+import { M3_SPRING_GENTLE, M3_SPRING_SNAPPY } from '../utils/motion';
 import { BestFocusTimesPanel } from './BestFocusTimesPanel';
 
 interface GoalsScreenProps {
@@ -162,43 +164,66 @@ export const GoalsScreen: React.FC<GoalsScreenProps> = ({
           />
         </button>
 
-        {focusPanelOpen && (
-          <div className="px-4 pb-4 pt-2 border-t border-[#E7E3DC] dark:border-[#2E2C28]">
-            <BestFocusTimesPanel
-              goals={goals}
-              focusNotificationsEnabled={focusNotificationsEnabled}
-              focusTimes={focusTimes}
-              onToggleEnabled={onToggleFocusNotifications}
-              onUpdateFocusTimes={onUpdateFocusTimes}
-              onTestFocusNotification={onTestFocusNotification}
-            />
-          </div>
-        )}
+        <AnimatePresence initial={false}>
+          {focusPanelOpen && (
+            <motion.div
+              key="focus-times-drawer"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="px-4 pb-4 pt-2 border-t border-[#E7E3DC] dark:border-[#2E2C28]">
+                <BestFocusTimesPanel
+                  goals={goals}
+                  focusNotificationsEnabled={focusNotificationsEnabled}
+                  focusTimes={focusTimes}
+                  onToggleEnabled={onToggleFocusNotifications}
+                  onUpdateFocusTimes={onUpdateFocusTimes}
+                  onTestFocusNotification={onTestFocusNotification}
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </section>
 
       {/* Filter Controls */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-[#F2EFE9] dark:bg-[#252320] self-start">
-          {(['active', 'paused', 'archived'] as const).map((st) => (
-            <button
-              key={st}
-              type="button"
-              onClick={() => setStatusFilter(st)}
-              className={`min-h-[48px] px-2 sm:px-3.5 rounded-lg text-xs sm:text-sm font-medium capitalize transition-colors whitespace-nowrap cursor-pointer ${
-                statusFilter === st
-                  ? 'bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] shadow-xs'
-                  : 'text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC]'
-              }`}
-            >
-              {st}{' '}
-              <span className="font-mono tabular-nums text-[11px] sm:text-xs opacity-75">
-                ({counts[st]})
-              </span>
-            </button>
-          ))}
+          {(['active', 'paused', 'archived'] as const).map((st) => {
+            const active = statusFilter === st;
+            return (
+              <button
+                key={st}
+                type="button"
+                onClick={() => setStatusFilter(st)}
+                className={`relative min-h-[48px] px-2 sm:px-3.5 rounded-lg text-xs sm:text-sm font-medium capitalize transition-colors whitespace-nowrap cursor-pointer ${
+                  active
+                    ? 'text-[#1C1917] dark:text-[#F4F1EC] font-semibold'
+                    : 'text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC]'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="goals-status-pill"
+                    transition={M3_SPRING_SNAPPY}
+                    className="absolute inset-0 rounded-lg bg-[#FFFFFF] dark:bg-[#1C1B19] shadow-xs"
+                  />
+                )}
+                <span className="relative z-10">
+                  {st}{' '}
+                  <span className="font-mono tabular-nums text-[11px] sm:text-xs opacity-75">
+                    ({counts[st]})
+                  </span>
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar m3-scroll-x pb-1 md:pb-0">
           {(['All', 'Morning Routine', 'Study', 'Exercise', 'Custom'] as const).map((cat) => (
             <button
               key={cat}
@@ -218,7 +243,12 @@ export const GoalsScreen: React.FC<GoalsScreenProps> = ({
 
       {/* Goal Cards Grid */}
       {filteredGoals.length === 0 ? (
-        <div className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-10 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={M3_SPRING_GENTLE}
+          className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-10 text-center"
+        >
           <p className="text-base font-semibold text-[#1C1917] dark:text-[#F4F1EC]">
             No {statusFilter} goals{categoryFilter !== 'All' ? ` in ${categoryFilter}` : ''}
           </p>
@@ -227,16 +257,24 @@ export const GoalsScreen: React.FC<GoalsScreenProps> = ({
               ? 'Create a new goal to start tracking your daily routine, study sessions, or exercise.'
               : 'Goals you pause or archive will appear here with their full history preserved.'}
           </p>
-        </div>
+        </motion.div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredGoals.map((goal) => {
+          {filteredGoals.map((goal, idx) => {
             const catLabel =
               goal.category === 'Custom' ? goal.customCategoryName || 'Custom' : goal.category;
             return (
-              <article
+              <motion.article
                 key={goal.id}
-                className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 flex flex-col justify-between gap-4"
+                layout="position"
+                initial={{ opacity: 0, y: 14, scale: 0.988 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{
+                  ...M3_SPRING_GENTLE,
+                  delay: Math.min(idx * 0.04, 0.2),
+                }}
+                className="m3-card-interactive rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 flex flex-col justify-between gap-4"
               >
                 <div>
                   {/* Quiet Unboxed Metadata Line */}
@@ -382,7 +420,7 @@ export const GoalsScreen: React.FC<GoalsScreenProps> = ({
                     </button>
                   )}
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>

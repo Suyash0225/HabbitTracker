@@ -15,9 +15,11 @@ import {
   Smartphone,
   Wind,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { PhoneDetoxState, PhoneFreeSession, UrgePauseEntry } from '../types';
 import { audioEngine } from '../utils/audio';
 import { formatClock, formatDurationShort, formatTime12h, todayKey } from '../utils/date';
+import { M3_SPRING_SNAPPY, M3ScrollReveal } from '../utils/motion';
 import {
   computeDetoxStats,
   DISTRACTING_APP_OPTIONS,
@@ -366,13 +368,20 @@ export const PhoneDetoxScreen: React.FC<PhoneDetoxScreenProps> = ({
                       type="button"
                       disabled={shieldStatus === 'running' || shieldStatus === 'paused'}
                       onClick={() => setTargetMinutes(min)}
-                      className={`min-h-[36px] px-2.5 rounded-lg font-mono tabular-nums text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer disabled:opacity-45 ${
+                      className={`relative min-h-[36px] px-2.5 rounded-lg font-mono tabular-nums text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer disabled:opacity-45 ${
                         active
-                          ? 'bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1E5B45] dark:text-[#4CA683] shadow-2xs'
+                          ? 'text-[#1E5B45] dark:text-[#4CA683]'
                           : 'text-[#6B655E] dark:text-[#A39D93]'
                       }`}
                     >
-                      {min}m
+                      {active && (
+                        <motion.span
+                          layoutId="detox-shield-preset-pill"
+                          transition={M3_SPRING_SNAPPY}
+                          className="absolute inset-0 rounded-lg bg-[#FFFFFF] dark:bg-[#1C1B19] shadow-2xs"
+                        />
+                      )}
+                      <span className="relative z-10">{min}m</span>
                     </button>
                   );
                 })}
@@ -380,8 +389,20 @@ export const PhoneDetoxScreen: React.FC<PhoneDetoxScreenProps> = ({
             </div>
 
             {/* Live Countdown Box */}
-            <div className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-5 text-center space-y-3">
-              <p className="text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
+            <div
+              className={`relative overflow-hidden rounded-2xl border bg-[#FAF8F5] dark:bg-[#121110] p-5 text-center space-y-3 transition-colors ${
+                shieldStatus === 'running'
+                  ? 'border-[#1E5B45]/45 dark:border-[#4CA683]/50'
+                  : 'border-[#E7E3DC] dark:border-[#2E2C28]'
+              }`}
+            >
+              {shieldStatus === 'running' && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-2xl bg-[#1E5B45]/[0.05] dark:bg-[#4CA683]/[0.08] m3-shield-pulse"
+                />
+              )}
+              <p className="relative text-xs font-medium text-[#6B655E] dark:text-[#A39D93]">
                 {shieldStatus === 'running'
                   ? 'Shield active — phone side rakho aur app mat chhodo'
                   : shieldStatus === 'paused'
@@ -391,19 +412,19 @@ export const PhoneDetoxScreen: React.FC<PhoneDetoxScreenProps> = ({
                       : `Ready for ${targetMinutes}-min phone-free deep focus`}
               </p>
 
-              <p className="font-mono tabular-nums text-4xl sm:text-5xl font-extrabold text-[#1C1917] dark:text-[#F4F1EC] tracking-tight">
+              <p className="relative font-mono tabular-nums text-4xl sm:text-5xl font-extrabold text-[#1C1917] dark:text-[#F4F1EC] tracking-tight">
                 {formatClock(remainingSec)}
               </p>
 
               {/* Progress Bar */}
-              <div className="h-2 w-full rounded-full bg-[#E7E3DC] dark:bg-[#2E2C28] overflow-hidden max-w-md mx-auto">
+              <div className="relative h-2 w-full rounded-full bg-[#E7E3DC] dark:bg-[#2E2C28] overflow-hidden max-w-md mx-auto">
                 <div
                   className="h-full rounded-full bg-[#1E5B45] dark:bg-[#4CA683] transition-all duration-300"
                   style={{ width: `${shieldProgressPct}%` }}
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[#6B655E] dark:text-[#A39D93]">
+              <div className="relative flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[#6B655E] dark:text-[#A39D93]">
                 <span className="font-mono tabular-nums">
                   Slips this session:{' '}
                   <strong
@@ -424,12 +445,21 @@ export const PhoneDetoxScreen: React.FC<PhoneDetoxScreenProps> = ({
             </div>
 
             {/* Gentle Welcome-Back Slip Banner */}
-            {slipNotice && (
-              <div className="rounded-xl border border-[#B45309]/35 dark:border-[#F59E0B]/40 bg-[#B45309]/8 dark:bg-[#F59E0B]/12 px-3.5 py-2.5 flex items-start gap-2.5 text-xs text-[#1C1917] dark:text-[#F4F1EC]">
-                <AlertTriangle className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" />
-                <span>{slipNotice}</span>
-              </div>
-            )}
+            <AnimatePresence>
+              {slipNotice && (
+                <motion.div
+                  key="slip-notice"
+                  initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                  transition={M3_SPRING_SNAPPY}
+                  className="rounded-xl border border-[#B45309]/35 dark:border-[#F59E0B]/40 bg-[#B45309]/8 dark:bg-[#F59E0B]/12 px-3.5 py-2.5 flex items-start gap-2.5 text-xs text-[#1C1917] dark:text-[#F4F1EC]"
+                >
+                  <AlertTriangle className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" />
+                  <span>{slipNotice}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Shield Action Controls */}
             <div className="flex flex-wrap items-center gap-2">
@@ -481,10 +511,11 @@ export const PhoneDetoxScreen: React.FC<PhoneDetoxScreenProps> = ({
           </section>
 
           {/* 4. DAILY SCREEN-TIME BUDGET & 5-SEC LOG */}
+          <M3ScrollReveal>
           <section
             aria-label="Daily Screen-Time Limit and Quick Log"
             data-testid="daily-screen-time-card"
-            className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 sm:p-6 space-y-4"
+            className="m3-card-interactive rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 sm:p-6 space-y-4"
           >
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div className="min-w-0">
@@ -642,15 +673,17 @@ export const PhoneDetoxScreen: React.FC<PhoneDetoxScreenProps> = ({
               </button>
             </div>
           </section>
+          </M3ScrollReveal>
         </div>
 
         {/* RIGHT COLUMN (5 cols): Night Digital Sunset + Recent Activity */}
         <div className="lg:col-span-5 space-y-6">
           {/* 3. NIGHT DIGITAL SUNSET (BEDTIME CUTOFF) */}
+          <M3ScrollReveal delay={0.05}>
           <section
             aria-label="Night Digital Sunset"
             data-testid="digital-sunset-card"
-            className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 sm:p-5 space-y-4"
+            className="m3-card-interactive rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 sm:p-5 space-y-4"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -767,9 +800,11 @@ export const PhoneDetoxScreen: React.FC<PhoneDetoxScreenProps> = ({
               </button>
             </div>
           </section>
+          </M3ScrollReveal>
 
           {/* Recent Urges Resisted & Clean Sessions */}
-          <section className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 sm:p-5 space-y-3">
+          <M3ScrollReveal delay={0.08}>
+          <section className="m3-card-interactive rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-[#1C1917] dark:text-[#F4F1EC]">
                 Recent Wins
@@ -822,29 +857,33 @@ export const PhoneDetoxScreen: React.FC<PhoneDetoxScreenProps> = ({
               </ul>
             )}
           </section>
+          </M3ScrollReveal>
         </div>
       </div>
 
       {/* 60-Second Urge Pause Modal */}
-      {urgeModalOpen && (
-        <UrgePauseModal
-          onComplete={(trigger, redirectAction) => {
-            onLogUrgePause({ dateKey: today, trigger, redirectAction });
-            setUrgeModalOpen(false);
-          }}
-          onRedirectVoice={(trigger) => {
-            onLogUrgePause({ dateKey: today, trigger, redirectAction: 'Voice Warm-up' });
-            setUrgeModalOpen(false);
-            onNavigateVoice();
-          }}
-          onRedirectToday={(trigger) => {
-            onLogUrgePause({ dateKey: today, trigger, redirectAction: "Today's Goals" });
-            setUrgeModalOpen(false);
-            onNavigateToday();
-          }}
-          onClose={() => setUrgeModalOpen(false)}
-        />
-      )}
+      <AnimatePresence>
+        {urgeModalOpen && (
+          <UrgePauseModal
+            key="urge-pause-modal"
+            onComplete={(trigger, redirectAction) => {
+              onLogUrgePause({ dateKey: today, trigger, redirectAction });
+              setUrgeModalOpen(false);
+            }}
+            onRedirectVoice={(trigger) => {
+              onLogUrgePause({ dateKey: today, trigger, redirectAction: 'Voice Warm-up' });
+              setUrgeModalOpen(false);
+              onNavigateVoice();
+            }}
+            onRedirectToday={(trigger) => {
+              onLogUrgePause({ dateKey: today, trigger, redirectAction: "Today's Goals" });
+              setUrgeModalOpen(false);
+              onNavigateToday();
+            }}
+            onClose={() => setUrgeModalOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 };

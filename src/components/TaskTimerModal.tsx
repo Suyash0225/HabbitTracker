@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Check, Pause, Play, Square, Timer, Trash2, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { ActiveTimerState, DailyLog, Goal, TimerMode } from '../types';
 import { computeElapsedSeconds } from '../store/useAppStore';
 import { formatClock, formatDurationShort } from '../utils/date';
+import { M3_SPRING_SHEET, M3_SPRING_SNAPPY, M3_SPRING_SPATIAL } from '../utils/motion';
 
 interface TaskTimerModalProps {
   goal: Goal;
@@ -90,13 +92,26 @@ export const TaskTimerModal: React.FC<TaskTimerModalProps> = ({
   const selectedTopic = goal.topics.find((t) => t.id === effectiveTopicId);
 
   return (
-    <div
+    <motion.div
       role="dialog"
       aria-modal="true"
       aria-labelledby="timer-modal-title"
-      className="fixed inset-0 z-50 pt-safe-top flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs sm:p-4"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.16 }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 pt-safe-top flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm sm:p-4"
     >
-      <div className="w-full sm:max-w-md max-h-full sm:max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 pb-safe-sheet shadow-xl">
+      <motion.div
+        initial={{ opacity: 0, y: 48, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 36, scale: 0.96 }}
+        transition={M3_SPRING_SHEET}
+        className="w-full sm:max-w-md max-h-full sm:max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 pb-safe-sheet shadow-2xl"
+      >
         <div className="w-10 h-1.5 rounded-full bg-[#E7E3DC] dark:bg-[#2E2C28] mx-auto mb-3 sm:hidden" />
 
         {/* Header */}
@@ -127,24 +142,38 @@ export const TaskTimerModal: React.FC<TaskTimerModalProps> = ({
           <button
             type="button"
             onClick={() => handleModeChange('countdown')}
-            className={`min-h-[48px] rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+            className={`relative min-h-[48px] rounded-lg text-sm font-medium transition-colors cursor-pointer ${
               effectiveMode === 'countdown'
-                ? 'bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] shadow-xs'
+                ? 'text-[#1C1917] dark:text-[#F4F1EC] font-semibold'
                 : 'text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC]'
             }`}
           >
-            Countdown
+            {effectiveMode === 'countdown' && (
+              <motion.span
+                layoutId="timer-mode-pill"
+                transition={M3_SPRING_SNAPPY}
+                className="absolute inset-0 rounded-lg bg-[#FFFFFF] dark:bg-[#1C1B19] shadow-xs"
+              />
+            )}
+            <span className="relative z-10">Countdown</span>
           </button>
           <button
             type="button"
             onClick={() => handleModeChange('stopwatch')}
-            className={`min-h-[48px] rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+            className={`relative min-h-[48px] rounded-lg text-sm font-medium transition-colors cursor-pointer ${
               effectiveMode === 'stopwatch'
-                ? 'bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] shadow-xs'
+                ? 'text-[#1C1917] dark:text-[#F4F1EC] font-semibold'
                 : 'text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC]'
             }`}
           >
-            Stopwatch
+            {effectiveMode === 'stopwatch' && (
+              <motion.span
+                layoutId="timer-mode-pill"
+                transition={M3_SPRING_SNAPPY}
+                className="absolute inset-0 rounded-lg bg-[#FFFFFF] dark:bg-[#1C1B19] shadow-xs"
+              />
+            )}
+            <span className="relative z-10">Stopwatch</span>
           </button>
         </div>
 
@@ -302,8 +331,8 @@ export const TaskTimerModal: React.FC<TaskTimerModalProps> = ({
         <p className="mt-4 text-center text-xs text-[#6B655E] dark:text-[#A39D93]">
           Timer tracks wall-clock time accurately across tabs, screen locks, and app restarts.
         </p>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 
@@ -330,11 +359,15 @@ export const ActiveTimerBar: React.FC<ActiveTimerBarProps> = ({
   const topic = goal.topics.find((t) => t.id === timer.topicId);
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 28, scale: 0.94 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 24, scale: 0.94 }}
+      transition={M3_SPRING_SPATIAL}
       style={{
         bottom: 'calc(68px + var(--safe-bottom))',
       }}
-      className="fixed lg:bottom-5 left-3 right-3 lg:left-auto lg:right-6 lg:w-[400px] z-30 rounded-2xl border border-[#1E5B45]/30 dark:border-[#4CA683]/35 bg-[#FFFFFF]/95 dark:bg-[#1C1B19]/95 backdrop-blur-md shadow-lg px-3 py-2 flex items-center justify-between gap-2"
+      className="fixed lg:bottom-5 left-3 right-3 lg:left-auto lg:right-6 lg:w-[400px] z-30 rounded-2xl border border-[#1E5B45]/30 dark:border-[#4CA683]/35 bg-[#FFFFFF]/95 dark:bg-[#1C1B19]/95 backdrop-blur-xl shadow-xl px-3 py-2 flex items-center justify-between gap-2"
     >
       <button
         type="button"
@@ -378,6 +411,6 @@ export const ActiveTimerBar: React.FC<ActiveTimerBarProps> = ({
           <span>Finish</span>
         </button>
       </div>
-    </div>
+    </motion.div>
   );
 };

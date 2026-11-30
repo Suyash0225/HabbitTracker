@@ -41,10 +41,106 @@ html {
   color: var(--ink-primary);
   -webkit-tap-highlight-color: transparent;
   overflow-x: clip;
+  scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
 }
 
 body {
   overflow-x: clip;
+  overscroll-behavior-y: contain;
+}
+
+/* Android 17 / Material 3 Expressive universal tactile button spring response */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  touch-action: manipulation;
+  transition:
+    transform 190ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    color 160ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 200ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 160ms ease;
+}
+
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active {
+  transform: scale(0.964);
+}
+
+/* Expressive spring curve for toggle switches */
+[role="switch"] span {
+  transition:
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Subtle interactive surface lift on pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .m3-card-interactive {
+    transition:
+      transform 220ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 200ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .m3-card-interactive:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 8px 24px -14px rgba(28, 25, 23, 0.16);
+  }
+  .dark .m3-card-interactive:hover {
+    box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* Horizontal momentum snap scroll strips (date bars, category chips) */
+.m3-scroll-x {
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.m3-scroll-x > * {
+  scroll-snap-align: center;
+}
+
+/* Material 3 Expressive pointer-origin ink ripple */
+@keyframes m3-ripple-expand {
+  0% {
+    opacity: 0.9;
+    transform: scale(0);
+  }
+  55% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.m3-ink-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform-origin: center;
+  animation: m3-ripple-expand 480ms cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Active focus shield subtle breathing aura */
+@keyframes m3-shield-aura {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.015);
+  }
+}
+
+.m3-shield-pulse {
+  animation: m3-shield-aura 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
 }
 
 .dark body {

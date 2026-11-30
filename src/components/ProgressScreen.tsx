@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Clock, Dumbbell, Flame } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { DailyLog, Goal, PhoneDetoxState, VoiceMasteryState } from '../types';
 import { computeCurrentStreak, computePeriodAnalytics, DayChartPoint } from '../utils/analytics';
 import {
@@ -16,6 +17,7 @@ import {
   todayKey,
   WEEKDAY_SHORT,
 } from '../utils/date';
+import { M3_SPRING_GENTLE, M3_SPRING_SNAPPY, M3ScrollReveal } from '../utils/motion';
 import { DetoxTrend30DayCard } from './DetoxTrend30DayCard';
 import { MilestoneBadgesCard } from './MilestoneBadgesCard';
 import { VoiceConsistency30DayCard } from './VoiceConsistency30DayCard';
@@ -140,13 +142,20 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
               setViewMode('week');
               setSelectedDayKey(null);
             }}
-            className={`min-h-[48px] px-4 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+            className={`relative min-h-[48px] px-4 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
               viewMode === 'week'
-                ? 'bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] shadow-xs'
+                ? 'text-[#1C1917] dark:text-[#F4F1EC] font-semibold'
                 : 'text-[#6B655E] dark:text-[#A39D93]'
             }`}
           >
-            Week
+            {viewMode === 'week' && (
+              <motion.span
+                layoutId="progress-view-pill"
+                transition={M3_SPRING_SNAPPY}
+                className="absolute inset-0 rounded-lg bg-[#FFFFFF] dark:bg-[#1C1B19] shadow-xs"
+              />
+            )}
+            <span className="relative z-10">Week</span>
           </button>
           <button
             type="button"
@@ -154,13 +163,20 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
               setViewMode('month');
               setSelectedDayKey(null);
             }}
-            className={`min-h-[48px] px-4 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+            className={`relative min-h-[48px] px-4 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
               viewMode === 'month'
-                ? 'bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] shadow-xs'
+                ? 'text-[#1C1917] dark:text-[#F4F1EC] font-semibold'
                 : 'text-[#6B655E] dark:text-[#A39D93]'
             }`}
           >
-            Month
+            {viewMode === 'month' && (
+              <motion.span
+                layoutId="progress-view-pill"
+                transition={M3_SPRING_SNAPPY}
+                className="absolute inset-0 rounded-lg bg-[#FFFFFF] dark:bg-[#1C1B19] shadow-xs"
+              />
+            )}
+            <span className="relative z-10">Month</span>
           </button>
         </div>
       </div>
@@ -175,9 +191,18 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <span className="text-sm font-semibold text-[#1C1917] dark:text-[#F4F1EC] tabular-nums text-center truncate">
-          {periodLabel}
-        </span>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={periodLabel}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.14 }}
+            className="text-sm font-semibold text-[#1C1917] dark:text-[#F4F1EC] tabular-nums text-center truncate"
+          >
+            {periodLabel}
+          </motion.span>
+        </AnimatePresence>
         <button
           type="button"
           onClick={handleNextPeriod}
@@ -367,7 +392,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
                 viewMode === 'month' ? 'gap-[2px] sm:gap-1' : 'gap-1.5 sm:gap-2'
               }`}
             >
-              {analytics.dailyPoints.map((pt) => {
+              {analytics.dailyPoints.map((pt, barIdx) => {
                 const dt = parseDateKey(pt.dateKey);
                 const isSelected = selectedDayKey === pt.dateKey;
                 const barHeightPct = pt.isFuture
@@ -397,8 +422,14 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
                     aria-label={`${pt.dateKey}: ${pt.completed} of ${pt.due} completed`}
                   >
                     <div className="w-full flex-1 flex items-end justify-center">
-                      <div
-                        className={`w-full max-w-[32px] rounded-t-md transition-all duration-200 ${barColor} ${
+                      <motion.div
+                        initial={{ scaleY: 0 }}
+                        animate={{ scaleY: 1 }}
+                        transition={{
+                          ...M3_SPRING_GENTLE,
+                          delay: Math.min(barIdx * 0.015, 0.2),
+                        }}
+                        className={`w-full max-w-[32px] origin-bottom rounded-t-md ${barColor} ${
                           isSelected ? 'ring-2 ring-[#1C1917] dark:ring-[#F4F1EC] ring-offset-1 ring-offset-white dark:ring-offset-[#1C1B19]' : ''
                         }`}
                         style={{ height: `${barHeightPct}%` }}
@@ -617,32 +648,38 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
 
       {/* Voice Consistency (Last 30 Days — Recharts Visualization) */}
       {voiceMastery && (
-        <VoiceConsistency30DayCard
-          voiceMastery={voiceMastery}
-          logs={logs}
-          isDark={isDark}
-          onOpenVoiceScreen={onOpenVoiceScreen}
-        />
+        <M3ScrollReveal>
+          <VoiceConsistency30DayCard
+            voiceMastery={voiceMastery}
+            logs={logs}
+            isDark={isDark}
+            onOpenVoiceScreen={onOpenVoiceScreen}
+          />
+        </M3ScrollReveal>
       )}
 
       {/* Screen Time & Phone Detox (Last 30 Days — Recharts Visualization) */}
       {phoneDetox && (
-        <DetoxTrend30DayCard
-          phoneDetox={phoneDetox}
-          isDark={isDark}
-          onOpenDetoxScreen={onOpenDetoxScreen}
-        />
+        <M3ScrollReveal delay={0.04}>
+          <DetoxTrend30DayCard
+            phoneDetox={phoneDetox}
+            isDark={isDark}
+            onOpenDetoxScreen={onOpenDetoxScreen}
+          />
+        </M3ScrollReveal>
       )}
 
       {/* Milestone Badges (Unlockable Streak Rewards for Habits, Voice & Phone Detox) */}
-      <MilestoneBadgesCard
-        goals={goals}
-        logs={logs}
-        voiceMastery={voiceMastery}
-        phoneDetox={phoneDetox}
-        onOpenVoiceScreen={onOpenVoiceScreen}
-        onOpenDetoxScreen={onOpenDetoxScreen}
-      />
+      <M3ScrollReveal delay={0.06}>
+        <MilestoneBadgesCard
+          goals={goals}
+          logs={logs}
+          voiceMastery={voiceMastery}
+          phoneDetox={phoneDetox}
+          onOpenVoiceScreen={onOpenVoiceScreen}
+          onOpenDetoxScreen={onOpenDetoxScreen}
+        />
+      </M3ScrollReveal>
     </div>
   );
 };

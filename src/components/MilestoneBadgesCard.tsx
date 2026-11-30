@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
   AudioLines,
@@ -24,6 +25,7 @@ import {
   MilestoneCategory,
   MilestoneIconId,
 } from '../utils/milestones';
+import { M3_EASE_EMPHASIZED_DECEL, M3_SPRING_SNAPPY, M3_SPRING_SPATIAL } from '../utils/motion';
 
 interface MilestoneBadgesCardProps {
   goals: Goal[];
@@ -131,7 +133,7 @@ export const MilestoneBadgesCard: React.FC<MilestoneBadgesCardProps> = ({
         <div
           role="group"
           aria-label="Filter milestone badges"
-          className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F2EFE9] dark:bg-[#252320] self-start shrink-0 overflow-x-auto max-w-full"
+          className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F2EFE9] dark:bg-[#252320] self-start shrink-0 m3-scroll-x max-w-full"
         >
           {(
             [
@@ -150,13 +152,21 @@ export const MilestoneBadgesCard: React.FC<MilestoneBadgesCardProps> = ({
                   setFilter(tab.id);
                   setSelectedBadgeId(null);
                 }}
-                className={`min-h-[38px] px-3 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative min-h-[38px] px-3 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
-                    ? 'bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] shadow-2xs'
+                    ? 'text-[#1C1917] dark:text-[#F4F1EC]'
                     : 'text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC]'
                 }`}
               >
-                {tab.label}
+                {active && (
+                  <motion.span
+                    layoutId="badges-filter-pill"
+                    aria-hidden="true"
+                    transition={M3_SPRING_SNAPPY}
+                    className="absolute inset-0 rounded-lg bg-[#FFFFFF] dark:bg-[#1C1B19] shadow-2xs"
+                  />
+                )}
+                <span className="relative z-10">{tab.label}</span>
               </button>
             );
           })}
@@ -214,7 +224,7 @@ export const MilestoneBadgesCard: React.FC<MilestoneBadgesCardProps> = ({
         role="list"
         aria-label="Unlockable streak badges"
       >
-        {visibleBadges.map((badge) => {
+        {visibleBadges.map((badge, index) => {
           const isSelected = selectedBadgeId === badge.id;
           const accentTone =
             badge.category === 'habits'
@@ -245,13 +255,20 @@ export const MilestoneBadgesCard: React.FC<MilestoneBadgesCardProps> = ({
             'bg-[#F2EFE9] dark:bg-[#252320] text-[#8E877D] dark:text-[#6E6961] border-[#E7E3DC] dark:border-[#2E2C28]';
 
           return (
-            <button
+            <motion.button
               key={badge.id}
+              layout="position"
               type="button"
               role="listitem"
+              initial={{ opacity: 0, y: 10, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{
+                ...M3_SPRING_SPATIAL,
+                delay: Math.min(index * 0.03, 0.24),
+              }}
               onClick={() => setSelectedBadgeId((prev) => (prev === badge.id ? null : badge.id))}
               aria-pressed={isSelected}
-              className={`text-left rounded-xl border p-3.5 transition-colors flex flex-col justify-between gap-3 min-h-[144px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E5B45] dark:focus-visible:outline-[#4CA683] ${
+              className={`m3-card-interactive text-left rounded-xl border p-3.5 transition-colors flex flex-col justify-between gap-3 min-h-[144px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E5B45] dark:focus-visible:outline-[#4CA683] ${
                 badge.unlocked
                   ? isSelected
                     ? 'border-[#1E5B45] dark:border-[#4CA683] bg-[#FAF8F5] dark:bg-[#121110]'
@@ -313,9 +330,11 @@ export const MilestoneBadgesCard: React.FC<MilestoneBadgesCardProps> = ({
                 ) : (
                   <div className="space-y-1">
                     <div className="h-1.5 w-full rounded-full bg-[#F2EFE9] dark:bg-[#252320] overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all duration-200 ${accentTone.bar}`}
-                        style={{ width: `${badge.progressPct}%` }}
+                      <motion.div
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: Math.max(0, Math.min(1, badge.progressPct / 100)) }}
+                        transition={{ duration: 0.45, ease: M3_EASE_EMPHASIZED_DECEL }}
+                        className={`h-full w-full origin-left rounded-full ${accentTone.bar}`}
                       />
                     </div>
                     <p className="font-mono tabular-nums text-[11px] text-[#6B655E] dark:text-[#A39D93]">
@@ -325,56 +344,72 @@ export const MilestoneBadgesCard: React.FC<MilestoneBadgesCardProps> = ({
                   </div>
                 )}
               </div>
-            </button>
+            </motion.button>
           );
         })}
       </div>
 
       {/* Selected Badge Inspector Bar */}
-      <div className="pt-3 border-t border-[#E7E3DC] dark:border-[#2E2C28] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
-        {selectedBadge ? (
-          <>
-            <div className="min-w-0 space-y-0.5">
-              <p className="font-semibold text-[#1C1917] dark:text-[#F4F1EC]">
-                {selectedBadge.title}{' '}
-                <span className="font-normal text-[#6B655E] dark:text-[#A39D93]">
-                  · {selectedBadge.description}
-                </span>
-              </p>
-              <p className="font-mono tabular-nums text-[11px] text-[#6B655E] dark:text-[#A39D93]">
-                {selectedBadge.unlocked
-                  ? `Unlocked${selectedBadge.unlockedDateKey ? ` on ${formatReadableDate(selectedBadge.unlockedDateKey)}` : ''} · Best: ${selectedBadge.bestValue}${selectedBadge.unitShort}`
-                  : `Progress: ${selectedBadge.currentValue}/${selectedBadge.targetValue}${selectedBadge.unitShort} · ${selectedBadge.remainingValue}${selectedBadge.unitShort} remaining to unlock`}
-              </p>
-            </div>
+      <div className="pt-3 border-t border-[#E7E3DC] dark:border-[#2E2C28] text-xs">
+        <AnimatePresence mode="wait" initial={false}>
+          {selectedBadge ? (
+            <motion.div
+              key={selectedBadge.id}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18, ease: M3_EASE_EMPHASIZED_DECEL }}
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+            >
+              <div className="min-w-0 space-y-0.5">
+                <p className="font-semibold text-[#1C1917] dark:text-[#F4F1EC]">
+                  {selectedBadge.title}{' '}
+                  <span className="font-normal text-[#6B655E] dark:text-[#A39D93]">
+                    · {selectedBadge.description}
+                  </span>
+                </p>
+                <p className="font-mono tabular-nums text-[11px] text-[#6B655E] dark:text-[#A39D93]">
+                  {selectedBadge.unlocked
+                    ? `Unlocked${selectedBadge.unlockedDateKey ? ` on ${formatReadableDate(selectedBadge.unlockedDateKey)}` : ''} · Best: ${selectedBadge.bestValue}${selectedBadge.unitShort}`
+                    : `Progress: ${selectedBadge.currentValue}/${selectedBadge.targetValue}${selectedBadge.unitShort} · ${selectedBadge.remainingValue}${selectedBadge.unitShort} remaining to unlock`}
+                </p>
+              </div>
 
-            {!selectedBadge.unlocked && selectedBadge.category === 'voice' && onOpenVoiceScreen && (
-              <button
-                type="button"
-                onClick={onOpenVoiceScreen}
-                className="self-start sm:self-auto min-h-[38px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] text-xs font-semibold text-[#1E5B45] dark:text-[#4CA683] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Practice Voice</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-              </button>
-            )}
+              {!selectedBadge.unlocked && selectedBadge.category === 'voice' && onOpenVoiceScreen && (
+                <button
+                  type="button"
+                  onClick={onOpenVoiceScreen}
+                  className="self-start sm:self-auto min-h-[38px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] text-xs font-semibold text-[#1E5B45] dark:text-[#4CA683] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>Practice Voice</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </button>
+              )}
 
-            {!selectedBadge.unlocked && selectedBadge.category === 'detox' && onOpenDetoxScreen && (
-              <button
-                type="button"
-                onClick={onOpenDetoxScreen}
-                className="self-start sm:self-auto min-h-[38px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] text-xs font-semibold text-[#0F766E] dark:text-[#2DD4BF] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Open Phone Detox</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-              </button>
-            )}
-          </>
-        ) : (
-          <p className="text-[#6B655E] dark:text-[#A39D93]">
-            Tap any badge to view unlock criteria and progress. Earned badges stay unlocked permanently.
-          </p>
-        )}
+              {!selectedBadge.unlocked && selectedBadge.category === 'detox' && onOpenDetoxScreen && (
+                <button
+                  type="button"
+                  onClick={onOpenDetoxScreen}
+                  className="self-start sm:self-auto min-h-[38px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] text-xs font-semibold text-[#0F766E] dark:text-[#2DD4BF] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>Open Phone Detox</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </button>
+              )}
+            </motion.div>
+          ) : (
+            <motion.p
+              key="empty-inspector"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              className="text-[#6B655E] dark:text-[#A39D93]"
+            >
+              Tap any badge to view unlock criteria and progress. Earned badges stay unlocked permanently.
+            </motion.p>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

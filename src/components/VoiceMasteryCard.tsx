@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
+import { AnimatePresence, motion } from 'motion/react';
+import { M3_EASE_EMPHASIZED_DECEL, M3_SPRING_SNAPPY } from '../utils/motion';
 import {
   BarChart3,
   BookOpen,
@@ -1712,24 +1714,40 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(tab.id)}
-              className={`min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
+              className={`relative min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
                 active
-                  ? 'bg-[#FFFFFF] dark:bg-[#252320] text-[#1E5B45] dark:text-[#4CA683] shadow-xs border border-[#E7E3DC]/70 dark:border-[#34312C]'
+                  ? 'text-[#1E5B45] dark:text-[#4CA683]'
                   : 'text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC]'
               }`}
             >
-              <Icon className="w-4 h-4 shrink-0" />
-              <span>{tab.label}</span>
+              {active && (
+                <motion.span
+                  layoutId="voice-workspace-pill"
+                  aria-hidden="true"
+                  transition={M3_SPRING_SNAPPY}
+                  className="absolute inset-0 rounded-xl bg-[#FFFFFF] dark:bg-[#252320] shadow-xs border border-[#E7E3DC]/70 dark:border-[#34312C]"
+                />
+              )}
+              <Icon className="relative z-10 w-4 h-4 shrink-0" />
+              <span className="relative z-10">{tab.label}</span>
             </button>
           );
         })}
       </div>
 
+      <AnimatePresence mode="wait" initial={false}>
       {/* ================================================================= */}
       {/* TAB 1: PRACTICE STUDIO (Script + Reference + Record + AI Coach)   */}
       {/* ================================================================= */}
       {activeTab === 'practice' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <motion.div
+          key="voice-tab-practice"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: M3_EASE_EMPHASIZED_DECEL }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start"
+        >
           {/* LEFT / STEP 1: Script Generation & Listen to Reference */}
           <section className="lg:col-span-5 lg:sticky lg:top-4 rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-4 sm:p-5 space-y-3.5">
             <div className="flex items-start justify-between gap-2">
@@ -2913,14 +2931,21 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
               </section>
             )}
           </div>
-        </div>
+        </motion.div>
       )}
 
       {/* ================================================================= */}
       {/* TAB 2: BREATHING WARM-UP, ADAPTIVE HINGLISH DRILLS & CHECKLIST    */}
       {/* ================================================================= */}
       {activeTab === 'warmup' && (
-        <div className="space-y-4">
+        <motion.div
+          key="voice-tab-warmup"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: M3_EASE_EMPHASIZED_DECEL }}
+          className="space-y-4"
+        >
           {/* Interactive Visual-Guided 3-Minute Diaphragmatic Breathing Section */}
           <BreathingWarmupCard
             pattern={activeWarmupPlan.breathing}
@@ -3503,14 +3528,21 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
             </div>
           </section>
           </div>
-        </div>
+        </motion.div>
       )}
 
       {/* ================================================================= */}
       {/* TAB 3: 90-DAY CONSISTENCY & WEEKLY REAL SPEAKING LOG              */}
       {/* ================================================================= */}
       {activeTab === 'progress' && (
-        <div className="space-y-4">
+        <motion.div
+          key="voice-tab-progress"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: M3_EASE_EMPHASIZED_DECEL }}
+          className="space-y-4"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
             <div className="lg:col-span-6">
               <VoiceConsistencyChart dailyChecks={dailyChecks} selectedDate={selectedDate} />
@@ -3556,8 +3588,9 @@ export const VoiceMasteryCard: React.FC<VoiceMasteryCardProps> = ({
                 : 'Practice Now'}
             </button>
           </section>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
       {/* Custom Pre-Permission Explainer Modal before system microphone prompt */}
       {pendingMicPrePerm && (

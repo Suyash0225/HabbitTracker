@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Bell, ChevronDown, Plus, Trash2, Volume2, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   FocusTimeSlot,
   Goal,
@@ -11,6 +12,7 @@ import {
 } from '../types';
 import { audioEngine, TONE_OPTIONS } from '../utils/audio';
 import { formatTime12h, todayKey, WEEKDAY_SHORT } from '../utils/date';
+import { M3_SPRING_SHEET, M3_SPRING_SNAPPY } from '../utils/motion';
 
 interface GoalEditorSheetProps {
   existingGoal?: Goal | null;
@@ -273,14 +275,24 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
       : undefined;
 
   return (
-    <div
+    <motion.div
       role="dialog"
       aria-modal="true"
       aria-labelledby="goal-editor-title"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.16 }}
       style={mobileSheetStyle}
-      className="fixed inset-0 z-50 flex flex-col sm:items-center sm:justify-center bg-[#FFFFFF] dark:bg-[#1C1B19] sm:bg-black/50 sm:dark:bg-black/60 sm:backdrop-blur-xs sm:p-4"
+      className="fixed inset-0 z-50 flex flex-col sm:items-center sm:justify-center bg-[#FFFFFF] dark:bg-[#1C1B19] sm:bg-black/50 sm:dark:bg-black/60 sm:backdrop-blur-sm sm:p-4"
     >
-      <div className="w-full h-full sm:h-auto sm:max-h-[90dvh] sm:max-w-lg flex flex-col bg-[#FFFFFF] dark:bg-[#1C1B19] sm:rounded-3xl sm:border sm:border-[#E7E3DC] sm:dark:border-[#2E2C28] sm:shadow-xl overflow-hidden">
+      <motion.div
+        initial={{ opacity: 0, y: 36, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 28, scale: 0.97 }}
+        transition={M3_SPRING_SHEET}
+        className="w-full h-full sm:h-auto sm:max-h-[90dvh] sm:max-w-lg flex flex-col bg-[#FFFFFF] dark:bg-[#1C1B19] sm:rounded-3xl sm:border sm:border-[#E7E3DC] sm:dark:border-[#2E2C28] sm:shadow-2xl overflow-hidden"
+      >
         {/* Fixed Header */}
         <div className="shrink-0 pt-safe-top sm:pt-0 border-b border-[#E7E3DC] dark:border-[#2E2C28]">
           <div className="px-4 sm:px-6 min-h-[56px] py-2 flex flex-col justify-center">
@@ -392,20 +404,30 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
                   { id: 'count', label: 'Count' },
                   { id: 'duration', label: 'Duration' },
                 ] as const
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => handleTargetTypeChange(opt.id)}
-                  className={`min-h-[48px] rounded-lg text-sm font-medium transition-colors cursor-pointer whitespace-nowrap px-2 ${
-                    targetType === opt.id
-                      ? 'bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] shadow-xs'
-                      : 'text-[#6B655E] dark:text-[#A39D93]'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
+              ).map((opt) => {
+                const active = targetType === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleTargetTypeChange(opt.id)}
+                    className={`relative min-h-[48px] rounded-lg text-sm font-medium transition-colors cursor-pointer whitespace-nowrap px-2 ${
+                      active
+                        ? 'text-[#1C1917] dark:text-[#F4F1EC] font-semibold'
+                        : 'text-[#6B655E] dark:text-[#A39D93]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="goal-editor-target-pill"
+                        transition={M3_SPRING_SNAPPY}
+                        className="absolute inset-0 rounded-lg bg-[#FFFFFF] dark:bg-[#1C1B19] shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{opt.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {targetType === 'count' && (
@@ -502,20 +524,30 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
                   { id: 'weekdays', label: 'Selected days' },
                   { id: 'one-time', label: 'One-time' },
                 ] as const
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setScheduleType(opt.id)}
-                  className={`min-h-[48px] rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap px-1.5 sm:px-2 ${
-                    scheduleType === opt.id
-                      ? 'bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] shadow-xs'
-                      : 'text-[#6B655E] dark:text-[#A39D93]'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
+              ).map((opt) => {
+                const active = scheduleType === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setScheduleType(opt.id)}
+                    className={`relative min-h-[48px] rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap px-1.5 sm:px-2 ${
+                      active
+                        ? 'text-[#1C1917] dark:text-[#F4F1EC] font-semibold'
+                        : 'text-[#6B655E] dark:text-[#A39D93]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="goal-editor-schedule-pill"
+                        transition={M3_SPRING_SNAPPY}
+                        className="absolute inset-0 rounded-lg bg-[#FFFFFF] dark:bg-[#1C1B19] shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{opt.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {scheduleType === 'weekdays' && (
@@ -595,8 +627,17 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
               </span>
             </button>
 
-            {reminderEnabled && (
-              <div className="mt-3.5 space-y-3">
+            <AnimatePresence initial={false}>
+              {reminderEnabled && (
+                <motion.div
+                  key="reminder-fields"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-3.5 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label
@@ -694,8 +735,10 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
                     </button>
                   </div>
                 </div>
-              </div>
-            )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* 6. Collapsible Study Topics Section (for Study goals) */}
@@ -724,8 +767,17 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
                 />
               </button>
 
-              {studySectionExpanded && (
-                <div className="mt-3.5 space-y-3">
+              <AnimatePresence initial={false}>
+                {studySectionExpanded && (
+                  <motion.div
+                    key="study-topics-fields"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-3.5 space-y-3">
                   <input
                     type="text"
                     enterKeyHint="next"
@@ -788,8 +840,10 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
                       ))}
                     </ul>
                   )}
-                </div>
-              )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           )}
         </form>
@@ -811,7 +865,7 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
             Save Goal
           </button>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };

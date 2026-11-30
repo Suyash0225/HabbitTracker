@@ -23,9 +23,11 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { androidAlarms, AndroidAlarmPermissionStatus } from '../native/androidAlarms';
 import { AppPreferences, Goal, ToneId, WakeUpChallengeMode } from '../types';
 import { audioEngine, TONE_OPTIONS } from '../utils/audio';
+import { M3_SPRING_SHEET, M3_SPRING_SNAPPY } from '../utils/motion';
 import { DEFAULT_WAKEUP_MANTRA } from '../utils/wakeupChallenge';
 import { BestFocusTimesPanel } from './BestFocusTimesPanel';
 
@@ -211,16 +213,26 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   const isNative = permStatus.platform === 'android';
 
   return (
-    <div
+    <motion.div
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-drawer-title"
-      className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.16 }}
+      className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md h-full flex flex-col bg-[#FFFFFF] dark:bg-[#1C1B19] sm:border-l border-[#E7E3DC] dark:border-[#2E2C28] shadow-2xl overflow-hidden">
+      <motion.div
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        exit={{ x: '100%' }}
+        transition={M3_SPRING_SHEET}
+        className="w-full max-w-md h-full flex flex-col bg-[#FFFFFF] dark:bg-[#1C1B19] sm:border-l border-[#E7E3DC] dark:border-[#2E2C28] shadow-2xl overflow-hidden"
+      >
         {/* Fixed Top Header (respects Android status bar safe area and never scrolls away) */}
         <div className="shrink-0 pt-safe-top border-b border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19]">
           <div className="px-4 sm:px-6 min-h-[56px] flex items-center justify-between gap-3">
@@ -252,26 +264,40 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               <button
                 type="button"
                 onClick={() => onUpdatePreferences({ theme: 'light' })}
-                className={`min-h-[48px] px-2 rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                className={`relative min-h-[48px] px-2 rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                   preferences.theme === 'light'
-                    ? 'bg-[#FFFFFF] text-[#1C1917] shadow-xs'
+                    ? 'text-[#1C1917] font-semibold'
                     : 'text-[#6B655E] dark:text-[#A39D93]'
                 }`}
               >
-                <Sun className="w-4 h-4 shrink-0" />
-                <span className="truncate">Warm Daylight</span>
+                {preferences.theme === 'light' && (
+                  <motion.span
+                    layoutId="settings-theme-pill"
+                    transition={M3_SPRING_SNAPPY}
+                    className="absolute inset-0 rounded-lg bg-[#FFFFFF] shadow-xs"
+                  />
+                )}
+                <Sun className="relative z-10 w-4 h-4 shrink-0" />
+                <span className="relative z-10 truncate">Warm Daylight</span>
               </button>
               <button
                 type="button"
                 onClick={() => onUpdatePreferences({ theme: 'dark' })}
-                className={`min-h-[48px] px-2 rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                className={`relative min-h-[48px] px-2 rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                   preferences.theme === 'dark'
-                    ? 'bg-[#1C1B19] text-[#F4F1EC] shadow-xs'
+                    ? 'text-[#F4F1EC] font-semibold'
                     : 'text-[#6B655E] dark:text-[#A39D93]'
                 }`}
               >
-                <Moon className="w-4 h-4 shrink-0" />
-                <span className="truncate">Dark Mode</span>
+                {preferences.theme === 'dark' && (
+                  <motion.span
+                    layoutId="settings-theme-pill"
+                    transition={M3_SPRING_SNAPPY}
+                    className="absolute inset-0 rounded-lg bg-[#1C1B19] shadow-xs"
+                  />
+                )}
+                <Moon className="relative z-10 w-4 h-4 shrink-0" />
+                <span className="relative z-10 truncate">Dark Mode</span>
               </button>
             </div>
           </section>
@@ -822,7 +848,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
             </div>
           </section>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };

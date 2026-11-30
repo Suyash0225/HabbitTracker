@@ -19,7 +19,9 @@ import {
   Wind,
   X,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { QuickFocusBreathingOverlay } from './QuickFocusBreathingOverlay';
+import { M3_SPRING_GENTLE, M3_SPRING_SHEET, M3_SPRING_SNAPPY } from '../utils/motion';
 import {
   androidAlarms,
   AndroidAlarmPermissionStatus,
@@ -457,7 +459,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
     );
   };
 
-  const renderTaskCard = (ev: ScheduledGoalEvaluation) => {
+  const renderTaskCard = (ev: ScheduledGoalEvaluation, idx: number) => {
     const { goal, snapshot, log, isComplete, progressFraction } = ev;
     const isTimerRunningForThis = activeTimer?.goalId === goal.id;
     const celebrationKey = celebratingGoals[goal.id];
@@ -471,10 +473,18 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
       (snapshot.unitLabel || 'unit').slice(1);
 
     return (
-      <article
+      <motion.article
         key={goal.id}
+        layout="position"
+        initial={{ opacity: 0, y: 12, scale: 0.99 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{
+          ...M3_SPRING_GENTLE,
+          delay: Math.min(idx * 0.035, 0.18),
+        }}
         data-celebrating={isCelebrating ? 'true' : undefined}
-        className={`relative rounded-2xl border transition-colors bg-[#FFFFFF] dark:bg-[#1C1B19] ${
+        className={`m3-card-interactive relative rounded-2xl border transition-colors bg-[#FFFFFF] dark:bg-[#1C1B19] ${
           isCelebrating
             ? 'border-[#1E5B45] dark:border-[#4CA683] animate-daymark-card-settle'
             : isTimerRunningForThis
@@ -678,7 +688,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
             )}
           </div>
         </div>
-      </article>
+      </motion.article>
     );
   };
 
@@ -716,16 +726,18 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                     className="stroke-[#F2EFE9] dark:stroke-[#252320]"
                     strokeWidth="6"
                   />
-                  <circle
+                  <motion.circle
                     cx="32"
                     cy="32"
                     r={ringRadius}
                     fill="none"
-                    className="stroke-[#1E5B45] dark:stroke-[#4CA683] transition-all duration-300"
+                    className="stroke-[#1E5B45] dark:stroke-[#4CA683]"
                     strokeWidth="6"
                     strokeLinecap="round"
                     strokeDasharray={ringCirc}
-                    strokeDashoffset={ringOffset}
+                    initial={false}
+                    animate={{ strokeDashoffset: ringOffset }}
+                    transition={M3_SPRING_GENTLE}
                   />
                 </svg>
                 <span className="absolute font-mono tabular-nums text-[11px] lg:text-xs font-bold text-[#1C1917] dark:text-[#F4F1EC]">
@@ -872,7 +884,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
             </label>
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar m3-scroll-x pb-0.5">
             {recentDates.map((dKey) => {
               const dt = parseDateKey(dKey);
               const selected = dKey === selectedDate;
@@ -884,25 +896,32 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                   key={dKey}
                   type="button"
                   onClick={() => onSelectDate(dKey)}
-                  className={`min-w-[48px] min-h-[56px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors shrink-0 cursor-pointer ${
+                  className={`relative min-w-[48px] min-h-[56px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors shrink-0 cursor-pointer ${
                     selected
-                      ? 'bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15]'
+                      ? 'text-white dark:text-[#0E1A15]'
                       : 'bg-[#FAF8F5] dark:bg-[#121110] text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320]'
                   }`}
                 >
+                  {selected && (
+                    <motion.span
+                      layoutId="today-active-date-pill"
+                      transition={M3_SPRING_SNAPPY}
+                      className="absolute inset-0 rounded-xl bg-[#1E5B45] dark:bg-[#4CA683] shadow-xs"
+                    />
+                  )}
                   <span
-                    className={`text-[10px] font-medium ${
+                    className={`relative z-10 text-[10px] font-medium ${
                       selected
-                        ? 'text-white/80 dark:text-[#0E1A15]/80'
+                        ? 'text-white/85 dark:text-[#0E1A15]/85'
                         : 'text-[#6B655E] dark:text-[#A39D93]'
                     }`}
                   >
                     {WEEKDAY_MINI[dt.getDay()]}
                   </span>
-                  <span className="font-mono tabular-nums text-sm font-semibold">
+                  <span className="relative z-10 font-mono tabular-nums text-sm font-semibold">
                     {dt.getDate()}
                   </span>
-                  <span className="h-1 flex items-center justify-center">
+                  <span className="relative z-10 h-1 flex items-center justify-center">
                     {dayDone ? (
                       <span
                         className={`w-1.5 h-1.5 rounded-full ${
@@ -1072,7 +1091,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                     {timedTasks.filter((t) => t.isComplete).length}/{timedTasks.length}
                   </span>
                 </div>
-                <div className="space-y-3">{timedTasks.map(renderTaskCard)}</div>
+                <div className="space-y-3">{timedTasks.map((ev, i) => renderTaskCard(ev, i))}</div>
               </section>
             )}
 
@@ -1086,7 +1105,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                     {unscheduledTasks.filter((t) => t.isComplete).length}/{unscheduledTasks.length}
                   </span>
                 </div>
-                <div className="space-y-3">{unscheduledTasks.map(renderTaskCard)}</div>
+                <div className="space-y-3">{unscheduledTasks.map((ev, i) => renderTaskCard(ev, i))}</div>
               </section>
             )}
           </>
@@ -1098,14 +1117,29 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
       </div>
 
       {/* Entry Correction & Study Topics Sheet */}
-      {inspectedEval && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="inspect-task-title"
-          className="fixed inset-0 z-50 pt-safe-top flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs sm:p-4"
-        >
-          <div className="w-full sm:max-w-md max-h-full sm:max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 pb-safe-sheet shadow-xl">
+      <AnimatePresence>
+        {inspectedEval && (
+          <motion.div
+            key="inspect-task-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="inspect-task-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setInspectGoalId(null);
+            }}
+            className="fixed inset-0 z-50 pt-safe-top flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm sm:p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 48, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 36, scale: 0.96 }}
+              transition={M3_SPRING_SHEET}
+              className="w-full sm:max-w-md max-h-full sm:max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 pb-safe-sheet shadow-2xl"
+            >
             <div className="w-10 h-1.5 rounded-full bg-[#E7E3DC] dark:bg-[#2E2C28] mx-auto mb-3 sm:hidden" />
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -1376,14 +1410,20 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                 Done
               </button>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
       {/* Quick Focus Breathing Overlay */}
-      {showQuickFocus && (
-        <QuickFocusBreathingOverlay onClose={() => setShowQuickFocus(false)} />
-      )}
+      <AnimatePresence>
+        {showQuickFocus && (
+          <QuickFocusBreathingOverlay
+            key="quick-focus-overlay"
+            onClose={() => setShowQuickFocus(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 };

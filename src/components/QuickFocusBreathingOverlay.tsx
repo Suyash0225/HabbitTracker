@@ -11,7 +11,9 @@ import {
   Wind,
   X,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { audioEngine } from '../utils/audio';
+import { M3_SPRING_SHEET, M3_SPRING_SNAPPY } from '../utils/motion';
 import { formatSecondsClock, getBreathingPhase } from '../utils/voiceMastery';
 
 interface QuickFocusBreathingOverlayProps {
@@ -213,11 +215,15 @@ export const QuickFocusBreathingOverlay: React.FC<QuickFocusBreathingOverlayProp
       : 'stroke-[#1E5B45] dark:stroke-[#4CA683]';
 
   return (
-    <div
+    <motion.div
       role="dialog"
       aria-modal="true"
       aria-labelledby="quick-focus-title"
-      className="fixed inset-0 z-50 bg-[#FAF8F5]/96 dark:bg-[#121110]/96 backdrop-blur-md pt-safe-top pb-safe-sheet overflow-y-auto"
+      initial={{ opacity: 0, scale: 0.96, y: 18 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96, y: 14 }}
+      transition={M3_SPRING_SHEET}
+      className="fixed inset-0 z-50 bg-[#FAF8F5]/96 dark:bg-[#121110]/96 backdrop-blur-xl pt-safe-top pb-safe-sheet overflow-y-auto"
     >
       <div className="min-h-full w-full max-w-md mx-auto px-5 py-4 flex flex-col justify-between gap-6">
         {/* Top Bar */}
@@ -276,13 +282,20 @@ export const QuickFocusBreathingOverlay: React.FC<QuickFocusBreathingOverlayProp
                     type="button"
                     onClick={() => handleSelectDuration(mins)}
                     aria-pressed={active}
-                    className={`min-h-[42px] px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    className={`relative min-h-[42px] px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#FFFFFF] dark:bg-[#2E2C28] text-[#1C1917] dark:text-[#F4F1EC] shadow-xs'
+                        ? 'text-[#1C1917] dark:text-[#F4F1EC]'
                         : 'text-[#6B655E] dark:text-[#A39D93] hover:text-[#1C1917] dark:hover:text-[#F4F1EC]'
                     }`}
                   >
-                    {mins} min
+                    {active && (
+                      <motion.span
+                        layoutId="quick-focus-duration-pill"
+                        transition={M3_SPRING_SNAPPY}
+                        className="absolute inset-0 rounded-xl bg-[#FFFFFF] dark:bg-[#2E2C28] shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{mins} min</span>
                   </button>
                 );
               })}
@@ -480,6 +493,6 @@ export const QuickFocusBreathingOverlay: React.FC<QuickFocusBreathingOverlayProp
           </p>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Droplets, Mic, Target, Wind, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { audioEngine } from '../utils/audio';
+import { M3_SPRING_SHEET } from '../utils/motion';
 import { URGE_TRIGGERS } from '../utils/phoneDetox';
 
 interface UrgePauseModalProps {
@@ -67,13 +69,27 @@ export const UrgePauseModal: React.FC<UrgePauseModalProps> = ({
   const ringOffset = ringCircumference * (1 - Math.min(1, elapsedMs / (TOTAL_SECONDS * 1000)));
 
   return (
-    <div
+    <motion.div
       role="dialog"
       aria-modal="true"
       aria-label="60-second Urge Pause"
-      className="fixed inset-0 z-50 pt-safe-top pb-safe-nav bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.16 }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 pt-safe-top pb-safe-nav bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto"
     >
-      <div className="w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 shadow-2xl space-y-5 max-h-[92dvh] overflow-y-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 48, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 36, scale: 0.96 }}
+        transition={M3_SPRING_SHEET}
+        className="w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] p-5 sm:p-6 shadow-2xl space-y-5 max-h-[92dvh] overflow-y-auto"
+      >
+        <div className="w-10 h-1.5 rounded-full bg-[#E7E3DC] dark:bg-[#2E2C28] mx-auto -mt-1 sm:hidden" />
         {/* Top Row */}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -235,7 +251,7 @@ export const UrgePauseModal: React.FC<UrgePauseModalProps> = ({
               ? `Urge Control Ho Gaya · Save (${remainingSec}s left)`
               : `10 second ruko... (${Math.max(1, Math.ceil(10 - elapsedSec))}s)`}
         </button>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
