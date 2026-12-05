@@ -793,11 +793,13 @@ export default function App() {
               goals={state.goals}
               preferences={state.preferences}
               onUpdatePreferences={store.updatePreferences}
+              onPickSystemRingtone={store.pickSystemRingtone}
               onPickCustomSound={store.pickCustomAlarmSound}
               onRemoveCustomSound={store.removeCustomAlarmSound}
               onPreviewCustomSound={store.previewCustomAlarmSound}
               onStopCustomPreview={store.stopCustomPreview}
               onTestAlarm={store.triggerTestAlarm}
+              onScheduleTestAlarm10s={store.scheduleTestAlarm10s}
               onTestFocusNotification={store.triggerFocusTimeNotification}
               onExportBackup={store.exportBackupJson}
               onImportBackup={store.importBackupJson}

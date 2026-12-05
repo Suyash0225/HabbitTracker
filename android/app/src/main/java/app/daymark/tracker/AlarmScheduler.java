@@ -18,6 +18,7 @@ public final class AlarmScheduler {
 
     public static final int COUNTDOWN_REQUEST_CODE = 777001;
     public static final int TEST_REQUEST_CODE = 777002;
+    public static final int TEST_DELAYED_REQUEST_CODE = 777003;
     public static final int SNOOZE_OFFSET = 1000000;
 
     private AlarmScheduler() {}
@@ -48,8 +49,6 @@ public final class AlarmScheduler {
             // Proceed with fresh sync
         }
 
-        prefs.edit().putString(KEY_GOAL_ALARMS, newAlarms.toString()).apply();
-
         int scheduled = 0;
         long now = System.currentTimeMillis();
         for (int i = 0; i < newAlarms.length(); i++) {
@@ -78,7 +77,8 @@ public final class AlarmScheduler {
             scheduled++;
         }
 
-        prefs.edit().putString(KEY_GOAL_ALARMS, newAlarms.toString()).apply();
+        // Persist synchronously so alarms survive immediate app swipe-away
+        prefs.edit().putString(KEY_GOAL_ALARMS, newAlarms.toString()).commit();
         return scheduled;
     }
 
@@ -97,7 +97,7 @@ public final class AlarmScheduler {
             obj.put("triggerAtEpochMs", triggerAtEpochMs);
             obj.put("toneId", toneId);
         } catch (JSONException ignored) {}
-        prefs.edit().putString(KEY_COUNTDOWN_ALARM, obj.toString()).apply();
+        prefs.edit().putString(KEY_COUNTDOWN_ALARM, obj.toString()).commit();
 
         scheduleSingleAlarm(
             context,
@@ -117,6 +117,32 @@ public final class AlarmScheduler {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         prefs.edit().remove(KEY_COUNTDOWN_ALARM).apply();
         cancelAlarmById(context, COUNTDOWN_REQUEST_CODE);
+    }
+
+    public static void scheduleTestAlarmInSeconds(
+        Context context,
+        int seconds,
+        String title,
+        String toneId,
+        boolean isWakeUpAlarm
+    ) {
+        int clampedSeconds = Math.max(3, Math.min(seconds, 120));
+        long triggerAt = System.currentTimeMillis() + (clampedSeconds * 1000L);
+        cancelAlarmById(context, TEST_DELAYED_REQUEST_CODE);
+        scheduleSingleAlarm(
+            context,
+            TEST_DELAYED_REQUEST_CODE,
+            "test::delayed",
+            title != null && !title.trim().isEmpty() ? title : "Daymark 10s Test Alarm",
+            isWakeUpAlarm
+                ? "Scheduled background alarm test — lock screen verified!"
+                : "Scheduled background reminder test",
+            triggerAt,
+            isWakeUpAlarm,
+            false,
+            false,
+            toneId != null ? toneId : "classic-alarm"
+        );
     }
 
     public static void scheduleSnooze(
@@ -148,7 +174,8 @@ public final class AlarmScheduler {
         String raw = prefs.getString(KEY_GOAL_ALARMS, "[]");
         try {
             JSONArray arr = new JSONArray(raw);
-            long now = System.currentTimeMillis() + 61_000L; // advance past current minute
+            // Advance 61s past current time so we always pick the next scheduled day/slot
+            long now = System.currentTimeMillis() + 61_000L;
             boolean modified = false;
             for (int i = 0; i < arr.length(); i++) {
                 JSONObject alarm = arr.optJSONObject(i);
@@ -174,7 +201,7 @@ public final class AlarmScheduler {
                 }
             }
             if (modified) {
-                prefs.edit().putString(KEY_GOAL_ALARMS, arr.toString()).apply();
+                prefs.edit().putString(KEY_GOAL_ALARMS, arr.toString()).commit();
             }
         } catch (JSONException ignored) {}
     }
@@ -222,22 +249,32 @@ public final class AlarmScheduler {
         AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
 
+        boolean isBackgroundNudge =
+            goalId != null && (goalId.startsWith("focus::") || goalId.startsWith("detox::"));
+        boolean isGoalReminder = !isWakeUpAlarm && !isCountdown && !isBackgroundNudge;
+
         Intent intent = new Intent(context, AlarmReceiver.class);
         intent.putExtra(AlarmReceiver.EXTRA_ALARM_ID, requestCode);
-        intent.putExtra(AlarmReceiver.EXTRA_GOAL_ID, goalId);
+        intent.putExtra(AlarmReceiver.EXTRA_GOAL_ID, goalId != null ? goalId : "");
         intent.putExtra(AlarmReceiver.EXTRA_TITLE, title);
         intent.putExtra(AlarmReceiver.EXTRA_BODY, body);
         intent.putExtra(AlarmReceiver.EXTRA_IS_WAKEUP, isWakeUpAlarm);
         intent.putExtra(AlarmReceiver.EXTRA_IS_COUNTDOWN, isCountdown);
         intent.putExtra(AlarmReceiver.EXTRA_IS_SNOOZE, isSnooze);
+        intent.putExtra(AlarmReceiver.EXTRA_IS_GOAL_REMINDER, isGoalReminder);
         intent.putExtra(AlarmReceiver.EXTRA_TONE_ID, toneId);
 
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         PendingIntent pendingIntent = PendingIntent.getBroadcast(context, requestCode, intent, flags);
 
+        // Use setAlarmClock for ALL wake-up alarms, goal reminders, countdowns, and snoozes.
+        // setAlarmClock wakes the device out of deep Doze and grants background foreground-service exemption.
+        boolean useAlarmClock = isWakeUpAlarm || isGoalReminder || isCountdown || isSnooze;
+
         try {
-            if (isWakeUpAlarm && canScheduleExactAlarms(context)) {
+            if (useAlarmClock && canScheduleExactAlarms(context)) {
                 Intent showIntent = new Intent(context, MainActivity.class);
+                showIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 PendingIntent showPending = PendingIntent.getActivity(context, requestCode, showIntent, flags);
                 AlarmManager.AlarmClockInfo info = new AlarmManager.AlarmClockInfo(triggerAtEpochMs, showPending);
                 am.setAlarmClock(info, pendingIntent);
@@ -247,7 +284,11 @@ public final class AlarmScheduler {
                 am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtEpochMs, pendingIntent);
             }
         } catch (SecurityException e) {
-            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtEpochMs, pendingIntent);
+            try {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtEpochMs, pendingIntent);
+            } catch (Exception ignored) {
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtEpochMs, pendingIntent);
+            }
         }
     }
 
@@ -277,8 +318,8 @@ public final class AlarmScheduler {
         int hours;
         int minutes;
         try {
-            hours = Integer.parseInt(parts[0]);
-            minutes = Integer.parseInt(parts[1]);
+            hours = Integer.parseInt(parts[0].trim());
+            minutes = Integer.parseInt(parts[1].trim());
         } catch (NumberFormatException e) {
             return 0L;
         }

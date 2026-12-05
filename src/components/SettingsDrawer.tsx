@@ -15,9 +15,11 @@ import {
   Music,
   Play,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   Square,
   Sun,
+  Timer,
   Trash2,
   Upload,
   Volume2,
@@ -35,11 +37,13 @@ interface SettingsDrawerProps {
   goals: Goal[];
   preferences: AppPreferences;
   onUpdatePreferences: (patch: Partial<AppPreferences>) => void;
+  onPickSystemRingtone: () => Promise<boolean>;
   onPickCustomSound: (file?: File) => Promise<boolean>;
   onRemoveCustomSound: () => Promise<void>;
   onPreviewCustomSound: () => Promise<boolean>;
   onStopCustomPreview: () => void;
   onTestAlarm: (toneId: ToneId, isWakeUpAlarm: boolean) => void;
+  onScheduleTestAlarm10s: () => Promise<void>;
   onTestFocusNotification: (slotId?: string) => Promise<void> | void;
   onExportBackup: () => string;
   onImportBackup: (raw: string) => boolean;
@@ -50,11 +54,13 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   goals,
   preferences,
   onUpdatePreferences,
+  onPickSystemRingtone,
   onPickCustomSound,
   onRemoveCustomSound,
   onPreviewCustomSound,
   onStopCustomPreview,
   onTestAlarm,
+  onScheduleTestAlarm10s,
   onTestFocusNotification,
   onExportBackup,
   onImportBackup,
@@ -66,14 +72,17 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
     microphone: 'prompt',
     exactAlarms: false,
     batteryOptimizationIgnored: false,
+    fullScreenIntent: true,
   });
   const [importError, setImportError] = useState<string | null>(null);
   const [customAudioError, setCustomAudioError] = useState<string | null>(null);
   const [isPickingAudio, setIsPickingAudio] = useState(false);
   const [isPreviewingCustom, setIsPreviewingCustom] = useState(false);
+  const [testCountdownSec, setTestCountdownSec] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const customAudioInputRef = useRef<HTMLInputElement | null>(null);
   const previewTimerRef = useRef<number | null>(null);
+  const testCountdownRef = useRef<number | null>(null);
 
   const refreshPermissions = async () => {
     const status = await androidAlarms.checkPermissions();
@@ -88,6 +97,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
       document.body.style.overflow = prevOverflow;
       if (previewTimerRef.current !== null) {
         window.clearTimeout(previewTimerRef.current);
+      }
+      if (testCountdownRef.current !== null) {
+        window.clearInterval(testCountdownRef.current);
       }
       onStopCustomPreview();
     };
@@ -130,6 +142,18 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
     }
   };
 
+  const handleTriggerPickSystemRingtone = async () => {
+    setCustomAudioError(null);
+    stopPreviewUi();
+    if (!androidAlarms.isNativeAndroid()) return;
+    setIsPickingAudio(true);
+    try {
+      await onPickSystemRingtone();
+    } finally {
+      setIsPickingAudio(false);
+    }
+  };
+
   const handleTriggerPickAudio = async () => {
     setCustomAudioError(null);
     stopPreviewUi();
@@ -143,6 +167,27 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
     } else {
       customAudioInputRef.current?.click();
     }
+  };
+
+  const handleScheduleTest10s = async () => {
+    if (testCountdownRef.current !== null) {
+      window.clearInterval(testCountdownRef.current);
+      testCountdownRef.current = null;
+    }
+    await onScheduleTestAlarm10s();
+    setTestCountdownSec(10);
+    testCountdownRef.current = window.setInterval(() => {
+      setTestCountdownSec((prev) => {
+        if (prev === null || prev <= 1) {
+          if (testCountdownRef.current !== null) {
+            window.clearInterval(testCountdownRef.current);
+            testCountdownRef.current = null;
+          }
+          return null;
+        }
+        return prev - 1;
+      });
+    }, 1000);
   };
 
   const handleWebAudioFilePicked = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -380,6 +425,33 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
 
                 <div className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3.5 flex items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5 min-w-0">
+                    {permStatus.fullScreenIntent ? (
+                      <CheckCircle2 className="w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0 mt-0.5" />
+                    ) : (
+                      <Smartphone className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" />
+                    )}
+                    <div className="min-w-0 text-xs">
+                      <p className="font-semibold text-[#1C1917] dark:text-[#F4F1EC]">
+                        Lock-Screen Alarms ({permStatus.fullScreenIntent ? 'Allowed' : 'Needed'})
+                      </p>
+                      <p className="mt-0.5 text-[#6B655E] dark:text-[#A39D93]">
+                        Lets alarms wake your screen &amp; ring over the lock screen on Android 14+.
+                      </p>
+                    </div>
+                  </div>
+                  {!permStatus.fullScreenIntent && (
+                    <button
+                      type="button"
+                      onClick={() => void androidAlarms.openFullScreenIntentSettings()}
+                      className="min-h-[48px] px-3.5 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      Allow
+                    </button>
+                  )}
+                </div>
+
+                <div className="rounded-2xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FAF8F5] dark:bg-[#121110] p-3.5 flex items-center justify-between gap-3">
+                  <div className="flex items-start gap-2.5 min-w-0">
                     {permStatus.batteryOptimizationIgnored ? (
                       <CheckCircle2 className="w-4 h-4 text-[#1E5B45] dark:text-[#4CA683] shrink-0 mt-0.5" />
                     ) : (
@@ -390,7 +462,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                         Battery ({permStatus.batteryOptimizationIgnored ? 'Unrestricted' : 'Optimized'})
                       </p>
                       <p className="mt-0.5 text-[#6B655E] dark:text-[#A39D93]">
-                        Set to Unrestricted so Doze does not delay morning alarms.
+                        Set to Unrestricted so Doze does not miss or delay morning alarms.
                       </p>
                     </div>
                   </div>
@@ -400,7 +472,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                       onClick={() => void androidAlarms.openBatteryOptimizationSettings()}
                       className="min-h-[48px] px-3.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      Configure
+                      Allow
                     </button>
                   )}
                 </div>
@@ -669,40 +741,75 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                 )}
 
                 {preferences.customToneName ? (
-                  <div className="flex items-center gap-2">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void handleToggleCustomPreview()}
+                        className="flex-1 min-h-[42px] px-2.5 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        {isPreviewingCustom ? (
+                          <>
+                            <Square className="w-3.5 h-3.5 shrink-0" />
+                            <span>Stop</span>
+                          </>
+                        ) : (
+                          <>
+                            <Play className="w-3.5 h-3.5 shrink-0" />
+                            <span>Preview</span>
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleRemoveCustom()}
+                        className="min-h-[42px] min-w-[42px] rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#6B655E] dark:text-[#A39D93] hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center cursor-pointer"
+                        aria-label="Remove custom tune"
+                        title="Remove custom tune"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <div className={isNative ? 'grid grid-cols-2 gap-2' : ''}>
+                      {isNative && (
+                        <button
+                          type="button"
+                          disabled={isPickingAudio}
+                          onClick={() => void handleTriggerPickSystemRingtone()}
+                          className="min-h-[40px] px-2.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer"
+                        >
+                          Phone Ringtone
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        disabled={isPickingAudio}
+                        onClick={() => void handleTriggerPickAudio()}
+                        className="w-full min-h-[40px] px-2.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer"
+                      >
+                        {isPickingAudio ? 'Opening...' : 'Pick MP3 / Song'}
+                      </button>
+                    </div>
+                  </div>
+                ) : isNative ? (
+                  <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
-                      onClick={() => void handleToggleCustomPreview()}
-                      className="flex-1 min-h-[42px] px-2.5 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      disabled={isPickingAudio}
+                      onClick={() => void handleTriggerPickSystemRingtone()}
+                      className="min-h-[44px] px-2.5 rounded-xl border border-[#1E5B45]/40 dark:border-[#4CA683]/50 bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1E5B45] dark:text-[#4CA683] text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-[#1E5B45]/8 dark:hover:bg-[#4CA683]/15 transition-colors cursor-pointer"
                     >
-                      {isPreviewingCustom ? (
-                        <>
-                          <Square className="w-3.5 h-3.5 shrink-0" />
-                          <span>Stop</span>
-                        </>
-                      ) : (
-                        <>
-                          <Play className="w-3.5 h-3.5 shrink-0" />
-                          <span>Preview</span>
-                        </>
-                      )}
+                      <Bell className="w-3.5 h-3.5 shrink-0" />
+                      <span>Phone Ringtone</span>
                     </button>
                     <button
                       type="button"
                       disabled={isPickingAudio}
                       onClick={() => void handleTriggerPickAudio()}
-                      className="flex-1 min-h-[42px] px-2.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] cursor-pointer"
+                      className="min-h-[44px] px-2.5 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#1C1917] dark:text-[#F4F1EC] text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-[#F2EFE9] dark:hover:bg-[#252320] transition-colors cursor-pointer"
                     >
-                      {isPickingAudio ? 'Opening...' : 'Change Tune'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void handleRemoveCustom()}
-                      className="min-h-[42px] min-w-[42px] rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#1C1B19] text-[#6B655E] dark:text-[#A39D93] hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center cursor-pointer"
-                      aria-label="Remove custom tune"
-                      title="Remove custom tune"
-                    >
-                      <Trash2 className="w-4 h-4" />
+                      <Music className="w-3.5 h-3.5 shrink-0" />
+                      <span>Pick MP3 / Song</span>
                     </button>
                   </div>
                 ) : (
@@ -790,22 +897,36 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
             </div>
 
             {/* Test Alarm Buttons */}
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="space-y-2.5">
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => onTestAlarm(preferences.defaultToneId, true)}
+                  className="min-h-[48px] px-3 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-[#164635] dark:hover:bg-[#5BB894] transition-colors cursor-pointer"
+                >
+                  <AlarmClock className="w-4 h-4 shrink-0" />
+                  <span>Test Alarm Now</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onTestAlarm(preferences.defaultToneId, false)}
+                  className="min-h-[48px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Volume2 className="w-4 h-4 shrink-0" />
+                  <span>Test Reminder</span>
+                </button>
+              </div>
               <button
                 type="button"
-                onClick={() => onTestAlarm(preferences.defaultToneId, true)}
-                className="min-h-[48px] px-3 rounded-xl bg-[#1E5B45] text-white dark:bg-[#4CA683] dark:text-[#0E1A15] text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-[#164635] dark:hover:bg-[#5BB894] transition-colors cursor-pointer"
+                onClick={() => void handleScheduleTest10s()}
+                className="w-full min-h-[46px] px-3 rounded-xl border border-[#1E5B45]/40 dark:border-[#4CA683]/50 bg-[#1E5B45]/6 dark:bg-[#4CA683]/12 text-[#1E5B45] dark:text-[#4CA683] text-xs font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#1E5B45]/12 dark:hover:bg-[#4CA683]/20 transition-colors cursor-pointer"
               >
-                <AlarmClock className="w-4 h-4 shrink-0" />
-                <span>Test Alarm</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onTestAlarm(preferences.defaultToneId, false)}
-                className="min-h-[48px] px-3 rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] text-xs font-semibold text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <Volume2 className="w-4 h-4 shrink-0" />
-                <span>Test Chime</span>
+                <Timer className="w-4 h-4 shrink-0" />
+                <span>
+                  {testCountdownSec !== null
+                    ? `Ringing in ${testCountdownSec}s — Lock your phone now!`
+                    : 'Test Real Alarm in 10s (Lock Screen)'}
+                </span>
               </button>
             </div>
           </section>

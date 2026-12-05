@@ -9,6 +9,7 @@ export interface AndroidAlarmPermissionStatus {
   microphone: 'granted' | 'denied' | 'prompt' | 'unsupported';
   exactAlarms: boolean;
   batteryOptimizationIgnored: boolean;
+  fullScreenIntent: boolean;
 }
 
 export interface ScheduledGoalAlarmPayload {
@@ -30,10 +31,12 @@ interface DaymarkAlarmPlugin {
     microphone?: 'granted' | 'denied' | 'prompt';
     exactAlarms: boolean;
     batteryOptimizationIgnored: boolean;
+    fullScreenIntent?: boolean;
   }>;
   requestNotificationPermission(): Promise<{ granted: boolean }>;
   requestMicrophonePermission(): Promise<{ granted: boolean }>;
   openExactAlarmSettings(): Promise<void>;
+  openFullScreenIntentSettings(): Promise<void>;
   openBatteryOptimizationSettings(): Promise<void>;
   openAppSettings(): Promise<void>;
   syncGoalAlarms(options: { alarms: ScheduledGoalAlarmPayload[] }): Promise<{ scheduledCount: number }>;
@@ -48,6 +51,14 @@ interface DaymarkAlarmPlugin {
     toneId: ToneId;
   }): Promise<void>;
   cancelCountdownAlert(): Promise<void>;
+  scheduleTestAlarmInSeconds(options: {
+    seconds: number;
+    title: string;
+    toneId: ToneId;
+    isWakeUpAlarm: boolean;
+    challengeMode?: WakeUpChallengeMode;
+    mantraText?: string;
+  }): Promise<{ scheduled: boolean; seconds: number }>;
   triggerTestAlarm(options: {
     title: string;
     toneId: ToneId;
@@ -58,7 +69,8 @@ interface DaymarkAlarmPlugin {
   temporarilyMuteNativeAlarm(options: { durationMs: number }): Promise<void>;
   resumeNativeAlarmAudio(): Promise<void>;
   dismissActiveNativeAlarm(): Promise<void>;
-  pickCustomAlarmSound(): Promise<{ picked: boolean; name?: string }>;
+  pickSystemRingtone(): Promise<{ picked: boolean; name?: string }>;
+  pickCustomAlarmSound(): Promise<{ picked: boolean; name?: string; error?: string }>;
   getCustomAlarmSoundInfo(): Promise<{ hasCustom: boolean; name?: string; enabled: boolean }>;
   setUseCustomAlarmSound(options: { enabled: boolean }): Promise<void>;
   previewCustomAlarmSound(): Promise<{ playing: boolean }>;
@@ -167,6 +179,7 @@ export const androidAlarms = {
         microphone: speechSupported ? 'prompt' : 'unsupported',
         exactAlarms: false,
         batteryOptimizationIgnored: false,
+        fullScreenIntent: true,
       };
     }
 
@@ -178,6 +191,7 @@ export const androidAlarms = {
         microphone: res.microphone ?? 'prompt',
         exactAlarms: res.exactAlarms,
         batteryOptimizationIgnored: res.batteryOptimizationIgnored,
+        fullScreenIntent: res.fullScreenIntent ?? true,
       };
     } catch {
       return {
@@ -186,6 +200,7 @@ export const androidAlarms = {
         microphone: 'prompt',
         exactAlarms: false,
         batteryOptimizationIgnored: false,
+        fullScreenIntent: true,
       };
     }
   },
@@ -227,6 +242,15 @@ export const androidAlarms = {
     if (!isNativeAndroid()) return;
     try {
       await DaymarkAlarm.openExactAlarmSettings();
+    } catch {
+      // Ignore if unavailable
+    }
+  },
+
+  async openFullScreenIntentSettings(): Promise<void> {
+    if (!isNativeAndroid()) return;
+    try {
+      await DaymarkAlarm.openFullScreenIntentSettings();
     } catch {
       // Ignore if unavailable
     }
@@ -404,6 +428,30 @@ export const androidAlarms = {
     }
   },
 
+  async scheduleTestAlarmInSeconds(
+    seconds: number,
+    title: string,
+    toneId: ToneId,
+    isWakeUpAlarm: boolean,
+    challengeMode?: WakeUpChallengeMode,
+    mantraText?: string
+  ): Promise<boolean> {
+    if (!isNativeAndroid()) return false;
+    try {
+      const res = await DaymarkAlarm.scheduleTestAlarmInSeconds({
+        seconds,
+        title,
+        toneId,
+        isWakeUpAlarm,
+        challengeMode,
+        mantraText,
+      });
+      return res.scheduled;
+    } catch {
+      return false;
+    }
+  },
+
   async triggerNativeTestAlarm(
     title: string,
     toneId: ToneId,
@@ -453,7 +501,16 @@ export const androidAlarms = {
     }
   },
 
-  async pickCustomAlarmSound(): Promise<{ picked: boolean; name?: string }> {
+  async pickSystemRingtone(): Promise<{ picked: boolean; name?: string }> {
+    if (!isNativeAndroid()) return { picked: false };
+    try {
+      return await DaymarkAlarm.pickSystemRingtone();
+    } catch {
+      return { picked: false };
+    }
+  },
+
+  async pickCustomAlarmSound(): Promise<{ picked: boolean; name?: string; error?: string }> {
     if (!isNativeAndroid()) return { picked: false };
     try {
       return await DaymarkAlarm.pickCustomAlarmSound();

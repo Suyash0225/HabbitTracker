@@ -10,6 +10,7 @@ import {
   TargetType,
   ToneId,
 } from '../types';
+import { androidAlarms } from '../native/androidAlarms';
 import { audioEngine, TONE_OPTIONS } from '../utils/audio';
 import { formatTime12h, todayKey, WEEKDAY_SHORT } from '../utils/date';
 import { M3_SPRING_SHEET, M3_SPRING_SNAPPY } from '../utils/motion';
@@ -726,7 +727,13 @@ export const GoalEditorSheet: React.FC<GoalEditorSheetProps> = ({
                     </select>
                     <button
                       type="button"
-                      onClick={() => audioEngine.playToneOnce(toneId, true)}
+                      onClick={() => {
+                        if (toneId === 'custom' && androidAlarms.isNativeAndroid()) {
+                          void androidAlarms.previewCustomAlarmSound();
+                        } else {
+                          audioEngine.playToneOnce(toneId, true);
+                        }
+                      }}
                       className="min-h-[48px] min-w-[48px] rounded-xl border border-[#E7E3DC] dark:border-[#2E2C28] flex items-center justify-center text-[#1C1917] dark:text-[#F4F1EC] hover:bg-[#F2EFE9] dark:hover:bg-[#252320] shrink-0 cursor-pointer"
                       aria-label="Preview selected tone"
                       title="Preview tone"

@@ -176,6 +176,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
     microphone: 'prompt',
     exactAlarms: false,
     batteryOptimizationIgnored: false,
+    fullScreenIntent: true,
   });
 
   useEffect(() => {
@@ -457,7 +458,9 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
 
   const permissionsReady =
     permStatus.platform === 'android'
-      ? permStatus.notifications === 'granted' && permStatus.exactAlarms
+      ? permStatus.notifications === 'granted' &&
+        permStatus.exactAlarms &&
+        permStatus.fullScreenIntent
       : permStatus.notifications === 'granted';
 
   const permissionShortLabel =
@@ -466,7 +469,9 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
         ? 'Alarms ready'
         : permStatus.notifications !== 'granted'
           ? 'Allow alerts'
-          : 'Allow alarms'
+          : !permStatus.fullScreenIntent
+            ? 'Lock-screen alarm'
+            : 'Allow alarms'
       : permStatus.notifications === 'granted'
         ? 'Alerts on'
         : 'Alarms';

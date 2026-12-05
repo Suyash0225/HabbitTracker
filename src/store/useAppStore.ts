@@ -176,20 +176,36 @@ export function useAppStore() {
 
   // Sync all active goal reminders, wake-up alarms, Best Focus Times & Digital Sunset with native Android AlarmManager
   useEffect(() => {
-    void androidAlarms.syncGoalReminders(
-      state.goals,
-      {
-        enabled: state.preferences.focusNotificationsEnabled,
-        focusTimes: state.preferences.focusTimes,
-        defaultToneId: state.preferences.defaultToneId,
-      },
-      {
-        enabled: state.phoneDetox.digitalSunsetEnabled,
-        timeHHMM: state.phoneDetox.digitalSunsetTimeHHMM,
-        message: state.phoneDetox.digitalSunsetMessage,
-        defaultToneId: state.preferences.defaultToneId,
+    const syncNativeAlarms = () => {
+      void androidAlarms.syncGoalReminders(
+        state.goals,
+        {
+          enabled: state.preferences.focusNotificationsEnabled,
+          focusTimes: state.preferences.focusTimes,
+          defaultToneId: state.preferences.defaultToneId,
+        },
+        {
+          enabled: state.phoneDetox.digitalSunsetEnabled,
+          timeHHMM: state.phoneDetox.digitalSunsetTimeHHMM,
+          message: state.phoneDetox.digitalSunsetMessage,
+          defaultToneId: state.preferences.defaultToneId,
+        }
+      );
+    };
+    syncNativeAlarms();
+
+    if (!androidAlarms.isNativeAndroid()) return;
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        syncNativeAlarms();
       }
-    );
+    };
+    window.addEventListener('focus', syncNativeAlarms);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('focus', syncNativeAlarms);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [
     state.goals,
     state.preferences.focusNotificationsEnabled,
@@ -326,8 +342,9 @@ export function useAppStore() {
     }
   }, [nowMs, pushToast, state.activeTimer, state.goals, state.preferences.defaultToneId, state.preferences.vibrationEnabled]);
 
-  // Alarm & Reminder Scheduler (1s check against wall clock + snoozed alarms)
+  // Alarm & Reminder Scheduler (web-only 1s check against wall clock; native Android uses AlarmManager + AlarmSoundService)
   useEffect(() => {
+    if (androidAlarms.isNativeAndroid()) return;
     const checkReminders = () => {
       const now = new Date();
       const nowTimeMs = now.getTime();
@@ -941,6 +958,38 @@ export function useAppStore() {
     ]
   );
 
+  const scheduleTestAlarm10s = useCallback(async () => {
+    audioEngine.unlock();
+    const chosenTone = state.preferences.defaultToneId;
+    if (androidAlarms.isNativeAndroid()) {
+      const ok = await androidAlarms.scheduleTestAlarmInSeconds(
+        10,
+        'Daymark 10s Test Alarm',
+        chosenTone,
+        true,
+        state.preferences.wakeUpChallengeMode,
+        state.preferences.wakeUpMantra
+      );
+      if (ok) {
+        pushToast('Test alarm scheduled in 10s — lock your phone now!');
+      } else {
+        pushToast('Could not schedule test alarm. Check Exact Alarm permission.');
+      }
+      return;
+    }
+
+    pushToast('Test alarm will ring in 10 seconds...');
+    window.setTimeout(() => {
+      triggerTestAlarm(chosenTone, true);
+    }, 10_000);
+  }, [
+    pushToast,
+    state.preferences.defaultToneId,
+    state.preferences.wakeUpChallengeMode,
+    state.preferences.wakeUpMantra,
+    triggerTestAlarm,
+  ]);
+
   const triggerFocusTimeNotification = useCallback(
     async (slotId?: string) => {
       audioEngine.unlock();
@@ -1058,21 +1107,47 @@ export function useAppStore() {
     }));
   }, []);
 
+  const applyCustomToneName = useCallback(
+    (cleanName: string) => {
+      setState((prev) => ({
+        ...prev,
+        goals: prev.goals.map((g) =>
+          g.status === 'active' && g.reminder.enabled
+            ? { ...g, reminder: { ...g.reminder, toneId: 'custom' } }
+            : g
+        ),
+        preferences: {
+          ...prev.preferences,
+          defaultToneId: 'custom',
+          customToneName: cleanName,
+        },
+      }));
+      pushToast(`Alarm ringtone set: ${cleanName}`);
+    },
+    [pushToast]
+  );
+
+  const pickSystemRingtone = useCallback(async (): Promise<boolean> => {
+    if (!androidAlarms.isNativeAndroid()) return false;
+    const res = await androidAlarms.pickSystemRingtone();
+    if (!res.picked) return false;
+    const cleanName = (res.name || 'Phone Ringtone').trim();
+    applyCustomToneName(cleanName);
+    return true;
+  }, [applyCustomToneName]);
+
   const pickCustomAlarmSound = useCallback(
     async (webFile?: File): Promise<boolean> => {
       if (androidAlarms.isNativeAndroid()) {
         const res = await androidAlarms.pickCustomAlarmSound();
-        if (!res.picked) return false;
+        if (!res.picked) {
+          if (res.error) {
+            pushToast(res.error);
+          }
+          return false;
+        }
         const cleanName = (res.name || 'Custom Alarm Tune').trim();
-        setState((prev) => ({
-          ...prev,
-          preferences: {
-            ...prev.preferences,
-            defaultToneId: 'custom',
-            customToneName: cleanName,
-          },
-        }));
-        pushToast(`Alarm tune set: ${cleanName}`);
+        applyCustomToneName(cleanName);
         return true;
       }
 
@@ -1080,18 +1155,10 @@ export function useAppStore() {
       const cleanName = webFile.name.trim() || 'Custom Alarm Tune';
       audioEngine.setCustomAudioBlob(webFile);
       await saveCustomAudioFile(webFile, cleanName);
-      setState((prev) => ({
-        ...prev,
-        preferences: {
-          ...prev.preferences,
-          defaultToneId: 'custom',
-          customToneName: cleanName,
-        },
-      }));
-      pushToast(`Alarm tune set: ${cleanName}`);
+      applyCustomToneName(cleanName);
       return true;
     },
-    [pushToast]
+    [applyCustomToneName, pushToast]
   );
 
   const removeCustomAlarmSound = useCallback(async () => {
@@ -1629,12 +1696,14 @@ export function useAppStore() {
     finishTimer,
     discardTimer,
     triggerTestAlarm,
+    scheduleTestAlarm10s,
     triggerFocusTimeNotification,
     temporarilyMuteActiveAlarm,
     resumeActiveAlarmImmediately,
     dismissActiveAlarm,
     snoozeActiveAlarm,
     updatePreferences,
+    pickSystemRingtone,
     pickCustomAlarmSound,
     removeCustomAlarmSound,
     previewCustomAlarmSound,
